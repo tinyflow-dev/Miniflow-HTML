@@ -473,3 +473,52 @@ a:focus-visible {
   height: 32px;
   border-radius: 8px;
 }
+
+/* Footer ----------------------------------------------------------------- */
+
+.mf-footer {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.mf-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0 32px;
+  border-top: 1px solid var(--mf-line);
+}
+
+.mf-footer__copy {
+  margin: 0;
+  color: var(--mf-slate);
+  font-family: var(--mf-font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.mf-footer__social {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--mf-slate);
+}
+
+.mf-footer__social:hover {
+  color: var(--mf-accent-deep);
+}
+
+.mf-footer__icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mf-footer__social {
+    transition: color 250ms var(--mf-ease-out);
+  }
+}

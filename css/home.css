@@ -127,7 +127,7 @@
 }
 
 .hero__title {
-  max-width: 17ch;
+  max-width: 10.66em;   /* = 17ch in Fraunces at headline size, but stable while fonts load */
   margin: 0;
   font-family: var(--font-serif);
   font-size: clamp(2.5rem, 1.6rem + 3.9vw, 4.75rem);
@@ -143,7 +143,7 @@
 }
 
 .hero__subtitle {
-  max-width: 56ch;
+  max-width: 37.13em;   /* = 56ch in Geist */
   margin: 0;
   color: var(--color-gray-700);
   font-size: var(--text-title-1);
@@ -504,7 +504,7 @@
 .mail-card__email:hover { text-decoration-color: var(--color-secondary); }
 
 .mail-card__text {
-  max-width: 44ch;
+  max-width: 29.17em;   /* = 44ch in Geist */
   margin: 0;
   color: var(--color-gray-300);
 }

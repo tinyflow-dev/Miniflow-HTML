@@ -6,6 +6,52 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
+   0. Fonts (self-hosted, preloaded in the page <head>)
+   Geist and Fraunces are under the SIL Open Font License (see fonts/README.md).
+   The "Fallback" faces resize Arial/Georgia to match each font's width and
+   line metrics, so text doesn't shift when the real font swaps in.
+   -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/geist-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/fraunces-latin-500.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial'), local('ArialMT');
+  /* Tuned on the rendered page so no text block changes height at 360-1440px */
+  size-adjust: 102.65%;
+  ascent-override: 98.39%;
+  descent-override: 28.25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia');
+  /* Fraunces changes shape with size (optical sizing); 104% matches it best
+     at heading sizes, measured on the rendered page. */
+  size-adjust: 104%;
+  ascent-override: 94.22%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+/* --------------------------------------------------------------------------
    1. Tokens
    Fluid sizes scale linearly between a 375px and a 1440px viewport.
    -------------------------------------------------------------------------- */
@@ -39,8 +85,8 @@
   --color-border-soft: #DADADA99;
 
   /* Type families */
-  --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: 'Fraunces', Georgia, serif;   /* stand-in for P22 Mackinac Pro (commercial) */
+  --font-sans: 'Geist', 'Geist Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Fraunces', 'Fraunces Fallback', Georgia, serif;   /* stand-in for P22 Mackinac Pro (commercial) */
 
   /* Type scale (min → max) */
   --text-display: clamp(2.625rem, 2.229rem + 1.690vw, 3.75rem);   /* 42 → 60 */
@@ -559,7 +605,7 @@ main:focus { outline: none; }
 .sg-header__title em { font-style: normal; color: var(--color-secondary); }
 
 .sg-header__lead {
-  max-width: 60ch;
+  max-width: 39.78em;   /* = 60ch in Geist */
   margin: 0;
   color: var(--color-mint);
 }
@@ -639,7 +685,7 @@ main:focus { outline: none; }
 .sg-sub:first-child { margin-top: 0; }
 
 .sg-note {
-  max-width: 70ch;
+  max-width: 46.41em;   /* = 70ch in Geist */
   margin: var(--space-5) 0 0;
   color: var(--color-gray-500);
   font-size: var(--text-body-2);

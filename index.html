@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Miniflow | Website Development partner for Agency and Marketing Teams</title>
-  <meta name="description" content="Miniflow is the website development partner for agency and marketing teams.">
-  <meta name="theme-color" content="#D75B30">
+  <meta name="description" content="Miniflow turns your designs into fast, CMS-ready websites on Webflow, Astro and Next.js, for agency and marketing teams.">
+  <meta name="theme-color" content="#3D8956">
 
   <!-- Icons -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -13,11 +13,11 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
   <link rel="apple-touch-icon" sizes="256x256" href="assets/apple-touch-icon.png">
 
-  <!-- Social sharing (crawlers need absolute URLs: change the domain if it differs) -->
+  <!-- Social sharing (crawlers need absolute URLs) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://miniflow.agency/">
   <meta property="og:title" content="Miniflow | Website Development partner for Agency and Marketing Teams">
-  <meta property="og:description" content="Miniflow is the website development partner for agency and marketing teams.">
+  <meta property="og:description" content="Miniflow turns your designs into fast, CMS-ready websites on Webflow, Astro and Next.js, for agency and marketing teams.">
   <meta property="og:image" content="https://miniflow.agency/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -25,116 +25,387 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://miniflow.agency/assets/og-image.png">
 
-  <!-- Fonts -->
-  <style>@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url("fonts/ibm-plex-mono-500.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url("fonts/space-grotesk-500.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url("fonts/space-grotesk-700.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-  <link rel="stylesheet" href="css/styles.min.css">
-  <script src="js/split.min.js" defer></script>
+  <!-- Fonts: Geist (sans) + Fraunces (serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Geist:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="css/style-guide.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script src="js/roll.js" defer></script>
 </head>
 <body>
-  <div class="mf-page">
-    <div class="mf-topbar" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <main class="mf-main">
-      <header class="mf-hero">
-        <a class="mf-logo" href="./" aria-label="Miniflow home">
-          <svg class="mf-logo__mark" width="39" height="39" viewBox="0 0 100 100" aria-hidden="true">
-            <rect class="mf-logo__tile" width="100" height="100" rx="22"></rect>
-            <circle class="mf-logo__dot" cx="23" cy="50" r="6"></circle>
-            <circle class="mf-logo__dot" cx="41" cy="50" r="8.5"></circle>
-            <rect class="mf-logo__pill" x="55" y="39" width="27" height="22" rx="11"></rect>
-          </svg>
-          <span class="mf-logo__wordmark" aria-hidden="true"><span class="mf-logo__mini">mini</span><span class="mf-logo__flow">flow</span></span>
-        </a>
 
-        <h1 class="mf-title">
-          Website Development partner<br>
-          for <strong class="mf-title__highlight">Agency</strong> and <strong class="mf-title__highlight">Marketing</strong> Teams
+  <!-- Navbar =============================================================== -->
+  <header class="nav">
+    <div class="nav__inner container">
+      <a class="logo" data-roll href="./" aria-label="Miniflow home">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+        <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav__links">
+          <li><a class="nav__link" data-roll href="#services">Services</a></li>
+          <li><a class="nav__link" data-roll href="#projects">Projects</a></li>
+          <li><a class="nav__link nav__link--cta" data-roll href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- Hero =============================================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner container">
+        <span class="badge badge--tint">
+          <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>
+          Taking on new projects
+        </span>
+        <h1 class="hero__title" id="hero-title">
+          Website Development partner for <em class="hero__highlight">Agency</em> and <em class="hero__highlight">Marketing</em> Teams
         </h1>
+        <p class="hero__subtitle">
+          We turn your designs into fast, CMS-ready websites on Webflow, Astro and Next.js, so your team launches on time and can update the site without a developer.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" data-roll href="#contact">Contact us
+            <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+          <a class="btn" data-roll href="#projects">View projects
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+        </div>
+        <ul class="hero__meta">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>Pixel-perfect from Figma</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>SEO and speed built in</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>A CMS your team can manage</li>
+        </ul>
+      </div>
+    </section>
 
-        <a class="mf-btn" href="mailto:hello@miniflow.agency" target="_blank" rel="noopener" aria-label="Contact Us at hello@miniflow.agency">
-          <span class="mf-roll" aria-hidden="true">Contact Us</span>
-          <span class="mf-swap" aria-hidden="true">
-            <svg class="mf-swap__icon mf-swap__icon--current" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5l8.5 6.5 8.5-6.5"></path></svg>
-            <svg class="mf-swap__icon mf-swap__icon--next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    <!-- Brands ============================================================= -->
+    <section class="brands" aria-labelledby="brands-title">
+      <div class="container">
+        <h2 class="brands__label" id="brands-title">Companies and brands we’ve worked with</h2>
+        <ul class="brands__grid">
+          <li class="brands__item"><img src="assets/brands/riverside.svg" alt="Riverside" width="119" height="20"></li>
+          <li class="brands__item"><img src="assets/brands/workstreet.svg" alt="Workstreet" width="107" height="18"></li>
+          <li class="brands__item"><img src="assets/brands/orum.svg" alt="Orum" width="79" height="18"></li>
+          <li class="brands__item"><img src="assets/brands/bricks.svg" alt="Bricks" width="79" height="24"></li>
+          <li class="brands__item"><img src="assets/brands/leading-cards.svg" alt="Leading Cards" width="118" height="18"></li>
+          <li class="brands__item"><img src="assets/brands/method8.svg" alt="Method8" width="106" height="16"></li>
+          <li class="brands__item"><img src="assets/brands/stan.svg" alt="Stan" width="65" height="20"></li>
+          <li class="brands__item"><img src="assets/brands/vanice.svg" alt="Vanice" width="64" height="20"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects =========================================================== -->
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge badge--tint">Selected projects</span>
+            <h2 class="section-head__title u-h2" id="projects-title">Websites that don’t just launch, they perform.</h2>
+            <p class="section-head__lead u-body-4">Every build is made for the marketing team that runs it: faster experiments, cleaner SEO and pages that convert.</p>
+          </div>
+          <a class="btn" data-roll href="#contact">Start a project
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+        </div>
+
+        <div class="projects__grid">
+          <article class="project">
+            <a class="project__media" href="https://riverside.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/projects/riverside-preview.avif" alt="" width="1022" height="572" loading="lazy">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Riverside.fm</h3>
+                <span class="badge badge--light">Podcast</span>
+              </div>
+              <p class="project__text">An online podcast and video recording platform.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://riverside.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Riverside, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://www.workstreet.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/projects/workstreet-preview.avif" alt="" width="1022" height="574" loading="lazy">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Workstreet.com</h3>
+                <span class="badge badge--light">Cybersecurity</span>
+              </div>
+              <p class="project__text">Compliance and managed security services.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://www.workstreet.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Workstreet, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://fourthwall.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/projects/fourthwall-preview.jpg" alt="" width="1022" height="572" loading="lazy">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Fourthwall.com</h3>
+                <span class="badge badge--light">SaaS</span>
+              </div>
+              <p class="project__text">Creator economy enablement.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://fourthwall.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Fourthwall, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://www.omotive.co/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/projects/omotive-preview.avif" alt="" width="1022" height="572" loading="lazy">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Omotive.co</h3>
+                <span class="badge badge--light">Agency</span>
+              </div>
+              <p class="project__text">A digital agency specialising in product and marketing design.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://www.omotive.co/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Omotive, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Filllo: hidden for now. Remove "hidden" to show it again. -->
+          <article class="project" hidden>
+            <a class="project__media" href="https://www.filllo.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/projects/filllo-preview.avif" alt="" width="1022" height="572" loading="lazy">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Filllo.com</h3>
+                <span class="badge badge--light">Agency</span>
+              </div>
+              <p class="project__text">A digital agency specialising in product design.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://www.filllo.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Filllo, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech stack (Services) ============================================== -->
+    <section class="stack u-grid-bg" id="services" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge badge--lime">Services</span>
+            <h2 class="section-head__title u-h2" id="stack-title">Tech stack and CMS we offer</h2>
+            <p class="section-head__lead u-body-4">We pick the right platform for your team and content, then build it properly: clean structure, fast pages and editing that’s easy for marketers.</p>
+          </div>
+        </div>
+
+        <div class="stack__grid">
+          <article class="stack-card">
+            <img class="stack-card__logo" src="assets/stack/webflow.png" alt="" width="48" height="48">
+            <span class="stack-card__type">Visual CMS</span>
+            <h3 class="stack-card__title u-h4">Webflow</h3>
+            <p class="stack-card__text">Marketing sites your team can edit visually, with no developer needed. Figma to Webflow, CMS setup and ongoing support.</p>
+          </article>
+          <article class="stack-card">
+            <img class="stack-card__logo" src="assets/stack/astro.png" alt="" width="48" height="48">
+            <span class="stack-card__type">Static framework</span>
+            <h3 class="stack-card__title u-h4">Astro</h3>
+            <p class="stack-card__text">Content-first sites that ship almost no JavaScript, for top Lighthouse scores, strong SEO and very low hosting costs.</p>
+          </article>
+          <article class="stack-card">
+            <img class="stack-card__logo" src="assets/stack/next.png" alt="" width="48" height="48">
+            <span class="stack-card__type">React framework</span>
+            <h3 class="stack-card__title u-h4">Next.js</h3>
+            <p class="stack-card__text">For sites that need more than pages: dynamic data, user accounts, integrations and app-like features.</p>
+          </article>
+          <article class="stack-card">
+            <img class="stack-card__logo" src="assets/stack/sanity.png" alt="" width="48" height="48">
+            <span class="stack-card__type">Headless CMS</span>
+            <h3 class="stack-card__title u-h4">Sanity</h3>
+            <p class="stack-card__text">Structured content with live preview and custom editing workflows, paired with Astro or Next.js.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact ============================================================ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__inner container">
+        <div class="contact__intro">
+          <span class="badge badge--tint">Contact</span>
+          <h2 class="contact__title u-h2" id="contact-title">Let’s build your next website.</h2>
+          <p class="contact__lead u-body-4">Tell us a little about your project. We reply within one business day.</p>
+          <ol class="contact__steps">
+            <li>We review your brief and designs</li>
+            <li>A short call to agree scope and timeline</li>
+            <li>You get a fixed quote, then we start building</li>
+          </ol>
+        </div>
+
+        <!-- Highlighted email (shown while the form is switched off) -->
+        <div class="mail-card u-grid-bg">
+          <span class="mail-card__label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Email us directly
           </span>
-        </a>
-      </header>
+          <a class="mail-card__email" href="mailto:hello@miniflow.agency?subject=New%20project%20enquiry">hello@miniflow.agency</a>
+          <p class="mail-card__text">Share your designs, timeline and budget. A real person replies within one business day.</p>
+          <div class="mail-card__actions">
+            <a class="btn btn--secondary" data-roll href="mailto:hello@miniflow.agency?subject=New%20project%20enquiry">Send an email
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+            <button class="btn btn--ghost-light" data-roll type="button" id="copy-email" data-email="hello@miniflow.agency">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V4H4v12h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span data-roll-label>Copy email</span></button>
+            <span class="u-sr" id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
 
-      <div class="mf-columns">
-        <section class="mf-section mf-section--projects" aria-labelledby="projects-label">
-          <h2 class="mf-section__label" id="projects-label">SELECTED PROJECTS</h2>
-          <ul class="mf-list">
-            <li class="mf-list__item">
-              <a class="mf-link" href="https://riverside.com/" target="_blank" rel="noopener" aria-label="Riverside.com">
-                <span class="mf-link__main">
-                  <img class="mf-link__icon" src="assets/projects/riverside.png" alt="" width="32" height="32">
-                  <span class="mf-roll" aria-hidden="true">Riverside.com</span>
-                </span>
-                <span class="mf-swap mf-swap--diagonal" aria-hidden="true">
-                  <svg class="mf-swap__icon mf-swap__icon--current" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                  <svg class="mf-swap__icon mf-swap__icon--next" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                </span>
-              </a>
-            </li>
-            <li class="mf-list__item">
-              <a class="mf-link" href="https://www.sharewillow.com/" target="_blank" rel="noopener" aria-label="Sharewillow.com">
-                <span class="mf-link__main">
-                  <img class="mf-link__icon" src="assets/projects/sharewillow.png" alt="" width="32" height="32">
-                  <span class="mf-roll" aria-hidden="true">Sharewillow.com</span>
-                </span>
-                <span class="mf-swap mf-swap--diagonal" aria-hidden="true">
-                  <svg class="mf-swap__icon mf-swap__icon--current" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                  <svg class="mf-swap__icon mf-swap__icon--next" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                </span>
-              </a>
-            </li>
-            <li class="mf-list__item">
-              <a class="mf-link" href="https://www.workstreet.com/" target="_blank" rel="noopener" aria-label="Workstreet.com">
-                <span class="mf-link__main">
-                  <img class="mf-link__icon" src="assets/projects/workstreet.png" alt="" width="32" height="32">
-                  <span class="mf-roll" aria-hidden="true">Workstreet.com</span>
-                </span>
-                <span class="mf-swap mf-swap--diagonal" aria-hidden="true">
-                  <svg class="mf-swap__icon mf-swap__icon--current" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                  <svg class="mf-swap__icon mf-swap__icon--next" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                </span>
-              </a>
-            </li>
-            <li class="mf-list__item">
-              <a class="mf-link" href="https://www.gable.ai/" target="_blank" rel="noopener" aria-label="Gable.ai">
-                <span class="mf-link__main">
-                  <img class="mf-link__icon" src="assets/projects/gable.png" alt="" width="32" height="32">
-                  <span class="mf-roll" aria-hidden="true">Gable.ai</span>
-                </span>
-                <span class="mf-swap mf-swap--diagonal" aria-hidden="true">
-                  <svg class="mf-swap__icon mf-swap__icon--current" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                  <svg class="mf-swap__icon mf-swap__icon--next" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                </span>
-              </a>
-            </li>
-          </ul>
-        </section>
-
-        <section class="mf-section mf-section--stack" aria-labelledby="stack-label">
-          <h2 class="mf-section__label" id="stack-label">OUR TECH STACK</h2>
-          <ul class="mf-list">
-            <li class="mf-list__item mf-stack-item"><img class="mf-stack-item__icon" src="assets/stack/webflow.png" alt="" width="32" height="32">Webflow</li>
-            <li class="mf-list__item mf-stack-item"><img class="mf-stack-item__icon" src="assets/stack/astro.png" alt="" width="32" height="32">Astro</li>
-            <li class="mf-list__item mf-stack-item"><img class="mf-stack-item__icon" src="assets/stack/next.png" alt="" width="32" height="32">Next.js</li>
-            <li class="mf-list__item mf-stack-item"><img class="mf-stack-item__icon" src="assets/stack/sanity.png" alt="" width="32" height="32">Sanity</li>
-          </ul>
-        </section>
+        <!-- Contact form: switched off for now. Remove the "hidden" attribute to bring it back. -->
+        <form class="form" id="contact-form" novalidate hidden>
+          <div class="form__group">
+            <label class="form__label" for="f-name">Name</label>
+            <input class="field" id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="f-email">Email</label>
+            <input class="field" id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+          </div>
+          <div class="form__group form__group--full">
+            <label class="form__label" for="f-budget">Budget</label>
+            <select class="field" id="f-budget" name="budget" required>
+              <option value="" disabled selected>Select a range</option>
+              <option>Under $3,000</option>
+              <option>$3,000 – $5,000</option>
+              <option>$5,000 – $10,000</option>
+              <option>$10,000 – $20,000</option>
+              <option>$20,000+</option>
+            </select>
+          </div>
+          <fieldset class="form__group form__group--full options-wrap" style="border:0;margin:0;padding:0">
+            <legend class="form__label" style="margin-bottom:var(--space-3)">Services you’re looking for <span>(choose any)</span></legend>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="services" value="Figma to Webflow"><span>Figma to Webflow</span></label>
+              <label class="option"><input type="checkbox" name="services" value="Webflow development"><span>Webflow development</span></label>
+              <label class="option"><input type="checkbox" name="services" value="Astro development"><span>Astro development</span></label>
+              <label class="option"><input type="checkbox" name="services" value="Next.js development"><span>Next.js development</span></label>
+              <label class="option"><input type="checkbox" name="services" value="Sanity CMS setup"><span>Sanity CMS setup</span></label>
+              <label class="option"><input type="checkbox" name="services" value="Website migration"><span>Website migration</span></label>
+              <label class="option"><input type="checkbox" name="services" value="Ongoing support"><span>Ongoing support</span></label>
+            </div>
+          </fieldset>
+          <div class="form__group form__group--full">
+            <label class="form__label" for="f-message">Project details <span>(optional)</span></label>
+            <textarea class="field" id="f-message" name="message" rows="4" placeholder="Links to designs, timeline, anything we should know"></textarea>
+          </div>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+          <div class="form__footer">
+            <p class="form__note">We’ll only use your details to reply.</p>
+            <button class="btn btn--primary" data-roll type="submit">Send enquiry
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></button>
+          </div>
+        </form>
       </div>
-    </main>
+    </section>
 
-    <footer class="mf-footer">
-      <div class="mf-footer__inner">
-        <p class="mf-footer__copy">&copy; 2026 Miniflow. All rights reserved.</p>
-        <a class="mf-footer__social" href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" aria-label="Miniflow on LinkedIn">
-          <svg class="mf-footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>
-        </a>
-      </div>
-    </footer>
-  </div>
+  </main>
+
+  <!-- Footer ============================================================= -->
+  <footer class="footer">
+    <div class="footer__inner container">
+      <a class="logo" data-roll href="./" aria-label="Miniflow home">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+        <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+      </a>
+      <nav aria-label="Footer">
+        <ul class="footer__links">
+          <li><a href="#services" data-roll>Services</a></li>
+          <li><a href="#projects" data-roll>Projects</a></li>
+          <li><a href="#contact" data-roll>Contact</a></li>
+        </ul>
+      </nav>
+      <a class="footer__social" href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" aria-label="Miniflow on LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // Copy the email address to the clipboard
+    (function () {
+      var btn = document.getElementById('copy-email');
+      if (!btn || !navigator.clipboard) return;
+      var label = btn.querySelector('[data-roll-label]');
+      var status = document.getElementById('copy-status');
+      function setLabel(text) {
+        if (window.mfRoll) window.mfRoll.setText(label, text);
+        else label.textContent = text;
+      }
+      btn.addEventListener('click', function () {
+        navigator.clipboard.writeText(btn.dataset.email).then(function () {
+          setLabel('Copied!');
+          status.textContent = 'Email address copied to clipboard';
+          setTimeout(function () {
+            setLabel('Copy email');
+            status.textContent = '';
+          }, 1600);
+        });
+      });
+    })();
+
+    // The site is static (GitHub Pages), so the form opens the visitor's email app
+    // with everything filled in, addressed to hello@miniflow.agency.
+    (function () {
+      var form = document.getElementById('contact-form');
+      var status = document.getElementById('form-status');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          status.textContent = 'Please add your name, a valid email and a budget range.';
+          var firstInvalid = form.querySelector(':invalid');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        var data = new FormData(form);
+        var services = data.getAll('services');
+        var body = [
+          'Name: ' + data.get('name'),
+          'Email: ' + data.get('email'),
+          'Budget: ' + data.get('budget'),
+          'Services: ' + (services.length ? services.join(', ') : 'Not specified'),
+          '',
+          data.get('message') || ''
+        ].join('\n');
+
+        window.location.href = 'mailto:hello@miniflow.agency'
+          + '?subject=' + encodeURIComponent('New project enquiry from ' + data.get('name'))
+          + '&body=' + encodeURIComponent(body);
+
+        status.textContent = 'Opening your email app… If nothing happens, email us at hello@miniflow.agency.';
+      });
+    })();
+  </script>
 </body>
 </html>

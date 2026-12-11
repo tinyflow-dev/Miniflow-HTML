@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style Guide | Miniflow</title>
+  <meta name="description" content="Miniflow design system: colours, typography, spacing, components and assets.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#01270D">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+
+  <!-- Fonts: Geist (sans) + Fraunces (serif stand-in for P22 Mackinac Pro) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Geist:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="css/style-guide.css">
+</head>
+<body>
+
+  <header class="sg-header u-grid-bg">
+    <div class="container">
+      <span class="badge badge--lime">Design system · v1</span>
+      <h1 class="sg-header__title u-display">Miniflow <em>Style Guide</em></h1>
+      <p class="sg-header__lead u-body-4">
+        The colours, type, spacing, components and assets for the next version of the Miniflow site.
+        Based on the visual style of <a href="https://new-vertical.webflow.io/" target="_blank" rel="noopener">new-vertical.webflow.io</a>.
+        Click any colour to copy its hex code.
+      </p>
+    </div>
+  </header>
+
+  <nav class="sg-nav" aria-label="Style guide sections">
+    <ul>
+      <li><a href="#colors">Colours</a></li>
+      <li><a href="#typography">Typography</a></li>
+      <li><a href="#spacing">Spacing &amp; layout</a></li>
+      <li><a href="#radius">Radius, borders &amp; effects</a></li>
+      <li><a href="#buttons">Buttons</a></li>
+      <li><a href="#components">Components</a></li>
+      <li><a href="#assets">Icons &amp; assets</a></li>
+      <li><a href="#motion">Motion</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- 01 Colours ============================================== -->
+    <section class="sg-section" id="colors">
+      <div class="container">
+        <div class="sg-section__head">
+          <span class="sg-section__num">01</span>
+          <h2 class="sg-section__title u-h2">Colours</h2>
+        </div>
+
+        <h3 class="sg-sub">Brand</h3>
+        <div class="sg-swatches">
+          <button class="sg-swatch" type="button" data-hex="#3D8956"><span class="sg-swatch__chip" style="background:#3D8956"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Primary green</span><span class="sg-swatch__hex">#3D8956</span><span class="sg-swatch__var">--color-primary</span><span class="sg-swatch__use">Buttons, links, highlights</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#ECFEA8"><span class="sg-swatch__chip" style="background:#ECFEA8"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Lime</span><span class="sg-swatch__hex">#ECFEA8</span><span class="sg-swatch__var">--color-secondary</span><span class="sg-swatch__use">Secondary buttons, promo blocks</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#01270D"><span class="sg-swatch__chip" style="background:#01270D"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Deep green</span><span class="sg-swatch__hex">#01270D</span><span class="sg-swatch__var">--color-dark-green</span><span class="sg-swatch__use">CTA bands, dark panels</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#ED5A38"><span class="sg-swatch__chip" style="background:#ED5A38"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Orange</span><span class="sg-swatch__hex">#ED5A38</span><span class="sg-swatch__var">--color-orange</span><span class="sg-swatch__use">Data highlights, use sparingly</span></span></button>
+        </div>
+
+        <h3 class="sg-sub">Accent greens</h3>
+        <div class="sg-swatches">
+          <button class="sg-swatch" type="button" data-hex="#58B075"><span class="sg-swatch__chip" style="background:#58B075"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Accent green</span><span class="sg-swatch__hex">#58B075</span><span class="sg-swatch__var">--color-accent-green</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#6FB787"><span class="sg-swatch__chip" style="background:#6FB787"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Light green</span><span class="sg-swatch__hex">#6FB787</span><span class="sg-swatch__var">--color-light-green</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#C6F6D6"><span class="sg-swatch__chip" style="background:#C6F6D6"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Mint</span><span class="sg-swatch__hex">#C6F6D6</span><span class="sg-swatch__var">--color-mint</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#C3D67A"><span class="sg-swatch__chip" style="background:#C3D67A"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Lime dark</span><span class="sg-swatch__hex">#C3D67A</span><span class="sg-swatch__var">--color-lime-dark</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#FCFFF1"><span class="sg-swatch__chip" style="background:#FCFFF1"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Cream</span><span class="sg-swatch__hex">#FCFFF1</span><span class="sg-swatch__var">--color-cream</span></span></button>
+        </div>
+
+        <h3 class="sg-sub">Neutrals</h3>
+        <div class="sg-swatches">
+          <button class="sg-swatch" type="button" data-hex="#130E0D"><span class="sg-swatch__chip" style="background:#130E0D"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Ink</span><span class="sg-swatch__hex">#130E0D</span><span class="sg-swatch__var">--color-ink</span><span class="sg-swatch__use">Main text</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#242424"><span class="sg-swatch__chip" style="background:#242424"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Dark background</span><span class="sg-swatch__hex">#242424</span><span class="sg-swatch__var">--color-dark-bg</span><span class="sg-swatch__use">Dark sections</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#5B5B5B"><span class="sg-swatch__chip" style="background:#5B5B5B"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Gray 700</span><span class="sg-swatch__hex">#5B5B5B</span><span class="sg-swatch__var">--color-gray-700</span><span class="sg-swatch__use">Secondary text</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#707070"><span class="sg-swatch__chip" style="background:#707070"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Gray 500</span><span class="sg-swatch__hex">#707070</span><span class="sg-swatch__var">--color-gray-500</span><span class="sg-swatch__use">Card copy, captions</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#B6B7B4"><span class="sg-swatch__chip" style="background:#B6B7B4"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Gray 300</span><span class="sg-swatch__hex">#B6B7B4</span><span class="sg-swatch__var">--color-gray-300</span><span class="sg-swatch__use">Muted text on dark</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#DADADA"><span class="sg-swatch__chip" style="background:#DADADA"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Border</span><span class="sg-swatch__hex">#DADADA</span><span class="sg-swatch__var">--color-border</span><span class="sg-swatch__use">Dividers, outlines</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#E4E5E1"><span class="sg-swatch__chip" style="background:#E4E5E1"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Surface gray</span><span class="sg-swatch__hex">#E4E5E1</span><span class="sg-swatch__var">--color-surface-gray</span><span class="sg-swatch__use">Icon tiles, card borders</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#F2F2F2"><span class="sg-swatch__chip" style="background:#F2F2F2"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Light</span><span class="sg-swatch__hex">#F2F2F2</span><span class="sg-swatch__var">--color-light</span><span class="sg-swatch__use">Page background</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#F4F4F4"><span class="sg-swatch__chip" style="background:#F4F4F4"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">Field background</span><span class="sg-swatch__hex">#F4F4F4</span><span class="sg-swatch__var">--color-background</span><span class="sg-swatch__use">Inputs</span></span></button>
+          <button class="sg-swatch" type="button" data-hex="#FFFFFF"><span class="sg-swatch__chip" style="background:#FFFFFF"></span><span class="sg-swatch__meta"><span class="sg-swatch__name">White</span><span class="sg-swatch__hex">#FFFFFF</span><span class="sg-swatch__var">--color-white</span><span class="sg-swatch__use">Cards, panels</span></span></button>
+        </div>
+
+        <p class="sg-note">
+          Typical pairings: ink text on light or white; white or mint text on deep green; ink text on lime.
+          Avoid small white text on lime or mint, because the contrast is too low.
+        </p>
+      </div>
+    </section>
+
+    <!-- 02 Typography =========================================== -->
+    <section class="sg-section" id="typography">
+      <div class="container">
+        <div class="sg-section__head">
+          <span class="sg-section__num">02</span>
+          <h2 class="sg-section__title u-h2">Typography</h2>
+        </div>
+
+        <h3 class="sg-sub">Font families</h3>
+        <div class="sg-fonts">
+          <div class="sg-font">
+            <span class="badge badge--tint">Primary · Sans</span>
+            <span class="sg-font__sample" style="font-family:var(--font-sans);font-weight:500">Aa</span>
+            <div>
+              <strong>Geist</strong>
+              <p class="card__text u-body-2">Body text, UI, buttons, labels and the display headline. Weights 400 / 500 / 600.</p>
+            </div>
+            <span class="sg-font__chars" style="font-family:var(--font-sans)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 !?&amp;@</span>
+          </div>
+          <div class="sg-font">
+            <span class="badge badge--tint">Secondary · Serif</span>
+            <span class="sg-font__sample" style="font-family:var(--font-serif);font-weight:500;letter-spacing:-0.06em">Aa</span>
+            <div>
+              <strong>Fraunces</strong>
+              <p class="card__text u-body-2">Headings H1 to H5. Weight 500 with tight negative letter-spacing.
+                Stands in for <em>P22 Mackinac Pro</em>, the commercial serif on the reference site.</p>
+            </div>
+            <span class="sg-font__chars" style="font-family:var(--font-serif)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 !?&amp;@</span>
+          </div>
+        </div>
+
+        <h3 class="sg-sub">Headings</h3>
+        <div class="sg-scale">
+          <div class="sg-scale__row">
+            <div class="sg-scale__label"><strong>Display</strong><span>Geist 500 · 42 → 60px</span><span>LH 1.2 · LS −0.04em</span></div>
+            <p class="sg-scale__sample u-display">Great product, <span class="u-primary">better site.</span></p>
+          </div>
+          <div class="sg-scale__row">
+            <div class="sg-scale__label"><strong>Heading 1</strong><span>Serif 500 · 36 → 52px</span><span>LH 1.2 · LS −0.06em</span></div>
+            <p class="sg-scale__sample u-h1">Websites for agency teams</p>
+          </div>
+          <div class="sg-scale__row">
+            <div class="sg-scale__label"><strong>Heading 2</strong><span>Serif 500 · 30 → 44px</span><span>LH 1.18 · LS −0.04em</span></div>
+            <p class="sg-scale__sample u-h2">Built to hold the line</p>
+          </div>
+          <div class="sg-scale__row">
+            <div class="sg-scale__label"><strong>Heading 3</strong><span>Serif 500 · 24 → 32px</span><span>LH 1.25 · LS −0.06em</span></div>
+            <p class="sg-scale__sample u-h3">Shipped on Webflow, Astro and Next.js</p>
+          </div>
+          <div class="sg-scale__row">
+            <div class="sg-scale__label"><strong>Heading 4</strong><span>Serif 500 · 18 → 24px</span><span>LH 1.33 · LS −0.03em</span></div>
+            <p class="sg-scale__sample u-h4">Design handoff to launch in weeks</p>
+          </div>
+          <div class="sg-scale__row">
+            <div class="sg-scale__label"><strong>Heading 5</strong><span>Serif 500 · 15 → 20px</span><span>LH 1.4 · LS −0.04em</span></div>
+            <p class="sg-scale__sample u-h5">A development partner, not a vendor</p>
+          </div>
+          <div class="sg-scale__row">
+            <div class="sg-scale__label"><strong>Heading 6</strong><span>Geist 600 · 13 → 14px</span><span>LH 1.4</span></div>
+            <p class="sg-scale__sample u-h6">Selected projects</p>
+          </div>
+        </div>
+
+        <h3 class="sg-sub">Body &amp; titles</h3>
+        <div class="sg-scale">
+          <div class="sg-scale__row">
+            <div class="sg-scale__label"><strong>Title 1</strong><span>Geist 400 · 20px</span><span>LH 1.4 · LS −0.04em</span></div>
+            <p class="sg-scale__sample u-title-1">Lead text for card titles and intros.</p>
+          </div>
+          <div class="sg-scale__row">
+            <div class="sg-scale__label"><strong>Title 2</strong><span>Geist 400 · 17 → 18px</span><span>LH 1.44 · LS −0.02em</span></div>
+            <p class="sg-scale__sample u-title-2">Supporting lead text under section headings.</p>
+          </div>
+          <div class="sg-scale__row">
+            <div class="sg-scale__label"><strong>Body 4</strong><span>Geist 400 · 16 → 18px</span><span>LH 1.4 · LS −0.01em</span></div>
+            <p class="sg-scale__sample u-body-4">Large paragraphs in hero and intro sections.</p>
+          </div>
+          <div class="sg-scale__row">
+            <div class="sg-scale__label"><strong>Body 3 · default</strong><span>Geist 400 · 15 → 16px</span><span>LH 1.4</span></div>
+            <p class="sg-scale__sample u-body-3">The default size for all running text on the site. Comfortable for long reading, with a 1.4 line height.</p>
+          </div>
+          <div class="sg-scale__row">
+            <div class="sg-scale__label"><strong>Body 2</strong><span>Geist 400/600 · 14 → 15px</span><span>LH 1.4</span></div>
+            <p class="sg-scale__sample u-body-2">Button labels (600), navigation, card copy.</p>
+          </div>
+          <div class="sg-scale__row">
+            <div class="sg-scale__label"><strong>Body 1</strong><span>Geist 400 · 13 → 14px</span><span>LH 1.4</span></div>
+            <p class="sg-scale__sample u-body-1">Small print, metadata, footer links.</p>
+          </div>
+          <div class="sg-scale__row">
+            <div class="sg-scale__label"><strong>Body 5</strong><span>Geist 400 · 12px</span><span>LS +0.02em</span></div>
+            <p class="sg-scale__sample u-body-5">Badges, tags and captions</p>
+          </div>
+        </div>
+
+        <p class="sg-note">
+          Headings use the serif; everything else uses Geist. Highlight one phrase in a headline with
+          <code>.u-primary</code> (green), as in the Display sample. All sizes scale smoothly between a 375px and a 1440px screen.
+        </p>
+      </div>
+    </section>
+
+    <!-- 03 Spacing & layout ===================================== -->
+    <section class="sg-section" id="spacing">
+      <div class="container">
+        <div class="sg-section__head">
+          <span class="sg-section__num">03</span>
+          <h2 class="sg-section__title u-h2">Spacing &amp; layout</h2>
+        </div>
+
+        <h3 class="sg-sub">Spacing scale</h3>
+        <div class="sg-spacing">
+          <div class="sg-spacing__row"><span>--space-1</span><span>4px</span><span class="sg-spacing__bar" style="width:4px"></span></div>
+          <div class="sg-spacing__row"><span>--space-2</span><span>6px</span><span class="sg-spacing__bar" style="width:6px"></span></div>
+          <div class="sg-spacing__row"><span>--space-3</span><span>8px</span><span class="sg-spacing__bar" style="width:8px"></span></div>
+          <div class="sg-spacing__row"><span>--space-4</span><span>12px</span><span class="sg-spacing__bar" style="width:12px"></span></div>
+          <div class="sg-spacing__row"><span>--space-5</span><span>16px</span><span class="sg-spacing__bar" style="width:16px"></span></div>
+          <div class="sg-spacing__row"><span>--space-6</span><span>20px</span><span class="sg-spacing__bar" style="width:20px"></span></div>
+          <div class="sg-spacing__row"><span>--space-7</span><span>24px</span><span class="sg-spacing__bar" style="width:24px"></span></div>
+          <div class="sg-spacing__row"><span>--space-8</span><span>32px</span><span class="sg-spacing__bar" style="width:32px"></span></div>
+          <div class="sg-spacing__row"><span>--space-9</span><span>40px</span><span class="sg-spacing__bar" style="width:40px"></span></div>
+          <div class="sg-spacing__row"><span>--space-10</span><span>56px</span><span class="sg-spacing__bar" style="width:56px"></span></div>
+          <div class="sg-spacing__row"><span>--space-11</span><span>60px</span><span class="sg-spacing__bar" style="width:60px"></span></div>
+          <div class="sg-spacing__row"><span>--space-12</span><span>80px</span><span class="sg-spacing__bar" style="width:80px"></span></div>
+        </div>
+
+        <h3 class="sg-sub">Section &amp; container</h3>
+        <div class="sg-layout">
+          <div class="sg-layout__inner">
+            <span>.container: max-width 1160px, centred<br>
+            .section: padding 48 → 100px top/bottom, 16 → 32px left/right</span>
+          </div>
+        </div>
+
+        <div class="sg-grid" style="margin-top:var(--space-4)">
+          <div class="sg-tile"><strong>Container</strong><span>1160px max width</span></div>
+          <div class="sg-tile"><strong>Section spacing</strong><span>48 → 100px vertical</span></div>
+          <div class="sg-tile"><strong>Side padding</strong><span>16 → 32px horizontal</span></div>
+          <div class="sg-tile"><strong>Card padding</strong><span>32px (24px tablet, 16px mobile)</span></div>
+        </div>
+
+        <h3 class="sg-sub">Breakpoints</h3>
+        <div class="sg-grid">
+          <div class="sg-tile"><strong>Desktop</strong><span>992px and up</span></div>
+          <div class="sg-tile"><strong>Tablet</strong><span>≤ 991px</span></div>
+          <div class="sg-tile"><strong>Mobile landscape</strong><span>≤ 767px</span></div>
+          <div class="sg-tile"><strong>Mobile portrait</strong><span>≤ 479px</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Radius, borders, effects ============================ -->
+    <section class="sg-section" id="radius">
+      <div class="container">
+        <div class="sg-section__head">
+          <span class="sg-section__num">04</span>
+          <h2 class="sg-section__title u-h2">Radius, borders &amp; effects</h2>
+        </div>
+
+        <h3 class="sg-sub">Corner radius</h3>
+        <div class="sg-grid">
+          <div class="sg-tile"><div class="sg-tile__demo" style="background:var(--color-primary);border-radius:0"></div><strong>None · 0</strong><span>Cards, panels</span></div>
+          <div class="sg-tile"><div class="sg-tile__demo" style="background:var(--color-primary);border-radius:var(--radius-sm)"></div><strong>Small · 6px</strong><span>Small chips</span></div>
+          <div class="sg-tile"><div class="sg-tile__demo" style="background:var(--color-primary);border-radius:var(--radius-field)"></div><strong>Field · 40px</strong><span>Inputs</span></div>
+          <div class="sg-tile"><div class="sg-tile__demo" style="background:var(--color-primary);border-radius:var(--radius-pill)"></div><strong>Pill · 64px</strong><span>Buttons, badges, social chips</span></div>
+        </div>
+        <p class="sg-note">The style mixes sharp-cornered cards with fully rounded, pill-shaped buttons, badges and inputs.</p>
+
+        <h3 class="sg-sub">Borders</h3>
+        <div class="sg-grid">
+          <div class="sg-tile"><div class="sg-tile__demo" style="background:var(--color-white);border:1px solid var(--color-border)"></div><strong>Solid · 1px #DADADA</strong><span>Outlines, tables</span></div>
+          <div class="sg-tile"><div class="sg-tile__demo" style="background:var(--color-white);border-top:1px dashed var(--color-border)"></div><strong>Dashed · 1px #DADADA</strong><span>Dividers inside cards and lists</span></div>
+          <div class="sg-tile"><div class="sg-tile__demo" style="background:var(--color-white);border-left:2px solid var(--color-primary)"></div><strong>Accent left · 2px</strong><span>Labels and quote markers</span></div>
+          <div class="sg-tile"><div class="sg-tile__demo" style="background:var(--color-dark-green);border:1px solid #FFFFFF0A"></div><strong>On dark · white 4%</strong><span>Card edges on dark sections</span></div>
+        </div>
+
+        <h3 class="sg-sub">Effects</h3>
+        <div class="sg-grid">
+          <div class="sg-tile"><div class="sg-tile__demo sg-tile__demo--center"><div style="width:60%;height:48px;background:var(--color-white);box-shadow:var(--shadow-soft)"></div></div><strong>Soft shadow</strong><span>--shadow-soft. Lifted elements (used rarely)</span></div>
+          <div class="sg-tile"><div class="sg-tile__demo sg-tile__demo--center"><div style="width:16px;height:16px;border-radius:50%;background:var(--color-orange);box-shadow:var(--ring-orange)"></div></div><strong>Orange ring</strong><span>--ring-orange. Data points, alerts</span></div>
+          <div class="sg-tile"><div class="sg-tile__demo u-grid-bg" style="background-color:var(--color-dark-green)"></div><strong>Grid pattern</strong><span>.u-grid-bg. 10px line grid on sections</span></div>
+          <div class="sg-tile"><div class="sg-tile__demo" style="background:#FFFFFF0D;backdrop-filter:blur(4px);background-color:var(--color-dark-bg)"></div><strong>Glass on dark</strong><span>White 5% + 4px blur</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Buttons ============================================= -->
+    <section class="sg-section" id="buttons">
+      <div class="container">
+        <div class="sg-section__head">
+          <span class="sg-section__num">05</span>
+          <h2 class="sg-section__title u-h2">Buttons</h2>
+        </div>
+
+        <h3 class="sg-sub">On light (hover to see each state)</h3>
+        <div class="sg-row">
+          <a class="btn btn--primary" href="#buttons">Book a call
+            <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+          <a class="btn" href="#buttons">See our work
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn--secondary" href="#buttons">Get a quote
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn--dark" href="#buttons">Contact us
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="sg-row sg-row--dark u-grid-bg">
+          <a class="btn btn--green" href="#buttons">Start a project
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn--light" href="#buttons">Learn more
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn--secondary" href="#buttons">Get a quote
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+        </div>
+
+        <div class="sg-grid" style="margin-top:var(--space-4)">
+          <div class="sg-tile"><strong>.btn--primary</strong><span>Green fill → hover: outline, ink text. Main call to action.</span></div>
+          <div class="sg-tile"><strong>.btn (default)</strong><span>Green outline → hover: green fill, white text.</span></div>
+          <div class="sg-tile"><strong>.btn--secondary</strong><span>Lime fill, ink text → hover: green fill.</span></div>
+          <div class="sg-tile"><strong>.btn--dark / --light</strong><span>Ink or white fill → hover: green fill.</span></div>
+          <div class="sg-tile"><strong>.btn--green</strong><span>For dark sections. Green fill → hover: lime fill.</span></div>
+          <div class="sg-tile"><strong>Anatomy</strong><span>Pill, 12 × 24px padding, Geist 600 14–15px, 10px gap, 13px icon, 0.3s ease.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Components ========================================== -->
+    <section class="sg-section" id="components">
+      <div class="container">
+        <div class="sg-section__head">
+          <span class="sg-section__num">06</span>
+          <h2 class="sg-section__title u-h2">Components</h2>
+        </div>
+
+        <h3 class="sg-sub">Badges &amp; tags</h3>
+        <div class="sg-row">
+          <span class="badge">Case study</span>
+          <span class="badge badge--light">Webflow</span>
+          <span class="badge badge--lime">New</span>
+          <span class="badge badge--tint">
+            <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>
+            Our process</span>
+          <span class="tag"><span class="tag__key">Speed</span><span class="tag__value">+42%</span></span>
+          <a class="chip" href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn</a>
+        </div>
+
+        <h3 class="sg-sub">Cards</h3>
+        <div class="sg-cards">
+          <article class="card">
+            <span class="badge" style="align-self:flex-start">Webflow</span>
+            <h4 class="u-h4" style="margin:var(--space-3) 0 0">Marketing site rebuild</h4>
+            <p class="card__text">A white card with sharp corners. Grey body copy and a dashed divider above the footer.</p>
+            <div class="card__footer"><span class="u-body-2">Riverside.com</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          </article>
+          <article class="card card--outline" style="background:var(--color-light)">
+            <span class="card__icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h4 class="u-h4" style="margin:var(--space-5) 0 0">Outlined card</h4>
+            <p class="card__text">A 1px surface-gray border with a square icon tile. For feature lists and choices.</p>
+          </article>
+          <article class="card card--dark u-grid-bg">
+            <span class="badge badge--lime" style="align-self:flex-start">Results</span>
+            <h4 class="u-h4" style="margin:var(--space-3) 0 0">Dark green card</h4>
+            <p class="card__text">For CTAs and stats. Mint body text, lime accents and the grid pattern.</p>
+          </article>
+        </div>
+
+        <h3 class="sg-sub">Form field</h3>
+        <form class="sg-form" onsubmit="return false">
+          <div>
+            <label class="sg-form__label" for="sg-name">Name</label>
+            <input class="field" id="sg-name" type="text" placeholder="Your name">
+          </div>
+          <div>
+            <label class="sg-form__label" for="sg-email">Work email</label>
+            <input class="field" id="sg-email" type="email" placeholder="you@company.com">
+          </div>
+          <button class="btn btn--primary" type="submit" style="justify-content:center">Send message</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 07 Icons & assets ====================================== -->
+    <section class="sg-section" id="assets">
+      <div class="container">
+        <div class="sg-section__head">
+          <span class="sg-section__num">07</span>
+          <h2 class="sg-section__title u-h2">Icons &amp; assets</h2>
+        </div>
+
+        <h3 class="sg-sub">Icons: 2px stroke, square joins, currentColor</h3>
+        <div class="sg-icons">
+          <div class="sg-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Chevron</div>
+          <div class="sg-icon"><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg>Send</div>
+          <div class="sg-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>External</div>
+          <div class="sg-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Arrow</div>
+          <div class="sg-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2"/></svg>Plus</div>
+          <div class="sg-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Check</div>
+          <div class="sg-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2"/></svg>Menu</div>
+          <div class="sg-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Close</div>
+          <div class="sg-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Mail</div>
+          <div class="sg-icon"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</div>
+        </div>
+
+        <h3 class="sg-sub">Logo</h3>
+        <div class="sg-logos">
+          <div class="sg-logos__panel">
+            <span class="logo" role="img" aria-label="Miniflow">
+              <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+              <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+            </span>
+            <span class="sg-logos__label">On light</span>
+          </div>
+          <div class="sg-logos__panel sg-logos__panel--dark u-grid-bg">
+            <span class="logo logo--on-dark" role="img" aria-label="Miniflow">
+              <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+              <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+            </span>
+            <span class="sg-logos__label">On deep green</span>
+          </div>
+        </div>
+        <p class="sg-note">
+          The mark and the “flow” half of the wordmark use <code>--color-logo</code>, which is set to the primary green (#3D8956).
+          On deep green, “flow” switches to lime so it stays readable.
+        </p>
+
+        <h3 class="sg-sub">Imagery</h3>
+        <div class="sg-grid">
+          <div class="sg-tile">
+            <div class="sg-tile__demo sg-tile__demo--center" style="gap:8px;display:flex;justify-content:center">
+              <img src="assets/stack/webflow.png" alt="" width="32" height="32" style="border-radius:8px">
+              <img src="assets/stack/astro.png" alt="" width="32" height="32" style="border-radius:8px">
+              <img src="assets/stack/next.png" alt="" width="32" height="32" style="border-radius:8px">
+              <img src="assets/stack/sanity.png" alt="" width="32" height="32" style="border-radius:8px">
+            </div>
+            <strong>Tech logos</strong><span>32px, 8px radius. assets/stack/</span>
+          </div>
+          <div class="sg-tile">
+            <div class="sg-tile__demo" style="background:linear-gradient(135deg,var(--color-dark-green),var(--color-primary))"></div>
+            <strong>Imagery</strong><span>Product screenshots on flat green or light panels, square corners, no drop shadows.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Motion ============================================== -->
+    <section class="sg-section" id="motion">
+      <div class="container">
+        <div class="sg-section__head">
+          <span class="sg-section__num">08</span>
+          <h2 class="sg-section__title u-h2">Motion</h2>
+        </div>
+        <div class="sg-grid">
+          <div class="sg-tile"><div class="sg-tile__demo" style="display:flex;align-items:center;padding-left:12px"><div class="sg-motion"></div></div><strong>Hover me</strong><span>0.3s, cubic-bezier(0, 0, .2, 1)</span></div>
+          <div class="sg-tile"><strong>Fast · 0.2s</strong><span>Colour and opacity changes: links, chips, icons.</span></div>
+          <div class="sg-tile"><strong>Base · 0.3s ease</strong><span>Buttons and image zoom on cards.</span></div>
+          <div class="sg-tile"><strong>Reduced motion</strong><span>All transitions turn off for users who ask for reduced motion.</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="sg-footer">
+    <div class="container">
+      <span>&copy; 2026 Miniflow. Internal style guide.</span>
+      <a class="u-primary" href="./">Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    // Click a colour swatch to copy its hex code
+    document.querySelectorAll('.sg-swatch').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(el.dataset.hex).then(function () {
+          el.classList.add('is-copied');
+          setTimeout(function () { el.classList.remove('is-copied'); }, 1200);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

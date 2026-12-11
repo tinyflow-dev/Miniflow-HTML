@@ -12,7 +12,8 @@
 
 :root {
   /* Brand */
-  --color-primary: #3D8956;        /* forest green: buttons, links, highlights */
+  --color-primary: #3D8956;        /* forest green: logo, large headings, icons, borders */
+  --color-primary-strong: #2F7046; /* deeper green for small text and fills behind white text (AA 4.5:1+) */
   --color-secondary: #ECFEA8;      /* lime: secondary buttons, promo blocks */
   --color-dark-green: #01270D;     /* deep green: CTA bands, dark panels */
   --color-accent-green: #58B075;   /* mid green: badges, chart fills */
@@ -29,7 +30,7 @@
   --color-white: #FFFFFF;
   --color-dark-bg: #242424;        /* dark sections */
   --color-gray-700: #5B5B5B;       /* secondary text on light */
-  --color-gray-500: #707070;       /* body copy in cards, captions */
+  --color-gray-500: #666666;       /* body copy in cards, captions (5.1:1 on the page background) */
   --color-gray-300: #B6B7B4;       /* muted text on dark */
   --color-surface-gray: #E4E5E1;   /* icon tiles, card borders */
   --color-background: #F4F4F4;     /* form fields */
@@ -191,7 +192,7 @@ main:focus { outline: none; }
 .u-body-5 { font-size: var(--text-body-5); letter-spacing: 0.02em; }
 .u-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .u-muted { color: var(--color-gray-500); }
-.u-primary { color: var(--color-primary); }
+.u-primary { color: var(--color-primary-strong); }
 
 /* --------------------------------------------------------------------------
    Components
@@ -199,7 +200,7 @@ main:focus { outline: none; }
 
 /* Button: outline by default; variants are filled. Pill shape, icon on the right. */
 .btn {
-  --_hover-bg: var(--color-primary);
+  --_hover-bg: var(--color-primary-strong);
   --_hover-color: var(--color-white);
   display: inline-flex;
   align-items: center;
@@ -227,8 +228,8 @@ main:focus { outline: none; }
 }
 
 .btn--primary {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
+  border-color: var(--color-primary-strong);
+  background: var(--color-primary-strong);
   color: var(--color-white);
 }
 
@@ -258,7 +259,7 @@ main:focus { outline: none; }
 
 .btn--green {
   border-color: var(--color-light-green);
-  background: var(--color-primary);
+  background: var(--color-primary-strong);
   color: var(--color-white);
 }
 
@@ -305,7 +306,7 @@ main:focus { outline: none; }
    green copy rolls in from below. Letters are split by js/roll.js. */
 .roll {
   --roll-h: 1.2em;
-  --roll-copy: var(--color-primary);
+  --roll-copy: var(--color-primary-strong);
   display: inline-flex;
   height: var(--roll-h);
   overflow: hidden;
@@ -337,7 +338,7 @@ main:focus { outline: none; }
 
 /* With reduced motion, fall back to a simple colour change */
 @media (prefers-reduced-motion: reduce) {
-  a[data-roll]:not(.btn, .logo):is(:hover, :focus-visible) { color: var(--color-primary); }
+  a[data-roll]:not(.btn, .logo):is(:hover, :focus-visible) { color: var(--color-primary-strong); }
 }
 
 /* Wrapper that js/roll.js puts around a split label */
@@ -436,14 +437,14 @@ main:focus { outline: none; }
   gap: var(--space-3);
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-pill);
-  background: var(--color-primary);
+  background: var(--color-primary-strong);
   color: var(--color-white);
   font-size: var(--text-body-5);
   letter-spacing: 0.02em;
 }
 
 .badge--light { background: var(--color-light); color: var(--color-dark-bg); }
-.badge--tint  { background: #3D89560F; color: var(--color-primary); }
+.badge--tint  { background: #3D89560F; color: var(--color-primary-strong); }
 .badge--lime  { background: var(--color-secondary); color: var(--color-dark-green); }
 
 /* Key/value tag (two-tone) */
@@ -600,7 +601,7 @@ main:focus { outline: none; }
   transition: color var(--duration-fast);
 }
 
-.sg-nav a:hover { color: var(--color-primary); }
+.sg-nav a:hover { color: var(--color-primary-strong); }
 
 .sg-section {
   padding: var(--space-12) var(--section-inline) 0;
@@ -619,7 +620,7 @@ main:focus { outline: none; }
 }
 
 .sg-section__num {
-  color: var(--color-primary);
+  color: var(--color-primary-strong);
   font-size: var(--text-body-1);
   font-variant-numeric: tabular-nums;
 }
@@ -690,7 +691,7 @@ main:focus { outline: none; }
 
 .sg-swatch.is-copied .sg-swatch__hex::after {
   content: "  copied";
-  color: var(--color-primary);
+  color: var(--color-primary-strong);
 }
 
 /* Type specimens */
@@ -830,7 +831,7 @@ main:focus { outline: none; }
   margin-inline: auto;
   border: 1px dashed var(--color-primary);
   background: #3D89560F;
-  color: var(--color-primary);
+  color: var(--color-primary-strong);
   font-size: var(--text-body-1);
   text-align: center;
 }

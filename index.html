@@ -55,8 +55,48 @@
       setTimeout(function () { if (!window.mfReveal) r.classList.remove("reveal-ready"); }, 3000);
     })(document.documentElement);
   </script>
+
+  <!-- Google Tag Manager (GTM-T4N3ZJG5), loaded without slowing the page:
+       the dataLayer is ready immediately, but gtm.js is only fetched once the
+       page has fully loaded and the browser is idle, or on the first click,
+       tap or key press if that comes sooner. -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    (function (w, d) {
+      var done = false;
+      var events = ["pointerdown", "keydown", "touchstart"];
+      function load() {
+        if (done) return;
+        done = true;
+        events.forEach(function (e) { w.removeEventListener(e, load); });
+        var s = d.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-T4N3ZJG5";
+        d.head.appendChild(s);
+      }
+      function whenIdle() {
+        // after the next painted frame, then when the main thread is free
+        w.requestAnimationFrame(function () {
+          w.setTimeout(function () {
+            if ("requestIdleCallback" in w) w.requestIdleCallback(load, { timeout: 3000 });
+            else w.setTimeout(load, 1500);
+          }, 0);
+        });
+      }
+      if (d.readyState === "complete") whenIdle();
+      else w.addEventListener("load", whenIdle, { once: true });
+      events.forEach(function (e) { w.addEventListener(e, load, { once: true, passive: true }); });
+    })(window, document);
+  </script>
+  <!-- End Google Tag Manager -->
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4N3ZJG5" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a class="skip-link" href="#main">Skip to content</a>
 
 

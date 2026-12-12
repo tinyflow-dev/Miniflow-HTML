@@ -181,6 +181,86 @@
   color: var(--color-primary);
 }
 
+/* Featured review (between hero and brands) --------------------------------- */
+
+.spotlight {
+  padding: 0 var(--section-inline) var(--space-12);
+}
+
+.spotlight__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 0;
+  border: 1px solid var(--color-surface-gray);
+  background: var(--color-white);
+}
+
+.spotlight__quote {
+  margin: 0;
+  padding: var(--space-9) var(--space-10);
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.spotlight__quote p { margin: 0; }
+
+.spotlight__client {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-6);
+  min-width: 280px;
+  padding: var(--space-9);
+  border-left: 1px solid var(--color-surface-gray);
+}
+
+.spotlight__stars { width: auto; height: 14px; }
+
+.spotlight__person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.spotlight__avatar {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: var(--radius-round);
+  object-fit: cover;
+}
+
+.spotlight__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spotlight__name { font-weight: 600; }
+
+.spotlight__role {
+  color: var(--color-gray-500);
+  font-size: var(--text-body-2);
+}
+
+.spotlight__logo { width: auto; height: 24px; }
+
+@media (max-width: 767px) {
+  .spotlight__card { grid-template-columns: 1fr; }
+  .spotlight__quote { padding: var(--space-7); }
+  .spotlight__client {
+    min-width: 0;
+    padding: var(--space-7);
+    border-left: 0;
+    border-top: 1px solid var(--color-surface-gray);
+  }
+}
+
 /* Brands ------------------------------------------------------------------- */
 
 .brands {

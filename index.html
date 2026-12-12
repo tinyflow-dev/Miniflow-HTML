@@ -113,11 +113,13 @@
       <ul class="nav__center" aria-hidden="true">
         <li><a class="nav__link" data-roll href="#services" tabindex="-1">Services</a></li>
         <li><a class="nav__link" data-roll href="#projects" tabindex="-1">Projects</a></li>
+        <li><a class="nav__link" data-roll href="#reviews" tabindex="-1">Reviews</a></li>
       </ul>
       <nav class="nav__right" aria-label="Main">
         <ul class="nav__links">
           <li><a class="nav__link" data-roll href="#services">Services</a></li>
           <li><a class="nav__link" data-roll href="#projects">Projects</a></li>
+          <li><a class="nav__link" data-roll href="#reviews">Reviews</a></li>
         </ul>
         <a class="btn btn--primary nav__cta" data-roll href="#contact">Contact us
           <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
@@ -500,6 +502,7 @@
         <ul class="footer__links">
           <li><a href="#services" data-roll>Services</a></li>
           <li><a href="#projects" data-roll>Projects</a></li>
+          <li><a href="#reviews" data-roll>Reviews</a></li>
         </ul>
       </nav>
       <a class="footer__social" href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" aria-label="Miniflow on LinkedIn">
@@ -521,11 +524,20 @@
       }
       btn.addEventListener('click', function () {
         navigator.clipboard.writeText(btn.dataset.email).then(function () {
+          // keep the button exactly as wide as "Copy email" while it says "Copied!"
+          if (!btn.style.width) btn.style.width = btn.getBoundingClientRect().width + 'px';
           setLabel('Copied!');
           status.textContent = 'Email address copied to clipboard';
-          setTimeout(function () {
+          // restart the thumbs-up blink-and-fly-away animation
+          btn.classList.remove('is-copied');
+          void btn.offsetWidth;
+          btn.classList.add('is-copied');
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
             setLabel('Copy email');
             status.textContent = '';
+            btn.classList.remove('is-copied');
+            btn.style.width = '';
           }, 1600);
         });
       });

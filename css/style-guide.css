@@ -571,12 +571,12 @@ main:focus { outline: none; }
 .field::placeholder { color: var(--color-gray-500); }
 .field:focus { outline: none; border-color: var(--color-primary); }
 
-/* Background pattern: 10px grid lines */
+/* Background pattern: 30px grid lines */
 .u-grid-bg {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 10px 10px;
+  background-size: 30px 30px;
 }
 
 /* Section + container */

@@ -122,6 +122,8 @@
 
 .nav__links > li:nth-child(2),
 .nav__center > li:nth-child(2) { --i: 1; }
+.nav__links > li:nth-child(3),
+.nav__center > li:nth-child(3) { --i: 2; }
 
 /* Right links: hidden when scrolled, or while Contact has keyboard focus */
 html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav__links > li,
@@ -164,7 +166,7 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 /* Phones: no room for centred links beside the logo and button, so the
    scrolled bar shows just the logo and "Contact us" (the real links are
    still reachable by keyboard and screen reader on the right). */
-@media (max-width: 599px) {
+@media (max-width: 679px) {
   .nav__center { display: none; }
 }
 
@@ -227,7 +229,7 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   background-image:
     linear-gradient(to right, rgb(0 0 0 / 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(0 0 0 / 0.035) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-size: 30px 30px;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
 }
@@ -312,11 +314,11 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 
 /* Decorative: corner handles, like a selected frame in a design tool */
 .spotlight__card::before {
-  --_h: 9px;
+  --_h: 10px;
   --_c: linear-gradient(var(--color-primary), var(--color-primary));
   content: "";
   position: absolute;
-  inset: -5px;
+  inset: -4.5px; /* centres the 10px squares on the 1px border */
   pointer-events: none;
   background:
     var(--_c) top left / var(--_h) var(--_h) no-repeat,
@@ -374,7 +376,7 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   background-image:
     linear-gradient(to right, rgb(61 137 86 / 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(61 137 86 / 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-size: 10px 10px;
   background-position: -1px -1px;
 }
 
@@ -564,6 +566,24 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 .project__link svg {
   width: 16px;
   height: 16px;
+}
+
+/* Hovering the project image plays the "Visit website" animation too,
+   hinting that the image opens the same site. */
+@media (prefers-reduced-motion: no-preference) {
+  .project:has(.project__media:hover) .project__link .roll__char {
+    transform: translateY(-100%);
+    transition-delay: calc(var(--i) * 25ms);
+  }
+
+  .project:has(.project__media:hover) .project__link .swap__icon {
+    transform: translate(100%, -100%);
+    transition-delay: 50ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project:has(.project__media:hover) .project__link { color: var(--color-primary-strong); }
 }
 
 
@@ -763,6 +783,58 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 }
 
 .btn--ghost-light .btn__icon { width: 15px; height: 15px; }
+
+/* Mail card stickers: a happy emoji pops up on "Send an email", a thumbs-up
+   on "Copy email". After copying, the thumbs-up blinks and flies away.
+   Decorative only: the "/ ''" alt text keeps them silent for screen readers. */
+.mail-card__actions .btn { position: relative; }
+
+/* "Copied!" sits centred while the button keeps its "Copy email" width */
+#copy-email { justify-content: center; }
+
+.mail-card__actions .btn::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 1.625rem;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(35%, -35%) scale(0.4) rotate(-25deg);
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mail-card__actions .btn--secondary::after { content: "\1F60A"; content: "\1F60A" / ""; }
+#copy-email::after { content: "\1F44D"; content: "\1F44D" / ""; }
+
+.mail-card__actions .btn:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transform: translate(35%, -70%) scale(1) rotate(12deg);
+}
+
+#copy-email.is-copied::after {
+  animation: sticker-blink-away 1.4s ease-in-out forwards;
+}
+
+/* One soft pulse, then a slow drift up and fade */
+@keyframes sticker-blink-away {
+  0%   { opacity: 1;    transform: translate(35%, -70%) scale(1) rotate(12deg); }
+  18%  { opacity: 0.55; transform: translate(35%, -70%) scale(1.06) rotate(12deg); }
+  36%  { opacity: 1;    transform: translate(35%, -72%) scale(1.04) rotate(12deg); }
+  100% { opacity: 0;    transform: translate(45%, -150%) scale(0.9) rotate(18deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mail-card__actions .btn::after,
+  .mail-card__actions .btn:is(:hover, :focus-visible)::after {
+    transform: translate(35%, -70%);
+    transition: opacity 0.2s linear;
+  }
+  #copy-email.is-copied::after { animation: sticker-fade 0.6s linear forwards; }
+  @keyframes sticker-fade { to { opacity: 0; } }
+}
 
 .form {
   display: grid;

@@ -199,7 +199,7 @@
   margin: 0;
   padding: var(--space-9) var(--space-10);
   font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  font-size: clamp(0.875rem, 0.735rem + 0.56vw, 1.225rem); /* 30% smaller than 20 → 28px */
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.02em;
@@ -219,7 +219,6 @@
   border-left: 1px solid var(--color-surface-gray);
 }
 
-.spotlight__stars { width: auto; height: 14px; }
 
 .spotlight__person {
   display: flex;
@@ -248,7 +247,6 @@
   font-size: var(--text-body-2);
 }
 
-.spotlight__logo { width: auto; height: 24px; }
 
 @media (max-width: 767px) {
   .spotlight__card { grid-template-columns: 1fr; }

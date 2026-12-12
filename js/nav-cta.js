@@ -1,12 +1,14 @@
-/* Miniflow: navbar Contact button
-   - Hidden while the hero "Contact us" button is on screen.
-   - Slides in once that button has scrolled fully out of view.
-   - Slides out again while the contact mail card is at least 60% visible.
-   - It is only hidden visually: it stays in the tab order and the
-     accessibility tree, and CSS shows it whenever it has keyboard focus. */
+/* Miniflow: scroll-aware navbar
+   Toggles .nav-cta-hidden on <html>; css/home.css does the animation.
+   - Top of page (hero "Contact us" button on screen): links on the right.
+   - Once that button has scrolled fully out of view: the right links roll
+     out, a copy of them rolls in at the centre, and "Contact us" rolls in.
+   - Back to the top state while the contact mail card is at least 60% visible.
+   Nothing is removed: the real links and the button stay in the tab order and
+   the accessibility tree, and CSS shows whichever one has keyboard focus. */
 (function () {
   var root = document.documentElement;
-  var cta = document.querySelector('.nav__link--cta');
+  var cta = document.querySelector('.nav__cta');
   var heroBtn = document.querySelector('.hero__actions .btn');
   var mailCard = document.querySelector('.mail-card');
 
@@ -15,17 +17,7 @@
     return;
   }
 
-  var links = cta.closest('.nav__links');
-  var item = cta.closest('li');
   var nav = document.querySelector('.nav');
-
-  // How far the other links slide right to close the gap the hidden button leaves.
-  function measure() {
-    var gap = parseFloat(getComputedStyle(links).columnGap) || 0;
-    links.style.setProperty('--cta-shift', (item.offsetWidth + gap) + 'px');
-  }
-  measure();
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(item);
 
   var heroOut = false;
   var mailIn = false;

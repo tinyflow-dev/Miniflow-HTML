@@ -75,60 +75,110 @@
 }
 
 
-.nav__link--cta {
-  margin-left: var(--space-2);
-  padding: var(--space-3) var(--space-6);
-  border-radius: var(--radius-button);
-  background: var(--color-ink);
-  color: var(--color-white);
-  transition: background-color var(--duration-fast), color var(--duration-fast);
+.nav__inner { position: relative; }
+
+/* Right side: the real links and the Contact button share one grid cell,
+   so whichever is showing sits flush right. */
+.nav__right {
+  display: grid;
+  align-items: center;
+  justify-items: end;
 }
 
-.nav__link--cta .roll { --roll-copy: currentColor; }
+.nav__right > * { grid-area: 1 / 1; }
 
-.nav__link--cta:hover {
-  background: var(--color-primary-strong);
-  color: var(--color-white);
+/* Centre: decorative copy of the links (aria-hidden, not tabbable) */
+.nav__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translate(-50%, -50%);
 }
 
-/* Scroll-aware Contact button (js/nav-cta.js).
-   Hidden only visually: it stays focusable, and keyboard focus brings it back. */
-.nav-cta-hidden .nav__link--cta:not(:focus-visible) {
+/* Contact: the same button as the hero "Contact us" (.btn--primary) */
+.nav__cta { white-space: nowrap; }
+
+/* --------------------------------------------------------------------------
+   Scroll states (js/nav-cta.js toggles .nav-cta-hidden on <html>).
+   Top of page: links on the right; centre copy and Contact hidden.
+   Scrolled:    right links roll out, the centre copy rolls in, Contact rolls in.
+   Keyboard:    a focused right link or Contact always shows its own state, so
+                hidden items appear as soon as they get focus.
+   Hidden items are only hidden visually (opacity), never removed, so the real
+   links and Contact stay in the tab order and the accessibility tree.
+   -------------------------------------------------------------------------- */
+
+.nav__links > li,
+.nav__center > li,
+.nav__cta {
+  --_d: calc(var(--i, 0) * 60ms);
+}
+
+.nav__links > li:nth-child(2),
+.nav__center > li:nth-child(2) { --i: 1; }
+
+/* Right links: hidden when scrolled, or while Contact has keyboard focus */
+html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav__links > li,
+.nav__right:has(.nav__cta:focus-visible) .nav__links > li {
   opacity: 0;
-  transform: translateX(16px);
+  transform: translateY(-12px);
   pointer-events: none;
 }
 
-/* Slide the other links right so no empty gap is left behind */
-.nav-cta-hidden .nav__links:not(:has(.nav__link--cta:focus-visible)) > li:not(:last-child) {
-  transform: translateX(var(--cta-shift, 0px));
+/* Centre copy: the mirror image of the right links */
+.nav-cta-hidden .nav__inner:not(:has(.nav__cta:focus-visible)) .nav__center > li,
+.nav__inner:has(.nav__links :focus-visible) .nav__center > li {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
 }
 
-.nav-cta-ready .nav__links > li {
-  transition: transform 0.45s var(--ease-out);
+/* Contact: hidden at the top of the page, or while a right link has focus */
+.nav-cta-hidden .nav__cta:not(:focus-visible),
+.nav__right:has(.nav__links :focus-visible) .nav__cta {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
 }
 
-.nav-cta-ready .nav__link--cta {
+.nav-cta-ready .nav__links > li,
+.nav-cta-ready .nav__center > li {
   transition:
-    background-color var(--duration-fast),
-    color var(--duration-fast),
-    opacity 0.3s var(--ease-out),
-    transform 0.45s var(--ease-out);
+    opacity 0.3s var(--ease-out) var(--_d),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--_d);
+}
+
+.nav-cta-ready .nav__cta {
+  transition:
+    all var(--duration-base) ease,
+    opacity 0.3s var(--ease-out) 80ms,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+}
+
+/* Phones: no room for centred links beside the logo and button, so the
+   scrolled bar shows just the logo and "Contact us" (the real links are
+   still reachable by keyboard and screen reader on the right). */
+@media (max-width: 599px) {
+  .nav__center { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-cta-ready .nav__links > li { transition: none; }
-  .nav-cta-hidden .nav__link--cta:not(:focus-visible) { transform: none; }
-  .nav-cta-ready .nav__link--cta {
-    transition: background-color var(--duration-fast), color var(--duration-fast), opacity 0.2s linear;
-  }
+  .nav__links > li, .nav__center > li, .nav__cta { transform: none !important; }
+  .nav-cta-ready .nav__links > li,
+  .nav-cta-ready .nav__center > li { transition: opacity 0.2s linear; }
+  .nav-cta-ready .nav__cta { transition: all var(--duration-base) ease; }
 }
 
 @media (max-width: 479px) {
   .nav__inner { height: 64px; }
   .nav .logo__word { display: none; }
   .nav__link { padding-inline: var(--space-3); }
-  .nav__link--cta { padding-inline: var(--space-5); }
 }
 
 /* Title reveal (js/reveal.js) ---------------------------------------------- */

@@ -78,7 +78,7 @@
 .nav__link--cta {
   margin-left: var(--space-2);
   padding: var(--space-3) var(--space-6);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-button);
   background: var(--color-ink);
   color: var(--color-white);
   transition: background-color var(--duration-fast), color var(--duration-fast);
@@ -89,6 +89,39 @@
 .nav__link--cta:hover {
   background: var(--color-primary-strong);
   color: var(--color-white);
+}
+
+/* Scroll-aware Contact button (js/nav-cta.js).
+   Hidden only visually: it stays focusable, and keyboard focus brings it back. */
+.nav-cta-hidden .nav__link--cta:not(:focus-visible) {
+  opacity: 0;
+  transform: translateX(16px);
+  pointer-events: none;
+}
+
+/* Slide the other links right so no empty gap is left behind */
+.nav-cta-hidden .nav__links:not(:has(.nav__link--cta:focus-visible)) > li:not(:last-child) {
+  transform: translateX(var(--cta-shift, 0px));
+}
+
+.nav-cta-ready .nav__links > li {
+  transition: transform 0.45s var(--ease-out);
+}
+
+.nav-cta-ready .nav__link--cta {
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast),
+    opacity 0.3s var(--ease-out),
+    transform 0.45s var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-cta-ready .nav__links > li { transition: none; }
+  .nav-cta-hidden .nav__link--cta:not(:focus-visible) { transform: none; }
+  .nav-cta-ready .nav__link--cta {
+    transition: background-color var(--duration-fast), color var(--duration-fast), opacity 0.2s linear;
+  }
 }
 
 @media (max-width: 479px) {
@@ -188,11 +221,50 @@
 }
 
 .spotlight__card {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   margin: 0;
-  border: 1px solid var(--color-surface-gray);
+  border: 1px solid var(--color-light-green);
   background: var(--color-white);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Decorative: corner handles, like a selected frame in a design tool */
+.spotlight__card::before {
+  --_h: 9px;
+  --_c: linear-gradient(var(--color-primary), var(--color-primary));
+  content: "";
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  background:
+    var(--_c) top left / var(--_h) var(--_h) no-repeat,
+    var(--_c) top right / var(--_h) var(--_h) no-repeat,
+    var(--_c) bottom left / var(--_h) var(--_h) no-repeat,
+    var(--_c) bottom right / var(--_h) var(--_h) no-repeat;
+}
+
+/* Decorative: quote badge sitting on the top edge */
+.spotlight__card::after {
+  content: "\201C" / "";
+  position: absolute;
+  top: 0;
+  left: var(--space-10);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-button);
+  background: var(--color-primary-strong);
+  color: var(--color-white);
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  line-height: 1;
+  padding-top: 0.32em;
+  box-sizing: border-box;
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 6px var(--color-light);
 }
 
 .spotlight__quote {
@@ -216,7 +288,14 @@
   gap: var(--space-6);
   min-width: 280px;
   padding: var(--space-9);
-  border-left: 1px solid var(--color-surface-gray);
+  border-left: 1px solid var(--color-light-green);
+  /* Decorative: soft green tint with a faint grid */
+  background-color: var(--color-cream);
+  background-image:
+    linear-gradient(to right, rgb(61 137 86 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(61 137 86 / 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
 }
 
 
@@ -250,12 +329,13 @@
 
 @media (max-width: 767px) {
   .spotlight__card { grid-template-columns: 1fr; }
-  .spotlight__quote { padding: var(--space-7); }
+  .spotlight__card::after { left: var(--space-7); }
+  .spotlight__quote { padding: var(--space-9) var(--space-7) var(--space-7); }
   .spotlight__client {
     min-width: 0;
     padding: var(--space-7);
     border-left: 0;
-    border-top: 1px solid var(--color-surface-gray);
+    border-top: 1px solid var(--color-light-green);
   }
 }
 
@@ -364,6 +444,7 @@
 
 .project .badge--light {
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
   background: var(--color-white);
   color: var(--color-gray-700);
 }

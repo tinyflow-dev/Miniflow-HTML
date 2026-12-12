@@ -190,7 +190,7 @@
 }
 
 .hero__title {
-  max-width: 10.66em;   /* = 17ch in Fraunces at headline size, but stable while fonts load */
+  max-width: 10.66em;   /* about 17 characters per line at headline size; em keeps it stable while fonts load */
   margin: 0;
   font-family: var(--font-serif);
   font-size: clamp(2.5rem, 1.6rem + 3.9vw, 4.75rem);

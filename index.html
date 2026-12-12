@@ -45,6 +45,16 @@
   <script src="js/roll.js" defer></script>
   <script src="js/nav-cta.js" defer></script>
   <script>document.documentElement.classList.add("nav-cta-hidden")</script>
+  <script src="js/reveal.js" defer></script>
+  <script>
+    /* Title reveal: hide titles before first paint (unless reduced motion);
+       show them anyway if js/reveal.js hasn't run within 3s. */
+    (function (r) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      r.classList.add("reveal-ready");
+      setTimeout(function () { if (!window.mfReveal) r.classList.remove("reveal-ready"); }, 3000);
+    })(document.documentElement);
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -76,7 +86,7 @@
           <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>
           Taking on new projects
         </span>
-        <h1 class="hero__title" id="hero-title">
+        <h1 class="hero__title" id="hero-title" data-reveal="load">
           Website Development partner for <em class="hero__highlight">Agency</em> and <em class="hero__highlight">Marketing</em> Teams
         </h1>
         <p class="hero__subtitle">
@@ -139,7 +149,7 @@
         <div class="section-head">
           <div class="section-head__text">
             <span class="badge badge--tint">Selected projects</span>
-            <h2 class="section-head__title u-h2" id="projects-title">Websites that don’t just launch, they perform.</h2>
+            <h2 class="section-head__title u-h2" id="projects-title" data-reveal>Websites that don’t just launch, they perform.</h2>
             <p class="section-head__lead u-body-4">Every build is made for the marketing team that runs it: faster experiments, cleaner SEO and pages that convert.</p>
           </div>
           <a class="btn" data-roll href="#contact">Start a project
@@ -247,7 +257,7 @@
         <div class="section-head">
           <div class="section-head__text">
             <span class="badge badge--tint">Testimonials</span>
-            <h2 class="section-head__title u-h2" id="reviews-title">Why marketing teams stick with us.</h2>
+            <h2 class="section-head__title u-h2" id="reviews-title" data-reveal>Why marketing teams stick with us.</h2>
           </div>
         </div>
 
@@ -316,7 +326,7 @@
         <div class="section-head">
           <div class="section-head__text">
             <span class="badge badge--lime">Services</span>
-            <h2 class="section-head__title u-h2" id="stack-title">Tech stack and CMS we offer</h2>
+            <h2 class="section-head__title u-h2" id="stack-title" data-reveal>Tech stack and CMS we offer</h2>
             <p class="section-head__lead u-body-4">We pick the right platform for your team and content, then build it properly: clean structure, fast pages and editing that’s easy for marketers.</p>
           </div>
         </div>
@@ -355,7 +365,7 @@
       <div class="contact__inner container">
         <div class="contact__intro">
           <span class="badge badge--tint">Contact</span>
-          <h2 class="contact__title u-h2" id="contact-title">Let’s build your next website.</h2>
+          <h2 class="contact__title u-h2" id="contact-title" data-reveal>Let’s build your next website.</h2>
           <p class="contact__lead u-body-4">Tell us a little about your project. We reply within one business day.</p>
           <ol class="contact__steps">
             <li>We review your brief and designs</li>

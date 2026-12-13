@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a call | Miniflow</title>
+  <meta name="description" content="Book a 30-minute call with Miniflow to talk through your website project, the next steps and how we can move it forward.">
+  <meta name="theme-color" content="#3D8956">
+
+  <link rel="canonical" href="https://miniflow.agency/book-a-call">
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <!-- Web clip (iOS home screen) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Miniflow">
+  <link rel="manifest" href="/site.webmanifest">
+
+
+  <!-- Social sharing (crawlers need absolute URLs) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Miniflow">
+  <meta property="og:url" content="https://miniflow.agency/book-a-call">
+  <meta property="og:title" content="Book a call | Miniflow">
+  <meta property="og:description" content="Book a 30-minute call with Miniflow to talk through your website project, the next steps and how we can move it forward.">
+  <meta property="og:image" content="https://miniflow.agency/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts: self-hosted and preloaded so text renders in the right font straight away -->
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/P22MackinacPro-500.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Calendly: open the connection early so the booking widget appears sooner -->
+  <link rel="preconnect" href="https://calendly.com">
+
+  <link rel="stylesheet" href="css/style-guide.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/book.css">
+  <script src="js/roll.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script>
+    /* Title reveal: hide the title before first paint (unless reduced motion);
+       show it anyway if js/reveal.js hasn't run within 3s. */
+    (function (r) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      r.classList.add("reveal-ready");
+      setTimeout(function () { if (!window.mfReveal) r.classList.remove("reveal-ready"); }, 3000);
+    })(document.documentElement);
+  </script>
+
+  <!-- Google Tag Manager (GTM-T4N3ZJG5), loaded without slowing the page:
+       the dataLayer is ready immediately, but gtm.js is only fetched once the
+       page has fully loaded and the browser is idle, or on the first click,
+       tap or key press if that comes sooner. -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    (function (w, d) {
+      var done = false;
+      var events = ["pointerdown", "keydown", "touchstart"];
+      function load() {
+        if (done) return;
+        done = true;
+        events.forEach(function (e) { w.removeEventListener(e, load); });
+        var s = d.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-T4N3ZJG5";
+        d.head.appendChild(s);
+      }
+      function whenIdle() {
+        // after the next painted frame, then when the main thread is free
+        w.requestAnimationFrame(function () {
+          w.setTimeout(function () {
+            if ("requestIdleCallback" in w) w.requestIdleCallback(load, { timeout: 3000 });
+            else w.setTimeout(load, 1500);
+          }, 0);
+        });
+      }
+      if (d.readyState === "complete") whenIdle();
+      else w.addEventListener("load", whenIdle, { once: true });
+      events.forEach(function (e) { w.addEventListener(e, load, { once: true, passive: true }); });
+    })(window, document);
+  </script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4N3ZJG5" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navbar: logo only, so the page stays focused on booking -->
+  <header class="nav">
+    <div class="nav__inner container">
+            <a class="logo" data-roll href="./" aria-label="Miniflow home">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+        <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="book" aria-labelledby="book-title">
+      <svg class="book__ruler" width="25" height="1201" viewBox="0 0 25 1201" aria-hidden="true" focusable="false"><line x1="17" x2="25" y1="0.5" y2="0.5"/><text transform="translate(7 0.5) rotate(-90)" text-anchor="middle">0</text><line x1="20" x2="25" y1="25.5" y2="25.5"/><line x1="17" x2="25" y1="50.5" y2="50.5"/><text transform="translate(7 50.5) rotate(-90)" text-anchor="middle">50</text><line x1="20" x2="25" y1="75.5" y2="75.5"/><line x1="17" x2="25" y1="100.5" y2="100.5"/><text transform="translate(7 100.5) rotate(-90)" text-anchor="middle">100</text><line x1="20" x2="25" y1="125.5" y2="125.5"/><line x1="17" x2="25" y1="150.5" y2="150.5"/><text transform="translate(7 150.5) rotate(-90)" text-anchor="middle">150</text><line x1="20" x2="25" y1="175.5" y2="175.5"/><line x1="17" x2="25" y1="200.5" y2="200.5"/><text transform="translate(7 200.5) rotate(-90)" text-anchor="middle">200</text><line x1="20" x2="25" y1="225.5" y2="225.5"/><line x1="17" x2="25" y1="250.5" y2="250.5"/><text transform="translate(7 250.5) rotate(-90)" text-anchor="middle">250</text><line x1="20" x2="25" y1="275.5" y2="275.5"/><line x1="17" x2="25" y1="300.5" y2="300.5"/><text transform="translate(7 300.5) rotate(-90)" text-anchor="middle">300</text><line x1="20" x2="25" y1="325.5" y2="325.5"/><line x1="17" x2="25" y1="350.5" y2="350.5"/><text transform="translate(7 350.5) rotate(-90)" text-anchor="middle">350</text><line x1="20" x2="25" y1="375.5" y2="375.5"/><line x1="17" x2="25" y1="400.5" y2="400.5"/><text transform="translate(7 400.5) rotate(-90)" text-anchor="middle">400</text><line x1="20" x2="25" y1="425.5" y2="425.5"/><line x1="17" x2="25" y1="450.5" y2="450.5"/><text transform="translate(7 450.5) rotate(-90)" text-anchor="middle">450</text><line x1="20" x2="25" y1="475.5" y2="475.5"/><line x1="17" x2="25" y1="500.5" y2="500.5"/><text transform="translate(7 500.5) rotate(-90)" text-anchor="middle">500</text><line x1="20" x2="25" y1="525.5" y2="525.5"/><line x1="17" x2="25" y1="550.5" y2="550.5"/><text transform="translate(7 550.5) rotate(-90)" text-anchor="middle">550</text><line x1="20" x2="25" y1="575.5" y2="575.5"/><line x1="17" x2="25" y1="600.5" y2="600.5"/><text transform="translate(7 600.5) rotate(-90)" text-anchor="middle">600</text><line x1="20" x2="25" y1="625.5" y2="625.5"/><line x1="17" x2="25" y1="650.5" y2="650.5"/><text transform="translate(7 650.5) rotate(-90)" text-anchor="middle">650</text><line x1="20" x2="25" y1="675.5" y2="675.5"/><line x1="17" x2="25" y1="700.5" y2="700.5"/><text transform="translate(7 700.5) rotate(-90)" text-anchor="middle">700</text><line x1="20" x2="25" y1="725.5" y2="725.5"/><line x1="17" x2="25" y1="750.5" y2="750.5"/><text transform="translate(7 750.5) rotate(-90)" text-anchor="middle">750</text><line x1="20" x2="25" y1="775.5" y2="775.5"/><line x1="17" x2="25" y1="800.5" y2="800.5"/><text transform="translate(7 800.5) rotate(-90)" text-anchor="middle">800</text><line x1="20" x2="25" y1="825.5" y2="825.5"/><line x1="17" x2="25" y1="850.5" y2="850.5"/><text transform="translate(7 850.5) rotate(-90)" text-anchor="middle">850</text><line x1="20" x2="25" y1="875.5" y2="875.5"/><line x1="17" x2="25" y1="900.5" y2="900.5"/><text transform="translate(7 900.5) rotate(-90)" text-anchor="middle">900</text><line x1="20" x2="25" y1="925.5" y2="925.5"/><line x1="17" x2="25" y1="950.5" y2="950.5"/><text transform="translate(7 950.5) rotate(-90)" text-anchor="middle">950</text><line x1="20" x2="25" y1="975.5" y2="975.5"/><line x1="17" x2="25" y1="1000.5" y2="1000.5"/><text transform="translate(7 1000.5) rotate(-90)" text-anchor="middle">1000</text><line x1="20" x2="25" y1="1025.5" y2="1025.5"/><line x1="17" x2="25" y1="1050.5" y2="1050.5"/><text transform="translate(7 1050.5) rotate(-90)" text-anchor="middle">1050</text><line x1="20" x2="25" y1="1075.5" y2="1075.5"/><line x1="17" x2="25" y1="1100.5" y2="1100.5"/><text transform="translate(7 1100.5) rotate(-90)" text-anchor="middle">1100</text><line x1="20" x2="25" y1="1125.5" y2="1125.5"/><line x1="17" x2="25" y1="1150.5" y2="1150.5"/><text transform="translate(7 1150.5) rotate(-90)" text-anchor="middle">1150</text><line x1="20" x2="25" y1="1175.5" y2="1175.5"/><line x1="17" x2="25" y1="1200.5" y2="1200.5"/><text transform="translate(7 1200.5) rotate(-90)" text-anchor="middle">1200</text></svg>
+      <div class="book__inner container">
+        <div class="book__left">
+          <div class="book__intro">
+            <div class="book__frame">
+              <span class="book__badge">
+                <svg class="book__badge-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="11.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.75 6.5h12.5M5 1.25v3M11 1.25v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Book a call
+              </span>
+              <h1 class="book__title u-h2" id="book-title" data-reveal="load">Ready to build a site your marketing team will be able to rely on?</h1>
+            </div>
+            <p class="book__lead u-body-4">Book a call with us to discuss the next steps and how we can bring your project forward.</p>
+          </div>
+
+          <figure class="book__quote">
+            <blockquote class="book__quote-text">
+              <p>Was a pleasure working with TinyFlow on launching ExitStack. They understood the vision and worked efficiently, with great communications, to execute it. Looking forward to working with them again!</p>
+            </blockquote>
+            <figcaption class="book__author">
+              <img class="book__avatar" src="assets/reviews/rahat-ahmed.png" alt="" width="48" height="48">
+              <span class="book__meta">
+                <span class="book__name">Rahat Ahmed</span>
+                <span class="book__role">CEO, Anchorless Bangladesh</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="book__right">
+          <div class="book__embed">
+            <iframe src="https://calendly.com/tinyflow/30min?embed_type=Inline" frameborder="0" allow="payment; fullscreen; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Book a call" loading="eager"></iframe>
+          </div>
+          <div class="book__pattern" aria-hidden="true"><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

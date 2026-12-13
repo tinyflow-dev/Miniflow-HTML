@@ -573,6 +573,19 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 
 .project:hover .project__media img { transform: scale(1.03); }
 
+/* Placeholder first, real image after page load (js/defer-images.js).
+   The real image fades in over the placeholder; without JavaScript the
+   <noscript> copy sits on top of it in the same grid cell. */
+.project__media { display: grid; }
+.project__media > img,
+.project__media > noscript { grid-area: 1 / 1; }
+.project__media > noscript { display: block; height: 100%; }
+.project__media img.is-loaded { animation: project-img-in 0.4s var(--ease-out); }
+@keyframes project-img-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .project__media img.is-loaded { animation: none; }
+}
+
 .project__body {
   display: flex;
   flex-direction: column;

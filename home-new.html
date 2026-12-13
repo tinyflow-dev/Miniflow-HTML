@@ -48,6 +48,7 @@
   <script src="js/nav-cta.js" defer></script>
   <script>document.documentElement.classList.add("nav-cta-hidden")</script>
   <script src="js/reveal.js" defer></script>
+  <script src="js/defer-images.js" defer></script>
   <script>
     /* Title reveal: hide titles before first paint (unless reduced motion);
        show them anyway if js/reveal.js hasn't run within 3s. */
@@ -247,7 +248,8 @@
         <div class="projects__grid">
           <article class="project">
             <a class="project__media" href="https://riverside.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="assets/projects/riverside-preview.avif" alt="" width="1022" height="572" loading="lazy">
+              <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/riverside-preview.avif" alt="" width="1022" height="572">
+              <noscript><img src="assets/projects/riverside-preview.avif" alt="" width="1022" height="572" loading="lazy"></noscript>
             </a>
             <div class="project__body">
               <div class="project__top">
@@ -265,7 +267,8 @@
 
           <article class="project">
             <a class="project__media" href="https://www.workstreet.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="assets/projects/workstreet-preview.avif" alt="" width="1022" height="574" loading="lazy">
+              <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/workstreet-preview.avif" alt="" width="1022" height="574">
+              <noscript><img src="assets/projects/workstreet-preview.avif" alt="" width="1022" height="574" loading="lazy"></noscript>
             </a>
             <div class="project__body">
               <div class="project__top">
@@ -283,7 +286,8 @@
 
           <article class="project">
             <a class="project__media" href="https://fourthwall.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="assets/projects/fourthwall-preview.jpg" alt="" width="1022" height="572" loading="lazy">
+              <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/fourthwall-preview.jpg" alt="" width="1022" height="572">
+              <noscript><img src="assets/projects/fourthwall-preview.jpg" alt="" width="1022" height="572" loading="lazy"></noscript>
             </a>
             <div class="project__body">
               <div class="project__top">
@@ -302,7 +306,8 @@
           <!-- Omotive: hidden for now. Remove "hidden" to show it again. -->
           <article class="project" hidden>
             <a class="project__media" href="https://www.omotive.co/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="assets/projects/omotive-preview.avif" alt="" width="1022" height="572" loading="lazy">
+              <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/omotive-preview.avif" alt="" width="1022" height="572">
+              <noscript><img src="assets/projects/omotive-preview.avif" alt="" width="1022" height="572" loading="lazy"></noscript>
             </a>
             <div class="project__body">
               <div class="project__top">
@@ -320,7 +325,8 @@
 
           <article class="project">
             <a class="project__media" href="https://www.filllo.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="assets/projects/filllo-preview.avif" alt="" width="1022" height="572" loading="lazy">
+              <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/filllo-preview.avif" alt="" width="1022" height="572">
+              <noscript><img src="assets/projects/filllo-preview.avif" alt="" width="1022" height="572" loading="lazy"></noscript>
             </a>
             <div class="project__body">
               <div class="project__top">

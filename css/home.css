@@ -431,6 +431,7 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   margin: 0 0 var(--space-6);
   color: var(--color-gray-500);
   font-size: var(--text-body-2);
+  font-weight: 500;
   text-align: center;
 }
 
@@ -985,9 +986,14 @@ textarea.field {
   list-style: none;
 }
 
-.reviews__grid > li { display: flex; }
+.reviews__grid > li { display: flex; counter-increment: review; }
+
+.reviews__grid { counter-reset: review; }
 
 .review {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: var(--space-7);
@@ -996,6 +1002,40 @@ textarea.field {
   padding: var(--space-8);
   border: 1px solid var(--color-surface-gray);
   background: var(--color-white);
+}
+
+/* Decorative background marks: outlined card number + oversized quote glyph.
+   Kept faint so they sit behind the content; hidden from assistive tech. */
+.review::before,
+.review::after {
+  position: absolute;
+  z-index: -1;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.review::before {
+  content: counter(review, decimal-leading-zero);
+  content: counter(review, decimal-leading-zero) / "";
+  right: -0.05em;
+  bottom: -0.32em;
+  font-size: 7.5rem;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(61 137 86 / 0.08);
+}
+
+.review::after {
+  content: "\201C";
+  content: "\201C" / "";
+  top: 42%;
+  right: var(--space-6);
+  font-size: 11rem;
+  color: rgb(61 137 86 / 0.045);
+  transform: translateY(-50%);
 }
 
 .review__top {

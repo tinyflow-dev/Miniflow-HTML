@@ -655,6 +655,378 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   .stack__grid { grid-template-columns: 1fr; }
 }
 
+/* Integrations ------------------------------------------------------------- */
+
+.integrations {
+  padding: var(--section-block) var(--section-inline) 0;
+}
+
+.integrations__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  border: 1px solid var(--color-surface-gray);
+  background: var(--color-white);
+  overflow: hidden;
+}
+
+.integrations__head {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.integrations__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-5);
+  padding: var(--space-10) var(--space-9);
+}
+
+.integrations__title {
+  margin: 0;
+  max-width: 15ch;
+  color: var(--color-dark-green);
+  text-wrap: balance;
+}
+
+/* Thin vertical line pattern, same 10px rhythm as the review client panel */
+.integrations__pattern {
+  height: clamp(4rem, 2rem + 6vw, 9.5rem);
+  border-top: 1px solid var(--color-surface-gray);
+  background: repeating-linear-gradient(90deg,
+    rgb(61 137 86 / 0.14) 0 1px, transparent 1px 10px);
+}
+
+/* Tool blocks: each tile is a "key" whose coloured side shows underneath.
+   Hover or keyboard focus lifts the block and reveals more of the side. */
+.integrations__tools {
+  display: flex;
+  align-items: center;
+  padding: var(--space-10) var(--space-9);
+  border-left: 1px solid var(--color-surface-gray);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-4);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  --_top: var(--color-mint);
+  --_side: #9FD8B1;
+  --_ink: var(--color-dark-green);
+  --_note: rgb(1 39 13 / 0.72);
+  --_lift: 0px;
+  display: flex;
+  border-radius: var(--radius-button);
+}
+
+.tool__block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 9.5rem;
+  padding: var(--space-5);
+  border-radius: var(--radius-button);
+  background: var(--_top);
+  color: var(--_ink);
+  text-decoration: none;
+  outline-offset: 4px;
+  box-shadow:
+    0 calc(6px + var(--_lift)) 0 var(--_side),
+    0 calc(10px + var(--_lift) * 2) calc(8px + var(--_lift) * 2) rgb(1 39 13 / calc(0.06 + var(--_lift-a, 0)));
+  transform: translateY(calc(var(--_lift) * -1));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tool:hover,
+.tool:has(.tool__block:focus-visible) {
+  --_lift: 8px;
+  --_lift-a: 0.08;
+}
+
+.tool__logo {
+  width: 28px;
+  height: 28px;
+  margin-bottom: var(--space-5);
+  fill: currentColor;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tool:hover .tool__logo,
+.tool:has(.tool__block:focus-visible) .tool__logo { transform: rotate(-8deg) scale(1.08); }
+
+/* External-link arrow: tucked in the corner, slides in on hover / focus */
+.tool__arrow {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tool:hover .tool__arrow,
+.tool:has(.tool__block:focus-visible) .tool__arrow { opacity: 1; transform: none; }
+
+.tool__name {
+  font-size: var(--text-body-2);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tool__note {
+  color: var(--_note);
+  font-size: var(--text-h6);
+  line-height: 1.35;
+}
+
+/* Neutral blocks, with each logo in its tool's brand colour (from Simple
+   Icons). Mailchimp's yellow vanishes on light grey, so
+   it uses the brand's dark "Peppercorn" instead. */
+.integrations--brand .tool {
+  --_top: var(--color-light);
+  --_side: var(--color-surface-gray);
+  --_ink: var(--color-dark-green);
+  --_note: var(--color-gray-500);
+}
+
+.integrations--brand .tool__block { border: 1px solid var(--color-surface-gray); }
+
+.integrations--brand .tool--googleanalytics     .tool__logo { color: #E37400; }
+.integrations--brand .tool--googletagmanager    .tool__logo { color: #246FDB; }
+.integrations--brand .tool--googlesearchconsole .tool__logo { color: #458CF5; }
+.integrations--brand .tool--hubspot             .tool__logo { color: #FF7A59; }
+.integrations--brand .tool--zapier              .tool__logo { color: #FF4F00; }
+.integrations--brand .tool--mailchimp           .tool__logo { color: #241C15; }
+.integrations--brand .tool--semrush             .tool__logo { color: #FF642D; }
+.integrations--brand .tool--hotjar              .tool__logo { color: #FF3C00; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tool__block, .tool__logo { transition: none; }
+  .tool:hover, .tool:has(.tool__block:focus-visible) { --_lift: 0px; }
+  .tool:hover .tool__logo, .tool:has(.tool__block:focus-visible) .tool__logo { transform: none; }
+  .tool__arrow { transition: none; transform: none; }
+}
+
+@media (max-width: 599px) {
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 991px) {
+  .integrations__card { grid-template-columns: 1fr; }
+  .integrations__head { grid-template-rows: auto; }
+  .integrations__pattern { display: none; }
+  .integrations__text { padding: var(--space-8) var(--space-7) 0; }
+  .integrations__title { max-width: 20ch; }
+  .integrations__tools { padding: var(--space-8) var(--space-7) var(--space-9); border-left: 0; }
+}
+
+/* Coverage: what every build includes -------------------------------------- */
+
+.coverage {
+  padding: var(--section-block) var(--section-inline) 0;
+}
+
+.u-sr-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.coverage__card {
+  position: relative;
+  padding: var(--space-10) 0 var(--space-9);
+  border: 1px solid var(--color-surface-gray);
+  background: var(--color-white);
+  overflow: hidden;
+}
+
+.coverage__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-7) var(--space-10);
+  align-items: start;
+  padding: 0 var(--space-9);
+  margin-bottom: var(--space-9);
+}
+
+.coverage__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.coverage__title {
+  margin: 0;
+  max-width: 14ch;
+  color: var(--color-dark-green);
+  text-wrap: balance;
+}
+
+.coverage__lead {
+  margin: 0;
+  padding-top: var(--space-2);
+  color: var(--color-gray-500);
+}
+
+/* Marquee rows: each row holds two identical lists and slides by half its
+   width, so the loop is seamless. The second list is hidden from AT. */
+.coverage__marquee {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.coverage__row {
+  display: flex;
+  width: max-content;
+  animation: coverage-slide 60s linear infinite;
+}
+
+.coverage__row--reverse {
+  animation-direction: reverse;
+  animation-duration: 68s;
+}
+
+.coverage__marquee:hover .coverage__row,
+.coverage.is-paused .coverage__row {
+  animation-play-state: paused;
+}
+
+@keyframes coverage-slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.coverage__list {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0 var(--space-4) 0 0;
+  list-style: none;
+}
+
+.coverage__chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-light);
+  box-shadow: inset 0 0 0 3px var(--color-white);
+  color: var(--color-ink);
+  font-size: var(--text-body-3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.coverage__icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: var(--color-primary);
+}
+
+.coverage__toggle {
+  position: absolute;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  color: var(--color-gray-500);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.coverage__toggle:hover { color: var(--color-primary-strong); border-color: var(--color-light-green); }
+
+.coverage__toggle-icon { width: 12px; height: 12px; fill: currentColor; }
+.coverage__play { display: none; }
+.coverage.is-paused .coverage__pause { display: none; }
+.coverage.is-paused .coverage__play { display: inline; }
+
+/* The label doubles as the tooltip: it is the button's accessible name and is
+   shown above the button on hover or keyboard focus. */
+.coverage__toggle-label {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--color-dark-green);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: var(--text-h6);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.coverage__toggle-label::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 11px;
+  border: 5px solid transparent;
+  border-top-color: var(--color-dark-green);
+}
+
+.coverage__toggle:hover .coverage__toggle-label,
+.coverage__toggle:focus-visible .coverage__toggle-label {
+  opacity: 1;
+  transform: none;
+}
+
+.coverage__toggle.is-tip-dismissed .coverage__toggle-label { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .coverage__toggle-label { transition: none; transform: none; }
+}
+
+@media (max-width: 991px) {
+  .coverage__head { grid-template-columns: 1fr; padding: 0 var(--space-7); }
+  .coverage__card { padding: var(--space-8) 0 var(--space-10); }
+  .coverage__title { max-width: 20ch; }
+}
+
+@media (max-width: 767px) {
+  .coverage__chip { padding: var(--space-4) var(--space-5); font-size: var(--text-body-2); }
+  .coverage__icon { width: 18px; height: 18px; }
+}
+
+/* No motion: show one static, wrapped set of chips and drop the toggle */
+@media (prefers-reduced-motion: reduce) {
+  .coverage__marquee { -webkit-mask-image: none; mask-image: none; padding: 0 var(--space-9); }
+  .coverage__row { width: auto; animation: none; }
+  .coverage__list { flex-wrap: wrap; padding: 0; }
+  .coverage__list[aria-hidden="true"] { display: none; }
+  .coverage__toggle { display: none; }
+}
+
 /* Contact ------------------------------------------------------------------ */
 
 .contact {

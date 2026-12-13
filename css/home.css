@@ -471,6 +471,70 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   .brands__item img { height: 18px; }
 }
 
+/* Brands & agencies: two half-width grids side by side, same cell style
+   as the brands block above. */
+.partners {
+  padding: 0 var(--section-inline) var(--section-block);
+}
+
+/* Temporarily hidden; the 8-logo brands block is shown instead.
+   Delete this rule to bring the split block back. */
+.partners { display: none; }
+
+.partners__inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.partners__grid { grid-template-columns: repeat(2, 1fr); }
+
+/* Agency wordmarks have more built-in whitespace, so render them a bit taller */
+.partners__agency img { height: 30px; }
+
+/* Oryx is a symbol with no wordmark, so it's shown a little larger */
+.partners__agency img[src*="oryx"] { width: 36px; height: 36px; }
+.partners__agency img[src*="designmonks"] { height: 22px; }
+
+/* Wide invite cell at the bottom of each grid */
+.partners__cta { grid-column: span 2; padding: 0; }
+
+/* Two lines: a soft hint, then the action with its arrow */
+.partners__cta-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 4px var(--space-3);
+  width: 100%;
+  height: 100%;
+  color: var(--color-primary-strong);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--duration-fast);
+}
+
+.partners__cta-link:hover { background: var(--color-cream); }
+
+.partners__cta-hint {
+  flex-basis: 100%;
+  text-align: center;
+  color: var(--color-gray-500);
+  font-size: var(--text-body-2);
+  font-weight: 400;
+}
+
+.partners__cta-action { font-weight: 600; }
+
+.partners__cta-link .swap,
+.partners__cta-icon { width: 11px; height: 11px; }
+
+@media (max-width: 767px) {
+  .partners__inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-9); }
+  .partners__agency img { height: 24px; }
+}
+
 /* Projects ----------------------------------------------------------------- */
 
 .projects {

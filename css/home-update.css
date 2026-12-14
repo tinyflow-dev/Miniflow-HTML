@@ -490,10 +490,6 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   padding: 0 var(--section-inline) var(--section-block);
 }
 
-/* Temporarily hidden; the 8-logo brands block is shown instead.
-   Delete this rule to bring the split block back. */
-.partners { display: none; }
-
 .partners__inner {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

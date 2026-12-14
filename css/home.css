@@ -234,6 +234,19 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
 }
 
+/* Hover squares on the hero grid (js/hero-grid.js). Same fade-out mask as
+   the grid lines; sits above the lines but behind the hero content. */
+.hero__grid-fx {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
+}
+
 .hero__inner {
   display: flex;
   flex-direction: column;

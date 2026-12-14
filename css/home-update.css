@@ -1361,7 +1361,7 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 /* Pricing ------------------------------------------------------------------ */
 
 .pricing {
-  padding: var(--section-block) var(--section-inline) 0;
+  padding: var(--section-block) var(--section-inline);
 }
 
 .pricing .section-head__title { text-wrap: balance; }

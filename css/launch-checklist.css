@@ -1,0 +1,170 @@
+/* ==========================================================================
+   Miniflow: Webflow launch checklist page
+   Builds on figma-requirements.css. Adds real tick boxes and a progress bar.
+   ========================================================================== */
+
+/* Progress, above the contents list */
+.lc-progress {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+  padding: var(--space-5);
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-light);
+}
+
+.lc-progress__text {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-body-2);
+  font-weight: 600;
+}
+
+.lc-progress__bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-gray);
+}
+
+.lc-progress__bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+  transition: width 0.3s var(--ease-out);
+}
+
+.lc-progress__reset {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-gray-500);
+  font: inherit;
+  font-size: var(--text-body-1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.lc-progress__reset:is(:hover, :focus-visible) { color: var(--color-ink); }
+
+/* "3/6" next to each group title */
+.lc-count {
+  margin-left: var(--space-2);
+  color: var(--color-gray-500);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-2);
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
+.lc-count.is-complete { color: var(--color-primary-strong); }
+
+/* Tick boxes: the real checkbox stays in place (for keyboards and screen
+   readers) but is drawn by the span next to it. */
+.lc-item {
+  position: relative;
+  border-bottom: 1px solid var(--color-surface-gray);
+}
+
+.lc-item:last-child { border-bottom: 0; }
+
+.lc-box {
+  position: absolute;
+  top: var(--space-4);
+  left: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lc-label {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  color: var(--color-gray-500);
+  font-size: var(--text-body-2);
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.lc-item:last-child .lc-label { padding-bottom: 0; }
+
+.lc-label strong {
+  display: block;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.lc-box__ui {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-white);
+  color: var(--color-white);
+  transition: background var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.lc-box__tick {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity var(--duration-fast) ease, transform var(--duration-fast) var(--ease-out);
+}
+
+.lc-label:hover .lc-box__ui { border-color: var(--color-primary); }
+
+.lc-box:checked + .lc-label .lc-box__ui {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.lc-box:checked + .lc-label .lc-box__tick { opacity: 1; transform: none; }
+
+.lc-box:checked + .lc-label strong {
+  color: var(--color-gray-500);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-border);
+}
+
+.lc-box:focus-visible + .lc-label .lc-box__ui {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-box__ui, .lc-box__tick, .lc-progress__bar span { transition: none; }
+}
+
+/* Tablet and mobile: the progress shrinks to one line under the
+   sticky contents dropdown (see figma-requirements.css) */
+@media (max-width: 991px) {
+  .req__toc { display: flex; flex-direction: column; gap: var(--space-3); }
+  .req__toc-toggle { order: 1; }
+  .lc-progress {
+    order: 2;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0 var(--space-1);
+    border: 0;
+    background: none;
+  }
+  .lc-progress__text { font-size: var(--text-body-1); white-space: nowrap; }
+  .lc-progress__reset { justify-self: end; }
+  .page-req .req-group { scroll-margin-top: calc(var(--toc-top, 64px) + 130px); }
+}

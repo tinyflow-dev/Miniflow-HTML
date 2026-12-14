@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Webflow launch checklist | Miniflow</title>
+  <meta name="description" content="An 83-point Webflow launch checklist: content, design, build quality, CMS, SEO, speed, accessibility, conversion, forms, site settings, domain and after launch.">
+  <meta name="theme-color" content="#3D8956">
+
+  <link rel="canonical" href="https://miniflow.agency/webflow-launch-checklist">
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <!-- Web clip (iOS home screen) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Miniflow">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Social sharing (crawlers need absolute URLs) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Miniflow">
+  <meta property="og:url" content="https://miniflow.agency/webflow-launch-checklist">
+  <meta property="og:title" content="Webflow launch checklist | Miniflow">
+  <meta property="og:description" content="An 83-point Webflow launch checklist: content, design, build quality, CMS, SEO, speed, accessibility, conversion, forms, site settings, domain and after launch.">
+  <meta property="og:image" content="https://miniflow.agency/assets/og-image.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams, with previews of the Riverside, Workstreet, Fourthwall and Filllo websites">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Webflow launch checklist | Miniflow">
+  <meta name="twitter:description" content="An 83-point Webflow launch checklist: content, design, build quality, CMS, SEO, speed, accessibility, conversion, forms, site settings, domain and after launch.">
+  <meta name="twitter:image" content="https://miniflow.agency/assets/og-image.jpg?v=2">
+  <meta name="twitter:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams">
+
+  <!-- Fonts: self-hosted and preloaded so text renders in the right font straight away -->
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/P22MackinacPro-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/style-guide.css">
+  <link rel="stylesheet" href="css/home-update.css">
+  <link rel="stylesheet" href="css/figma-requirements.css">
+  <link rel="stylesheet" href="css/launch-checklist.css">
+  <script src="js/roll.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script>
+    /* Title reveal: hide titles before first paint (unless reduced motion);
+       show them anyway if js/reveal.js hasn't run within 3s. */
+    (function (r) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      r.classList.add("reveal-ready");
+      setTimeout(function () { if (!window.mfReveal) r.classList.remove("reveal-ready"); }, 3000);
+    })(document.documentElement);
+  </script>
+
+  <!-- Google Tag Manager (GTM-T4N3ZJG5), loaded without slowing the page:
+       the dataLayer is ready immediately, but gtm.js is only fetched once the
+       page has fully loaded and the browser is idle, or on the first click,
+       tap or key press if that comes sooner. -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    (function (w, d) {
+      var done = false;
+      var events = ["pointerdown", "keydown", "touchstart"];
+      function load() {
+        if (done) return;
+        done = true;
+        events.forEach(function (e) { w.removeEventListener(e, load); });
+        var s = d.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-T4N3ZJG5";
+        d.head.appendChild(s);
+      }
+      function whenIdle() {
+        // after the next painted frame, then when the main thread is free
+        w.requestAnimationFrame(function () {
+          w.setTimeout(function () {
+            if ("requestIdleCallback" in w) w.requestIdleCallback(load, { timeout: 3000 });
+            else w.setTimeout(load, 1500);
+          }, 0);
+        });
+      }
+      if (d.readyState === "complete") whenIdle();
+      else w.addEventListener("load", whenIdle, { once: true });
+      events.forEach(function (e) { w.addEventListener(e, load, { once: true, passive: true }); });
+    })(window, document);
+  </script>
+  <!-- End Google Tag Manager -->
+</head>
+<body class="page-req">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4N3ZJG5" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <!-- Navbar =============================================================== -->
+  <header class="nav">
+    <div class="nav__inner container">
+      <a class="logo" data-roll href="./" aria-label="Miniflow home">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+        <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+      </a>
+      <!-- Centre links: a visual copy shown once the page is scrolled.
+           Hidden from screen readers and skipped by Tab; the real links are
+           in <nav> below, so assistive tech only ever meets one set. -->
+      <ul class="nav__center" aria-hidden="true">
+        <li><a class="nav__link" data-roll href="./#services" tabindex="-1">Services</a></li>
+        <li><a class="nav__link" data-roll href="./#projects" tabindex="-1">Projects</a></li>
+        <li><a class="nav__link" data-roll href="#reviews" tabindex="-1">Reviews</a></li>
+      </ul>
+      <nav class="nav__right" aria-label="Main">
+        <ul class="nav__links">
+          <li><a class="nav__link" data-roll href="./#services">Services</a></li>
+          <li><a class="nav__link" data-roll href="./#projects">Projects</a></li>
+          <li><a class="nav__link" data-roll href="#reviews">Reviews</a></li>
+        </ul>
+        <a class="btn btn--primary nav__cta" data-roll href="book-a-call.html">Book a call
+          <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- Page header ====================================================== -->
+    <header class="req-hero">
+      <div class="container">
+        <span class="badge badge--tint">Launch checklist</span>
+        <h1 class="req-hero__title u-h2" data-reveal>Webflow launch checklist</h1>
+        <p class="req-hero__lead u-body-4">The 83 checks we run before every Webflow site goes live, from content and SEO to forms, speed and the domain switch. Tick them off as you go. Your progress is saved in this browser.</p>
+        <div class="req-hero__actions">
+          <a class="btn btn--primary" data-roll href="book-a-call.html">Book a call
+            <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+          <a class="btn" data-roll href="project-checklist.html">Project checklist
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Checklist ======================================================== -->
+    <div class="req">
+      <div class="req__inner container">
+        <nav class="req__toc" aria-label="On this page">
+          <div class="lc-progress">
+            <p class="lc-progress__text" id="lc-progress-text" aria-live="polite"><span data-lc-done>0</span> of 83 done</p>
+            <div class="lc-progress__bar" aria-hidden="true"><span data-lc-bar></span></div>
+            <button class="lc-progress__reset" type="button" data-lc-reset>Reset checklist</button>
+          </div>
+          <button class="req__toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list">
+            <span class="req__toc-toggle-text"><span class="req__toc-toggle-label">On this page</span><span class="req__toc-current" data-toc-current>Jump to a section</span></span>
+            <svg class="req__toc-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="req__toc-title">On this page</p>
+          <ol class="req__toc-list" id="toc-list" role="list">
+            <li><a href="#content" data-roll>Content and copy</a></li>
+            <li><a href="#design" data-roll>Design and responsiveness</a></li>
+            <li><a href="#build" data-roll>Build quality</a></li>
+            <li><a href="#cms" data-roll>CMS</a></li>
+            <li><a href="#seo" data-roll>SEO settings</a></li>
+            <li><a href="#performance" data-roll>Performance</a></li>
+            <li><a href="#accessibility" data-roll>Accessibility</a></li>
+            <li><a href="#conversion" data-roll>Conversion</a></li>
+            <li><a href="#forms" data-roll>Forms and integrations</a></li>
+            <li><a href="#settings" data-roll>Webflow site settings</a></li>
+            <li><a href="#domain" data-roll>Domain and go-live</a></li>
+            <li><a href="#after" data-roll>After launch</a></li>
+          </ol>
+        </nav>
+
+        <div class="req__groups">
+          <section class="req-group" id="content" aria-labelledby="content-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">01</span>
+              <h2 class="req-group__title" id="content-title">Content and copy <span class="lc-count" data-group="content"></span></h2>
+              <p class="req-group__intro">Typos and leftover placeholder text are the first things visitors notice.</p>
+            </div>
+            <ul class="req-list lc-list" role="list" data-group="content">
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-content-1" data-key="lc-content-1">
+                <label class="lc-label" for="lc-content-1"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Every page proofread</strong> Spelling, grammar, names and numbers checked.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-content-2" data-key="lc-content-2">
+                <label class="lc-label" for="lc-content-2"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>No placeholder content</strong> No lorem ipsum, sample CMS items or test images left anywhere.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-content-3" data-key="lc-content-3">
+                <label class="lc-label" for="lc-content-3"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>All links work</strong> Buttons, nav, footer and in-text links go to the right place, checked with a crawler such as Screaming Frog.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-content-4" data-key="lc-content-4">
+                <label class="lc-label" for="lc-content-4"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Contact details are correct</strong> Email, phone, address and social links.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-content-5" data-key="lc-content-5">
+                <label class="lc-label" for="lc-content-5"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Legal pages are live</strong> Privacy policy, terms and cookie policy, linked in the footer.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-content-6" data-key="lc-content-6">
+                <label class="lc-label" for="lc-content-6"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Copyright year and dates</strong> Footer year and any “last updated” dates are current.</span></label>
+              </li>
+            </ul>
+          </section>
+          <section class="req-group" id="design" aria-labelledby="design-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">02</span>
+              <h2 class="req-group__title" id="design-title">Design and responsiveness <span class="lc-count" data-group="design"></span></h2>
+              <p class="req-group__intro">The site should look right on every screen, not just the one it was designed on.</p>
+            </div>
+            <ul class="req-list lc-list" role="list" data-group="design">
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-design-1" data-key="lc-design-1">
+                <label class="lc-label" for="lc-design-1"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>All Webflow breakpoints checked</strong> Desktop, tablet, mobile landscape and mobile portrait, plus large screens.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-design-2" data-key="lc-design-2">
+                <label class="lc-label" for="lc-design-2"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Tested in every major browser</strong> Chrome, Safari, Firefox and Edge, on Mac and Windows.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-design-3" data-key="lc-design-3">
+                <label class="lc-label" for="lc-design-3"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Tested on real phones</strong> At least one iPhone and one Android device.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-design-4" data-key="lc-design-4">
+                <label class="lc-label" for="lc-design-4"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>No sideways scrolling</strong> Nothing overflows the screen on small devices.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-design-5" data-key="lc-design-5">
+                <label class="lc-label" for="lc-design-5"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Hover, focus and active states</strong> Every button, link and card responds as designed.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-design-6" data-key="lc-design-6">
+                <label class="lc-label" for="lc-design-6"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Interactions run smoothly</strong> Animations play once, at the right time, and never block content.</span></label>
+              </li>
+            </ul>
+          </section>
+          <section class="req-group" id="build" aria-labelledby="build-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">03</span>
+              <h2 class="req-group__title" id="build-title">Build quality <span class="lc-count" data-group="build"></span></h2>
+              <p class="req-group__intro">A tidy build is easier to edit, faster to grow and cheaper to maintain.</p>
+            </div>
+            <ul class="req-list lc-list" role="list" data-group="build">
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-build-1" data-key="lc-build-1">
+                <label class="lc-label" for="lc-build-1"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>A clear class naming system</strong> Such as Client-First, used the same way across the whole site.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-build-2" data-key="lc-build-2">
+                <label class="lc-label" for="lc-build-2"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Reusable components</strong> Navigation, footer, CTAs and other repeated sections built as Webflow components.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-build-3" data-key="lc-build-3">
+                <label class="lc-label" for="lc-build-3"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Sections your team can reuse</strong> A library of ready-made sections, so marketers can build new pages without a developer.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-build-4" data-key="lc-build-4">
+                <label class="lc-label" for="lc-build-4"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Colours and type as variables</strong> Brand colours and sizes stored as Webflow variables, so one change updates the whole site.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-build-5" data-key="lc-build-5">
+                <label class="lc-label" for="lc-build-5"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Unused styles cleaned up</strong> Unused classes, styles and interactions removed.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-build-6" data-key="lc-build-6">
+                <label class="lc-label" for="lc-build-6"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Help text on CMS fields</strong> Short notes that tell editors what each field is for and how long it should be.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-build-7" data-key="lc-build-7">
+                <label class="lc-label" for="lc-build-7"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Custom code commented</strong> So anyone can see what each script does and why it’s there.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-build-8" data-key="lc-build-8">
+                <label class="lc-label" for="lc-build-8"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Interactions named clearly</strong> Descriptive names instead of “Interaction 12”.</span></label>
+              </li>
+            </ul>
+          </section>
+          <section class="req-group" id="cms" aria-labelledby="cms-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">04</span>
+              <h2 class="req-group__title" id="cms-title">CMS <span class="lc-count" data-group="cms"></span></h2>
+              <p class="req-group__intro">CMS pages are built from templates, so one mistake can repeat across hundreds of pages.</p>
+            </div>
+            <ul class="req-list lc-list" role="list" data-group="cms">
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-cms-1" data-key="lc-cms-1">
+                <label class="lc-label" for="lc-cms-1"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Every collection template checked</strong> With real content, including the longest titles and missing images.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-cms-2" data-key="lc-cms-2">
+                <label class="lc-label" for="lc-cms-2"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Empty states</strong> Lists show a friendly message when there are no items.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-cms-3" data-key="lc-cms-3">
+                <label class="lc-label" for="lc-cms-3"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Slugs are clean</strong> Short, lowercase and readable, with no “-copy” or numbers left over.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-cms-4" data-key="lc-cms-4">
+                <label class="lc-label" for="lc-cms-4"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Drafts and archived items</strong> Only items that should be live are published.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-cms-5" data-key="lc-cms-5">
+                <label class="lc-label" for="lc-cms-5"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Filters, search and pagination</strong> All work with real content.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-cms-6" data-key="lc-cms-6">
+                <label class="lc-label" for="lc-cms-6"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Editor access</strong> Your team can log in to the Editor and update content safely.</span></label>
+              </li>
+            </ul>
+          </section>
+          <section class="req-group" id="seo" aria-labelledby="seo-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">05</span>
+              <h2 class="req-group__title" id="seo-title">SEO settings <span class="lc-count" data-group="seo"></span></h2>
+              <p class="req-group__intro">Set up search basics before Google first crawls the site.</p>
+            </div>
+            <ul class="req-list lc-list" role="list" data-group="seo">
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-seo-1" data-key="lc-seo-1">
+                <label class="lc-label" for="lc-seo-1"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Titles and meta descriptions</strong> Unique for every static page, and set up with fields on CMS templates.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-seo-2" data-key="lc-seo-2">
+                <label class="lc-label" for="lc-seo-2"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>One H1 per page</strong> It describes the page’s main topic, and headings follow a logical order: H1, then H2, then H3.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-seo-3" data-key="lc-seo-3">
+                <label class="lc-label" for="lc-seo-3"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Alt text on images</strong> Meaningful images described, decorative images left empty.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-seo-4" data-key="lc-seo-4">
+                <label class="lc-label" for="lc-seo-4"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Open Graph images</strong> A default share image, plus page and CMS images where it matters.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-seo-5" data-key="lc-seo-5">
+                <label class="lc-label" for="lc-seo-5"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Sitemap switched on</strong> Webflow’s auto-generated sitemap enabled in SEO settings.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-seo-6" data-key="lc-seo-6">
+                <label class="lc-label" for="lc-seo-6"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Indexing allowed on the live domain</strong> Indexing turned off for the webflow.io staging site only.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-seo-7" data-key="lc-seo-7">
+                <label class="lc-label" for="lc-seo-7"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>301 redirects added</strong> Every old URL that changed points to its new page.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-seo-8" data-key="lc-seo-8">
+                <label class="lc-label" for="lc-seo-8"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Canonical tag URL set</strong> In Webflow’s SEO settings, using your main domain.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-seo-9" data-key="lc-seo-9">
+                <label class="lc-label" for="lc-seo-9"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Thank-you and utility pages hidden</strong> Pages like form confirmations set to noindex, so they don’t appear in search.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-seo-10" data-key="lc-seo-10">
+                <label class="lc-label" for="lc-seo-10"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Structured data where it helps</strong> Schema markup for your organisation, articles, FAQs or products.</span></label>
+              </li>
+            </ul>
+          </section>
+          <section class="req-group" id="performance" aria-labelledby="performance-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">06</span>
+              <h2 class="req-group__title" id="performance-title">Performance <span class="lc-count" data-group="performance"></span></h2>
+              <p class="req-group__intro">Speed affects rankings, conversions and every visitor’s first impression.</p>
+            </div>
+            <ul class="req-list lc-list" role="list" data-group="performance">
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-performance-1" data-key="lc-performance-1">
+                <label class="lc-label" for="lc-performance-1"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Images compressed and sized</strong> Large images resized, and converted to WebP or AVIF.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-performance-2" data-key="lc-performance-2">
+                <label class="lc-label" for="lc-performance-2"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Lazy loading below the fold</strong> Images further down the page load as they are needed.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-performance-3" data-key="lc-performance-3">
+                <label class="lc-label" for="lc-performance-3"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Code minified</strong> Minify HTML, CSS and JavaScript switched on in publishing settings.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-performance-4" data-key="lc-performance-4">
+                <label class="lc-label" for="lc-performance-4"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Scripts kept lean</strong> Unused scripts removed, and tracking loaded through Google Tag Manager rather than one by one.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-performance-5" data-key="lc-performance-5">
+                <label class="lc-label" for="lc-performance-5"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Fonts kept light</strong> Only the weights you use, in WOFF2 format.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-performance-6" data-key="lc-performance-6">
+                <label class="lc-label" for="lc-performance-6"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Speed tested</strong> Core Web Vitals checked with Lighthouse or PageSpeed Insights, on mobile and desktop, with major issues fixed.</span></label>
+              </li>
+            </ul>
+          </section>
+          <section class="req-group" id="accessibility" aria-labelledby="accessibility-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">07</span>
+              <h2 class="req-group__title" id="accessibility-title">Accessibility <span class="lc-count" data-group="accessibility"></span></h2>
+              <p class="req-group__intro">An accessible site works for more people and tends to rank better too.</p>
+            </div>
+            <ul class="req-list lc-list" role="list" data-group="accessibility">
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-accessibility-1" data-key="lc-accessibility-1">
+                <label class="lc-label" for="lc-accessibility-1"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Colour contrast passes</strong> Text meets WCAG 2.2 AA contrast against its background.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-accessibility-2" data-key="lc-accessibility-2">
+                <label class="lc-label" for="lc-accessibility-2"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Works with a keyboard</strong> Every link, button, menu and form can be reached and used with Tab.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-accessibility-3" data-key="lc-accessibility-3">
+                <label class="lc-label" for="lc-accessibility-3"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Focus is visible</strong> A clear outline shows where keyboard focus is.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-accessibility-4" data-key="lc-accessibility-4">
+                <label class="lc-label" for="lc-accessibility-4"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Form fields have labels and states</strong> Real labels, not just placeholder text, plus clear focus and error styles.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-accessibility-5" data-key="lc-accessibility-5">
+                <label class="lc-label" for="lc-accessibility-5"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Text scales with browser settings</strong> Font sizes set in rem, so text grows when visitors zoom or change their default size.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-accessibility-6" data-key="lc-accessibility-6">
+                <label class="lc-label" for="lc-accessibility-6"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Page language set</strong> The correct language in Webflow’s settings, so screen readers pronounce it right.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-accessibility-7" data-key="lc-accessibility-7">
+                <label class="lc-label" for="lc-accessibility-7"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Reduced motion respected</strong> Big animations calm down for visitors who prefer less motion.</span></label>
+              </li>
+            </ul>
+          </section>
+          <section class="req-group" id="conversion" aria-labelledby="conversion-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">08</span>
+              <h2 class="req-group__title" id="conversion-title">Conversion <span class="lc-count" data-group="conversion"></span></h2>
+              <p class="req-group__intro">A site that looks great still has to turn visitors into leads. Check the basics before traffic arrives.</p>
+            </div>
+            <ul class="req-list lc-list" role="list" data-group="conversion">
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-conversion-1" data-key="lc-conversion-1">
+                <label class="lc-label" for="lc-conversion-1"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>A clear call to action on every page</strong> One main next step, with button text that says what happens.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-conversion-2" data-key="lc-conversion-2">
+                <label class="lc-label" for="lc-conversion-2"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Key message above the fold</strong> Visitors understand what you do without scrolling.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-conversion-3" data-key="lc-conversion-3">
+                <label class="lc-label" for="lc-conversion-3"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Social proof in the right places</strong> Reviews, client logos or case studies near the decisions that matter.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-conversion-4" data-key="lc-conversion-4">
+                <label class="lc-label" for="lc-conversion-4"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Conversion events tracked</strong> Form submissions, bookings, sign-ups and key button clicks.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-conversion-5" data-key="lc-conversion-5">
+                <label class="lc-label" for="lc-conversion-5"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Ad and retargeting pixels</strong> Google Ads, Meta or LinkedIn tags in place, and respecting cookie consent.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-conversion-6" data-key="lc-conversion-6">
+                <label class="lc-label" for="lc-conversion-6"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>A/B testing ready</strong> Optional: a plan, or a tool, to test the homepage, pricing or contact page.</span></label>
+              </li>
+            </ul>
+          </section>
+          <section class="req-group" id="forms" aria-labelledby="forms-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">09</span>
+              <h2 class="req-group__title" id="forms-title">Forms and integrations <span class="lc-count" data-group="forms"></span></h2>
+              <p class="req-group__intro">Test every form all the way through. A broken form means lost leads.</p>
+            </div>
+            <ul class="req-list lc-list" role="list" data-group="forms">
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-forms-1" data-key="lc-forms-1">
+                <label class="lc-label" for="lc-forms-1"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Every form submitted</strong> Using real test entries on the staging site.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-forms-2" data-key="lc-forms-2">
+                <label class="lc-label" for="lc-forms-2"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Notification emails arrive</strong> At the right inboxes, not in spam.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-forms-3" data-key="lc-forms-3">
+                <label class="lc-label" for="lc-forms-3"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Success and error messages</strong> Clear, friendly and on brand.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-forms-4" data-key="lc-forms-4">
+                <label class="lc-label" for="lc-forms-4"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Spam protection on</strong> reCAPTCHA or a honeypot, where needed.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-forms-5" data-key="lc-forms-5">
+                <label class="lc-label" for="lc-forms-5"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>CRM and automations connected</strong> HubSpot, Mailchimp, Zapier or Make receive the data.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-forms-6" data-key="lc-forms-6">
+                <label class="lc-label" for="lc-forms-6"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Analytics and tags installed</strong> Google Analytics 4, Tag Manager and pixels firing correctly.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-forms-7" data-key="lc-forms-7">
+                <label class="lc-label" for="lc-forms-7"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Cookie consent working</strong> Banner shows for the right regions, choices are saved and tracking respects them.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-forms-8" data-key="lc-forms-8">
+                <label class="lc-label" for="lc-forms-8"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Job board connected</strong> If you’re hiring, Greenhouse, Lever or Ashby roles show on the careers page automatically.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-forms-9" data-key="lc-forms-9">
+                <label class="lc-label" for="lc-forms-9"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Translations ready</strong> If you serve more than one language, Webflow Localization or Weglot set up and tested.</span></label>
+              </li>
+            </ul>
+          </section>
+          <section class="req-group" id="settings" aria-labelledby="settings-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">10</span>
+              <h2 class="req-group__title" id="settings-title">Webflow site settings <span class="lc-count" data-group="settings"></span></h2>
+              <p class="req-group__intro">Small settings that make a site look finished in browsers and on phones.</p>
+            </div>
+            <ul class="req-list lc-list" role="list" data-group="settings">
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-settings-1" data-key="lc-settings-1">
+                <label class="lc-label" for="lc-settings-1"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Favicon uploaded</strong> 32 × 32px, clear at small sizes.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-settings-2" data-key="lc-settings-2">
+                <label class="lc-label" for="lc-settings-2"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Webclip uploaded</strong> 256 × 256px, used when the site is saved to a home screen.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-settings-3" data-key="lc-settings-3">
+                <label class="lc-label" for="lc-settings-3"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Utility pages styled</strong> The 404, search results and password pages match your brand and link back to key pages.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-settings-4" data-key="lc-settings-4">
+                <label class="lc-label" for="lc-settings-4"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>“Made in Webflow” badge removed</strong> Turned off in site settings, on a paid site plan.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-settings-5" data-key="lc-settings-5">
+                <label class="lc-label" for="lc-settings-5"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Time zone set</strong> So scheduled CMS posts publish at the right time.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-settings-6" data-key="lc-settings-6">
+                <label class="lc-label" for="lc-settings-6"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Password protection removed</strong> From the site and any pages that should be public.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-settings-7" data-key="lc-settings-7">
+                <label class="lc-label" for="lc-settings-7"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Site plan active</strong> A paid Webflow site plan, needed to connect a custom domain.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-settings-8" data-key="lc-settings-8">
+                <label class="lc-label" for="lc-settings-8"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Backup saved</strong> A named backup in Webflow before launch, so you can restore it later.</span></label>
+              </li>
+            </ul>
+          </section>
+          <section class="req-group" id="domain" aria-labelledby="domain-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">11</span>
+              <h2 class="req-group__title" id="domain-title">Domain and go-live <span class="lc-count" data-group="domain"></span></h2>
+              <p class="req-group__intro">The switch itself is quick when everything above is done.</p>
+            </div>
+            <ul class="req-list lc-list" role="list" data-group="domain">
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-domain-1" data-key="lc-domain-1">
+                <label class="lc-label" for="lc-domain-1"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Custom domain added in Webflow</strong> Both the root domain and www.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-domain-2" data-key="lc-domain-2">
+                <label class="lc-label" for="lc-domain-2"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>DNS records updated</strong> Using the exact records Webflow’s hosting settings show you.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-domain-3" data-key="lc-domain-3">
+                <label class="lc-label" for="lc-domain-3"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Default domain chosen</strong> www or root, with the other redirecting to it.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-domain-4" data-key="lc-domain-4">
+                <label class="lc-label" for="lc-domain-4"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>SSL switched on</strong> The site loads on https with a padlock.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-domain-5" data-key="lc-domain-5">
+                <label class="lc-label" for="lc-domain-5"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Email records untouched</strong> MX and other email records left as they were, so email keeps working.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-domain-6" data-key="lc-domain-6">
+                <label class="lc-label" for="lc-domain-6"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Published to the live domain</strong> And the old site, if any, kept as a backup.</span></label>
+              </li>
+            </ul>
+          </section>
+          <section class="req-group" id="after" aria-labelledby="after-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">12</span>
+              <h2 class="req-group__title" id="after-title">After launch <span class="lc-count" data-group="after"></span></h2>
+              <p class="req-group__intro">The first few days after launch are when small problems are easiest to fix.</p>
+            </div>
+            <ul class="req-list lc-list" role="list" data-group="after">
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-after-1" data-key="lc-after-1">
+                <label class="lc-label" for="lc-after-1"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Sitemap submitted</strong> To Google Search Console and Bing Webmaster Tools, on the live domain.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-after-2" data-key="lc-after-2">
+                <label class="lc-label" for="lc-after-2"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Live site checked again</strong> Pages, forms and redirects tested on the real domain.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-after-3" data-key="lc-after-3">
+                <label class="lc-label" for="lc-after-3"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Analytics receiving data</strong> Visits showing in real-time reports.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-after-4" data-key="lc-after-4">
+                <label class="lc-label" for="lc-after-4"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>404s monitored</strong> Search Console checked for broken links over the first weeks.</span></label>
+              </li>
+              <li class="lc-item">
+                <input class="lc-box" type="checkbox" id="lc-after-5" data-key="lc-after-5">
+                <label class="lc-label" for="lc-after-5"><span class="lc-box__ui" aria-hidden="true"><svg class="lc-box__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Team trained</strong> Editors know how to update pages and publish CMS items.</span></label>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline ========================================================= -->
+    <section class="req-steps" aria-labelledby="timeline-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge badge--tint">Launch timeline</span>
+            <h2 class="section-head__title u-h2" id="timeline-title" data-reveal>A calm launch, step by step.</h2>
+            <p class="section-head__lead u-body-4">Spread the work out and launch day becomes the easy part.</p>
+          </div>
+        </div>
+        <ol class="req-steps__list" role="list">
+          <li class="req-step"><span class="req-step__num">1</span><h3 class="req-step__title">One week before</h3><p class="req-step__text">Freeze the design, finish content, and run through this checklist on the staging site.</p></li>
+          <li class="req-step"><span class="req-step__num">2</span><h3 class="req-step__title">The day before</h3><p class="req-step__text">Save a Webflow backup, check redirects and confirm who can update DNS.</p></li>
+          <li class="req-step"><span class="req-step__num">3</span><h3 class="req-step__title">Launch day</h3><p class="req-step__text">Connect the domain, publish, then test forms, redirects and tracking on the live site.</p></li>
+          <li class="req-step"><span class="req-step__num">4</span><h3 class="req-step__title">The first week</h3><p class="req-step__text">Submit the sitemap, watch Search Console and analytics, and fix anything that comes up.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Closing CTA ======================================================== -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__panel">
+          <p class="cta__eyebrow">Trusted by marketing teams and agencies</p>
+          <h2 class="cta__title" id="cta-title" data-reveal>Launching a Webflow site soon?</h2>
+          <div class="cta__pill">
+            <span class="cta__avatar"><svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg></span>
+            <span class="cta__pill-text">Talk through your launch with our team</span>
+            <a class="btn btn--secondary cta__btn" data-roll href="book-a-call.html">Book a call
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+          </div>
+          <p class="cta__mail">Or send us your launch details by email
+            <a class="cta__mail-link" href="mailto:hello@miniflow.agency?subject=Webflow%20launch&amp;body=Hi%20Miniflow%2C%0A%0AWe%27re%20launching%20a%20Webflow%20site%20soon.%0A%0AStaging%20link%20%28webflow.io%29%3A%20%0ALive%20domain%3A%20%0ATarget%20launch%20date%3A%20%0AWhat%20we%27d%20like%20help%20with%3A%20%0A"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12v9H2zM2.5 4l5.5 4.5L13.5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>hello@miniflow.agency</a></p>
+          <p class="cta__stack">
+            <span class="cta__stack-label">Built on</span>
+            <span class="cta__tool"><img src="assets/stack/webflow.png" alt="" width="20" height="20" loading="lazy">Webflow</span>
+            <span class="cta__tool"><img src="assets/stack/astro.png" alt="" width="20" height="20" loading="lazy">Astro</span>
+            <span class="cta__tool"><img src="assets/stack/next.png" alt="" width="20" height="20" loading="lazy">Next.js</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Footer ============================================================= -->
+  <footer class="footer">
+    <div class="footer__inner container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo" data-roll href="./" aria-label="Miniflow home">
+            <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+            <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+          </a>
+          <p class="footer__tagline">Webflow, Astro and Next.js websites for marketing teams and agencies. Built fast, without cutting corners.</p>
+          <a class="footer__mail" data-roll href="mailto:hello@miniflow.agency">hello@miniflow.agency</a>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer">
+          <div class="footer__col">
+            <h2 class="footer__heading">Explore</h2>
+            <ul class="footer__list" role="list">
+              <li><a href="./#services" data-roll>Services</a></li>
+              <li><a href="./#projects" data-roll>Projects</a></li>
+              <li><a href="#reviews" data-roll>Reviews</a></li>
+                            <li><a href="pricing.html" data-roll>Pricing</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__heading">What we build</h2>
+            <ul class="footer__list footer__list--plain" role="list">
+              <li>Webflow websites</li>
+              <li>Astro websites</li>
+              <li>Next.js websites</li>
+              <li>Sanity CMS setups</li>
+              <li>Marketing integrations</li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__heading">Get in touch</h2>
+            <ul class="footer__list" role="list">
+              <li><a href="book-a-call.html" data-roll>Book a call</a></li>
+              <li><a href="./#contact" data-roll>Send a brief</a></li>
+              <li><a href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" data-roll>LinkedIn<span class="u-sr"> (opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <p class="footer__wordmark" aria-hidden="true">miniflow</p>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 Miniflow. All rights reserved.</p>
+        <nav class="footer__legal" aria-label="Legal">
+          <ul role="list">
+            <li><a href="privacy-policy.html" data-roll>Privacy</a></li>
+            <li><a href="terms-of-use.html" data-roll>Terms</a></li>
+            <li><a href="cookie-policy.html" data-roll>Cookies</a></li>
+            <li><a href="accessibility-statement.html" data-roll>Accessibility</a></li>
+          </ul>
+        </nav>
+        <a class="footer__totop" data-roll href="#main">Back to top
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/launch-checklist.js" defer></script>
+  <script src="js/toc.js" defer></script>
+</body>
+</html>

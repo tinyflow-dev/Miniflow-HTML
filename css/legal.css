@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Miniflow: legal pages (privacy, terms, cookies, accessibility)
+   Builds on figma-requirements.css for the header and contents sidebar.
+   ========================================================================== */
+
+.legal {
+  display: grid;
+  gap: var(--space-9);
+  max-width: 760px;
+}
+
+.legal-section { min-width: 0; scroll-margin-top: 96px; }
+
+.legal-section__title {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-serif);
+  font-size: var(--text-h4);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.legal p,
+.legal li {
+  color: var(--color-gray-700);
+  font-size: var(--text-body-3);
+  line-height: 1.7;
+}
+
+.legal p { margin: 0 0 var(--space-4); }
+.legal p:last-child { margin-bottom: 0; }
+
+.legal ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
+  padding-left: 1.25rem;
+}
+
+.legal ul:last-child { margin-bottom: 0; }
+.legal li::marker { color: var(--color-primary); }
+.legal strong { color: var(--color-ink); font-weight: 600; }
+
+.legal a {
+  color: var(--color-primary-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal a:is(:hover, :focus-visible) { color: var(--color-ink); }
+
+.legal code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--color-light);
+  font-size: 0.9em;
+}
+
+/* Tables scroll sideways on small screens instead of squashing */
+.legal-table {
+  overflow-x: auto;
+  margin: 0 0 var(--space-5);
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+}
+
+.legal-table:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+.legal table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: var(--text-body-2);
+}
+
+.legal th,
+.legal td {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-surface-gray);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.legal th {
+  background: var(--color-light);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.legal td { color: var(--color-gray-700); }
+.legal tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 991px) {
+  .legal-section { scroll-margin-top: calc(var(--toc-top, 64px) + 96px); }
+}

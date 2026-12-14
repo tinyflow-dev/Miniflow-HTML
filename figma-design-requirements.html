@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Figma design requirements | Miniflow</title>
+  <meta name="description" content="The checklist for a smooth Figma to Webflow handoff: layouts for every screen size, a style guide, component states, real content, assets, SEO and access.">
+  <meta name="theme-color" content="#3D8956">
+
+  <link rel="canonical" href="https://miniflow.agency/figma-design-requirements">
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <!-- Web clip (iOS home screen) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Miniflow">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Social sharing (crawlers need absolute URLs) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Miniflow">
+  <meta property="og:url" content="https://miniflow.agency/figma-design-requirements">
+  <meta property="og:title" content="Figma design requirements | Miniflow">
+  <meta property="og:description" content="The checklist for a smooth Figma to Webflow handoff: layouts for every screen size, a style guide, component states, real content, assets, SEO and access.">
+  <meta property="og:image" content="https://miniflow.agency/assets/og-image.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams, with previews of the Riverside, Workstreet, Fourthwall and Filllo websites">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Figma design requirements | Miniflow">
+  <meta name="twitter:description" content="The checklist for a smooth Figma to Webflow handoff: layouts for every screen size, a style guide, component states, real content, assets, SEO and access.">
+  <meta name="twitter:image" content="https://miniflow.agency/assets/og-image.jpg?v=2">
+  <meta name="twitter:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams">
+
+  <!-- Fonts: self-hosted and preloaded so text renders in the right font straight away -->
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/P22MackinacPro-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/style-guide.css">
+  <link rel="stylesheet" href="css/home-update.css">
+  <link rel="stylesheet" href="css/figma-requirements.css">
+  <script src="js/roll.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script>
+    /* Title reveal: hide titles before first paint (unless reduced motion);
+       show them anyway if js/reveal.js hasn't run within 3s. */
+    (function (r) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      r.classList.add("reveal-ready");
+      setTimeout(function () { if (!window.mfReveal) r.classList.remove("reveal-ready"); }, 3000);
+    })(document.documentElement);
+  </script>
+
+  <!-- Google Tag Manager (GTM-T4N3ZJG5), loaded without slowing the page:
+       the dataLayer is ready immediately, but gtm.js is only fetched once the
+       page has fully loaded and the browser is idle, or on the first click,
+       tap or key press if that comes sooner. -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    (function (w, d) {
+      var done = false;
+      var events = ["pointerdown", "keydown", "touchstart"];
+      function load() {
+        if (done) return;
+        done = true;
+        events.forEach(function (e) { w.removeEventListener(e, load); });
+        var s = d.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-T4N3ZJG5";
+        d.head.appendChild(s);
+      }
+      function whenIdle() {
+        // after the next painted frame, then when the main thread is free
+        w.requestAnimationFrame(function () {
+          w.setTimeout(function () {
+            if ("requestIdleCallback" in w) w.requestIdleCallback(load, { timeout: 3000 });
+            else w.setTimeout(load, 1500);
+          }, 0);
+        });
+      }
+      if (d.readyState === "complete") whenIdle();
+      else w.addEventListener("load", whenIdle, { once: true });
+      events.forEach(function (e) { w.addEventListener(e, load, { once: true, passive: true }); });
+    })(window, document);
+  </script>
+  <!-- End Google Tag Manager -->
+</head>
+<body class="page-req">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4N3ZJG5" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <!-- Navbar =============================================================== -->
+  <header class="nav">
+    <div class="nav__inner container">
+      <a class="logo" data-roll href="./" aria-label="Miniflow home">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+        <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+      </a>
+      <!-- Centre links: a visual copy shown once the page is scrolled.
+           Hidden from screen readers and skipped by Tab; the real links are
+           in <nav> below, so assistive tech only ever meets one set. -->
+      <ul class="nav__center" aria-hidden="true">
+        <li><a class="nav__link" data-roll href="./#services" tabindex="-1">Services</a></li>
+        <li><a class="nav__link" data-roll href="./#projects" tabindex="-1">Projects</a></li>
+        <li><a class="nav__link" data-roll href="#reviews" tabindex="-1">Reviews</a></li>
+      </ul>
+      <nav class="nav__right" aria-label="Main">
+        <ul class="nav__links">
+          <li><a class="nav__link" data-roll href="./#services">Services</a></li>
+          <li><a class="nav__link" data-roll href="./#projects">Projects</a></li>
+          <li><a class="nav__link" data-roll href="#reviews">Reviews</a></li>
+        </ul>
+        <a class="btn btn--primary nav__cta" data-roll href="book-a-call.html">Book a call
+          <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- Page header ====================================================== -->
+    <header class="req-hero">
+      <div class="container">
+        <span class="badge badge--tint">Figma handoff</span>
+        <h1 class="req-hero__title u-h2" data-reveal>Figma design requirements</h1>
+        <p class="req-hero__lead u-body-4">Everything we need in your Figma file to build your website quickly and get it right the first time. Use it as a checklist before you send the file over.</p>
+        <div class="req-hero__actions">
+          <a class="btn btn--primary" data-roll href="mailto:hello@miniflow.agency?subject=Figma%20file%20for%20review&amp;body=Hi%20Miniflow%2C%0A%0AHere%27s%20our%20Figma%20file%3A%20%0A%0APlatform%20%28Webflow%2C%20Astro%20or%20Next.js%29%3A%20%0ANumber%20of%20pages%3A%20%0ATarget%20launch%20date%3A%20%0A%0AAnything%20else%20we%20should%20know%3A%20%0A">Send us the file
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+          <a class="btn" data-roll href="book-a-call.html">Book a call
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+        </div>
+        <p class="req-hero__note">Missing a few items? Send the file anyway. We’ll tell you what’s missing and can design the gaps for you.</p>
+        <p class="req-hero__note">Beyond the design, we also need things like domain, hosting and tool access. See the <a class="process-step__link" href="project-checklist.html">project checklist</a>.</p>
+      </div>
+    </header>
+
+    <!-- Checklist ======================================================== -->
+    <div class="req">
+      <div class="req__inner container">
+        <nav class="req__toc" aria-label="On this page">
+          <button class="req__toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list">
+            <span class="req__toc-toggle-text"><span class="req__toc-toggle-label">On this page</span><span class="req__toc-current" data-toc-current>Jump to a section</span></span>
+            <svg class="req__toc-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="req__toc-title">On this page</p>
+          <ol class="req__toc-list" id="toc-list" role="list">
+            <li><a href="#layouts" data-roll>Layouts for every screen size</a></li>
+            <li><a href="#style-guide" data-roll>A style guide</a></li>
+            <li><a href="#components" data-roll>Components and their states</a></li>
+            <li><a href="#content" data-roll>Real content and CMS pages</a></li>
+            <li><a href="#assets" data-roll>Assets, fonts and media</a></li>
+            <li><a href="#seo" data-roll>Social sharing, icons and SEO</a></li>
+            <li><a href="#motion" data-roll>Interactions and motion</a></li>
+            <li><a href="#access" data-roll>Access and accounts</a></li>
+          </ol>
+        </nav>
+
+        <div class="req__groups">
+          <section class="req-group" id="layouts" aria-labelledby="layouts-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">01</span>
+              <h2 class="req-group__title" id="layouts-title">Layouts for every screen size</h2>
+              <p class="req-group__intro">We build exactly what we can see. Every page needs a design for each main screen size, so nothing is left to guesswork.</p>
+            </div>
+            <ul class="req-list" role="list">
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Desktop design for every page</strong> 1440px wide frames are ideal.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Tablet design for every page</strong> Around 768px wide. Portrait is enough.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Mobile design for every page</strong> 375px or 390px wide.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>The open mobile menu</strong> How the navigation looks and works on tablet and mobile.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Notes on very wide screens</strong> Should content stay centred, or stretch, above 1440px?</span></li>
+            </ul>
+          </section>
+          <section class="req-group" id="style-guide" aria-labelledby="style-guide-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">02</span>
+              <h2 class="req-group__title" id="style-guide-title">A style guide</h2>
+              <p class="req-group__intro">A single page in Figma that sets the rules. It keeps the build consistent and makes future pages faster to design and develop.</p>
+            </div>
+            <ul class="req-list" role="list">
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Colours</strong> Saved as Figma styles or variables, with clear names.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Typography</strong> Text styles for H1 to H6, body sizes, small text, links and quotes, at desktop and mobile sizes.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Spacing and grid</strong> Container width, columns, gutters and a spacing scale.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Buttons and links</strong> Every variant with default, hover, focus and disabled states.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Form fields</strong> Inputs, dropdowns, checkboxes and radios, including focus, error and success states.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Radius, borders and shadows</strong> Only the few values you actually use.</span></li>
+            </ul>
+          </section>
+          <section class="req-group" id="components" aria-labelledby="components-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">03</span>
+              <h2 class="req-group__title" id="components-title">Components and their states</h2>
+              <p class="req-group__intro">Interactive parts need every state designed, not just the first one. These are the items most often missing from handoff files.</p>
+            </div>
+            <ul class="req-list" role="list">
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Sliders and carousels</strong> All slides, arrows, dots and how many cards show on each screen size.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Tabs</strong> Each tab’s content, and the active and inactive styles.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Accordions and FAQs</strong> Both open and closed states.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Dropdown menus and mega menus</strong> Open state and hover styles.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Modals, pop-ups and banners</strong> Including cookie or announcement banners, if you have them.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Forms</strong> Empty, filled, error and success messages, plus where the form sends its data.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Cards, lists and pagination</strong> Every card variant, and what happens with more items.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Hover and focus states</strong> For cards, links and anything else that can be clicked.</span></li>
+            </ul>
+          </section>
+          <section class="req-group" id="content" aria-labelledby="content-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">04</span>
+              <h2 class="req-group__title" id="content-title">Real content and CMS pages</h2>
+              <p class="req-group__intro">Real content shows us how layouts behave in practice. Placeholder text hides problems until launch day.</p>
+            </div>
+            <ul class="req-list" role="list">
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Final copy, not lorem ipsum</strong> Or at least realistic lengths for headings and paragraphs.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>A template for each CMS collection</strong> For example a blog post, case study or team member page.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>The fields each collection needs</strong> Title, image, category, author, date and so on.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Rich text styles</strong> Headings, lists, quotes, images, captions and embeds inside articles.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Long and short content</strong> A very long title and an empty state, such as “no posts yet”.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Utility pages</strong> 404 page, privacy policy, terms and a thank-you page after forms.</span></li>
+            </ul>
+          </section>
+          <section class="req-group" id="assets" aria-labelledby="assets-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">05</span>
+              <h2 class="req-group__title" id="assets-title">Assets, fonts and media</h2>
+              <p class="req-group__intro">Everything that ends up on the page should be available in the file at full quality.</p>
+            </div>
+            <ul class="req-list" role="list">
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Logo and icons as SVG</strong> Vector, not screenshots or PNGs.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>High-resolution images</strong> At least 2× the size they appear, or the original files.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Font files with a web licence</strong> Or a Google Fonts or Adobe Fonts name we can use.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Videos and animations</strong> Source files or links, plus Lottie JSON for animated graphics.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Alt text for important images</strong> A short description of what each meaningful image shows.</span></li>
+            </ul>
+          </section>
+          <section class="req-group" id="seo" aria-labelledby="seo-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">06</span>
+              <h2 class="req-group__title" id="seo-title">Social sharing, icons and SEO</h2>
+              <p class="req-group__intro">The small details that make a site look finished in browsers, on phones and when links are shared.</p>
+            </div>
+            <ul class="req-list" role="list">
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Social share image</strong> 1200 × 630px. One default image, or one per key page.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Favicon</strong> A square SVG or a 32 × 32px PNG, readable at small sizes.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Web clip icon</strong> 256 × 256px PNG, used when someone saves the site to their home screen.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Page titles and meta descriptions</strong> One of each for every page.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>URLs and redirects</strong> The page URLs you want, and a list of old URLs if you are replacing a site.</span></li>
+            </ul>
+          </section>
+          <section class="req-group" id="motion" aria-labelledby="motion-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">07</span>
+              <h2 class="req-group__title" id="motion-title">Interactions and motion</h2>
+              <p class="req-group__intro">If something should move, show us how. Motion is easy to build when it is agreed before development.</p>
+            </div>
+            <ul class="req-list" role="list">
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Notes on animations</strong> What animates, when it starts and how fast.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>A Figma prototype or reference</strong> Links to sites you like or a short screen recording.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Scroll effects</strong> Sticky sections, parallax or elements that appear as you scroll.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Reduced motion</strong> What should stay still for visitors who turn animations off.</span></li>
+            </ul>
+          </section>
+          <section class="req-group" id="access" aria-labelledby="access-title">
+            <div class="req-group__head">
+              <span class="req-group__num" aria-hidden="true">08</span>
+              <h2 class="req-group__title" id="access-title">Access and accounts</h2>
+              <p class="req-group__intro">Getting access sorted early means development can start on day one. The <a class="process-step__link" href="project-checklist.html">project checklist</a> covers everything beyond the design in more detail.</p>
+            </div>
+            <ul class="req-list" role="list">
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Figma access</strong> Edit or Dev Mode access, so we can inspect spacing and export assets.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>A tidy, final file</strong> Pages for the style guide, components and each screen size, with work in progress clearly marked.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Webflow workspace or hosting</strong> An invite to your workspace, or we can set one up for you.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Domain and DNS access</strong> Or a contact who can update DNS records at launch.</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Third-party tools</strong> Analytics, Tag Manager, CRM, forms, chat or booking tools you want connected.</span></li>
+            </ul>
+          </section>
+
+          <a class="req-next" href="project-checklist.html">
+            <span class="req-next__text">
+              <span class="req-next__eyebrow">Next: beyond the design</span>
+              <span class="req-next__title">Domain, hosting, Webflow account, tools and contacts</span>
+              <span class="req-next__lead">Everything else we need for a smooth project, in one checklist.</span>
+            </span>
+            <span class="req-next__cta">View the project checklist
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- How it works ===================================================== -->
+    <section class="req-steps" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge badge--tint">Before development</span>
+            <h2 class="section-head__title u-h2" id="steps-title" data-reveal>From Figma file to first build.</h2>
+            <p class="section-head__lead u-body-4">A short review up front saves weeks of back and forth later. This is how every project starts.</p>
+          </div>
+        </div>
+        <ol class="req-steps__list" role="list">
+          <li class="req-step"><span class="req-step__num">1</span><h3 class="req-step__title">Send us the file</h3><p class="req-step__text">Email the Figma link with your platform, page count and launch date.</p></li>
+          <li class="req-step"><span class="req-step__num">2</span><h3 class="req-step__title">We review it</h3><p class="req-step__text">We go through every page and list any questions or missing pieces.</p></li>
+          <li class="req-step"><span class="req-step__num">3</span><h3 class="req-step__title">Plan and quote</h3><p class="req-step__text">You get a build plan, a timeline and a fixed quote or a retainer option.</p></li>
+          <li class="req-step"><span class="req-step__num">4</span><h3 class="req-step__title">Development starts</h3><p class="req-step__text">Once access is ready, we build, test on real devices and share progress as we go.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Closing CTA ======================================================== -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__panel">
+          <p class="cta__eyebrow">Trusted by marketing teams and agencies</p>
+          <h2 class="cta__title" id="cta-title" data-reveal>Ready to hand over your Figma file?</h2>
+          <div class="cta__pill">
+            <span class="cta__avatar"><svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg></span>
+            <span class="cta__pill-text">Not sure your file is ready? Talk it through with us</span>
+            <a class="btn btn--secondary cta__btn" data-roll href="book-a-call.html">Book a call
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+          </div>
+          <p class="cta__mail">Or send the file by email
+            <a class="cta__mail-link" href="mailto:hello@miniflow.agency?subject=Figma%20file%20for%20review&amp;body=Hi%20Miniflow%2C%0A%0AHere%27s%20our%20Figma%20file%3A%20%0A%0APlatform%20%28Webflow%2C%20Astro%20or%20Next.js%29%3A%20%0ANumber%20of%20pages%3A%20%0ATarget%20launch%20date%3A%20%0A%0AAnything%20else%20we%20should%20know%3A%20%0A"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12v9H2zM2.5 4l5.5 4.5L13.5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>hello@miniflow.agency</a></p>
+          <p class="cta__stack">
+            <span class="cta__stack-label">Built on</span>
+            <span class="cta__tool"><img src="assets/stack/webflow.png" alt="" width="20" height="20" loading="lazy">Webflow</span>
+            <span class="cta__tool"><img src="assets/stack/astro.png" alt="" width="20" height="20" loading="lazy">Astro</span>
+            <span class="cta__tool"><img src="assets/stack/next.png" alt="" width="20" height="20" loading="lazy">Next.js</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Footer ============================================================= -->
+  <footer class="footer">
+    <div class="footer__inner container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo" data-roll href="./" aria-label="Miniflow home">
+            <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+            <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+          </a>
+          <p class="footer__tagline">Webflow, Astro and Next.js websites for marketing teams and agencies. Built fast, without cutting corners.</p>
+          <a class="footer__mail" data-roll href="mailto:hello@miniflow.agency">hello@miniflow.agency</a>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer">
+          <div class="footer__col">
+            <h2 class="footer__heading">Explore</h2>
+            <ul class="footer__list" role="list">
+              <li><a href="./#services" data-roll>Services</a></li>
+              <li><a href="./#projects" data-roll>Projects</a></li>
+              <li><a href="#reviews" data-roll>Reviews</a></li>
+                            <li><a href="pricing.html" data-roll>Pricing</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__heading">What we build</h2>
+            <ul class="footer__list footer__list--plain" role="list">
+              <li>Webflow websites</li>
+              <li>Astro websites</li>
+              <li>Next.js websites</li>
+              <li>Sanity CMS setups</li>
+              <li>Marketing integrations</li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__heading">Get in touch</h2>
+            <ul class="footer__list" role="list">
+              <li><a href="book-a-call.html" data-roll>Book a call</a></li>
+              <li><a href="./#contact" data-roll>Send a brief</a></li>
+              <li><a href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" data-roll>LinkedIn<span class="u-sr"> (opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <p class="footer__wordmark" aria-hidden="true">miniflow</p>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 Miniflow. All rights reserved.</p>
+        <nav class="footer__legal" aria-label="Legal">
+          <ul role="list">
+            <li><a href="privacy-policy.html" data-roll>Privacy</a></li>
+            <li><a href="terms-of-use.html" data-roll>Terms</a></li>
+            <li><a href="cookie-policy.html" data-roll>Cookies</a></li>
+            <li><a href="accessibility-statement.html" data-roll>Accessibility</a></li>
+          </ul>
+        </nav>
+        <a class="footer__totop" data-roll href="#main">Back to top
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/toc.js" defer></script>
+</body>
+</html>

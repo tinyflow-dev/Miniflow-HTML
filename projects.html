@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    /* Clean URLs: show /projects instead of /projects.html in the address bar (live site only) */
+    (function (l) {
+      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) return;
+      var p = l.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+      if (p !== l.pathname) history.replaceState(null, "", p + l.search + l.hash);
+    })(location);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects: Webflow websites we’ve built | Miniflow</title>
   <meta name="description" content="Selected Webflow websites built by Miniflow for marketing teams and agencies, including Riverside, Workstreet, Fourthwall and Filllo.">
@@ -126,16 +134,16 @@
            in <nav> below, so assistive tech only ever meets one set. -->
       <ul class="nav__center" aria-hidden="true">
         <li><a class="nav__link" data-roll href="./#services" tabindex="-1">Services</a></li>
-        <li><a class="nav__link" data-roll href="projects.html" tabindex="-1">Projects</a></li>
+        <li><a class="nav__link" data-roll href="projects" tabindex="-1">Projects</a></li>
         <li><a class="nav__link" data-roll href="#reviews" tabindex="-1">Reviews</a></li>
       </ul>
       <nav class="nav__right" aria-label="Main">
         <ul class="nav__links">
           <li><a class="nav__link" data-roll href="./#services">Services</a></li>
-          <li><a class="nav__link" data-roll href="projects.html">Projects</a></li>
+          <li><a class="nav__link" data-roll href="projects">Projects</a></li>
           <li><a class="nav__link" data-roll href="#reviews">Reviews</a></li>
         </ul>
-        <a class="btn btn--primary nav__cta" data-roll href="book-a-call.html">Book a call
+        <a class="btn btn--primary nav__cta" data-roll href="book-a-call">Book a call
           <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
       </nav>
     </div>
@@ -150,7 +158,7 @@
         <h1 class="req-hero__title u-h2" data-reveal>Websites that don’t just launch, they perform.</h1>
         <p class="req-hero__lead u-body-4">Every build is made for the marketing team that runs it: faster experiments, cleaner SEO and pages that convert.</p>
         <div class="req-hero__actions">
-          <a class="btn btn--primary" data-roll href="book-a-call.html">Start a project
+          <a class="btn btn--primary" data-roll href="book-a-call">Start a project
             <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
         </div>
       </div>
@@ -420,7 +428,7 @@
           <span class="badge badge--tint">FAQ</span>
           <h2 class="home-faq__title u-h2" id="faq-title" data-reveal>Your questions, answered.</h2>
           <p class="home-faq__lead u-body-4">Tell us what you need from your website. We’ll help you work out the next step.</p>
-          <a class="btn btn--primary" data-roll href="book-a-call.html">Book a call
+          <a class="btn btn--primary" data-roll href="book-a-call">Book a call
             <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
         </div>
         <div class="home-faq__list">
@@ -438,11 +446,11 @@
           </details>
           <details class="home-faq__item" name="home-faq">
             <summary class="home-faq__q"><span>What do you need from us to get started?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-            <div class="home-faq__a"><p>Ideally a Figma file with desktop, tablet and mobile designs. Our <a class="process-step__link" href="figma-design-requirements.html">Figma design requirements</a> list what helps most, and the <a class="process-step__link" href="project-checklist.html">project checklist</a> covers everything beyond the design, like domain and tool access.</p></div>
+            <div class="home-faq__a"><p>Ideally a Figma file with desktop, tablet and mobile designs. Our <a class="process-step__link" href="figma-design-requirements">Figma design requirements</a> list what helps most, and the <a class="process-step__link" href="project-checklist">project checklist</a> covers everything beyond the design, like domain and tool access.</p></div>
           </details>
           <details class="home-faq__item" name="home-faq">
             <summary class="home-faq__q"><span>Can you move our website from WordPress to Webflow?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-            <div class="home-faq__a"><p>Yes. We move your pages, blog posts and images, carry over your SEO settings and redirect every old URL, so you keep your rankings. See how our <a class="process-step__link" href="wordpress-to-webflow-migration.html">WordPress to Webflow migration</a> works, step by step.</p></div>
+            <div class="home-faq__a"><p>Yes. We move your pages, blog posts and images, carry over your SEO settings and redirect every old URL, so you keep your rankings. See how our <a class="process-step__link" href="wordpress-to-webflow-migration">WordPress to Webflow migration</a> works, step by step.</p></div>
           </details>
           <details class="home-faq__item" name="home-faq">
             <summary class="home-faq__q"><span>How much does a website cost, and how long does it take?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
@@ -450,7 +458,7 @@
           </details>
           <details class="home-faq__item" name="home-faq">
             <summary class="home-faq__q"><span>What happens after the website launches?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-            <div class="home-faq__a"><p>Before launch we run every item on our <a class="process-step__link" href="webflow-launch-checklist.html">Webflow launch checklist</a>. After launch, we train your team to edit the site and stay on hand for new pages, changes and fixes.</p></div>
+            <div class="home-faq__a"><p>Before launch we run every item on our <a class="process-step__link" href="webflow-launch-checklist">Webflow launch checklist</a>. After launch, we train your team to edit the site and stay on hand for new pages, changes and fixes.</p></div>
           </details>
         </div>
       </div>
@@ -465,7 +473,7 @@
           <div class="cta__pill">
             <span class="cta__avatar"><svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg></span>
             <span class="cta__pill-text">Book a 30-minute call with our team</span>
-            <a class="btn btn--secondary cta__btn" data-roll href="book-a-call.html">Book a call
+            <a class="btn btn--secondary cta__btn" data-roll href="book-a-call">Book a call
               <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
           </div>
           <p class="cta__mail">Or send us an email
@@ -501,10 +509,10 @@
             <h2 class="footer__heading">Explore</h2>
             <ul class="footer__list" role="list">
               <li><a href="./#services" data-roll>Services</a></li>
-              <li><a href="projects.html" data-roll>Projects</a></li>
-              <!-- hidden for now: <li><a href="about.html" data-roll>About</a></li> -->
+              <li><a href="projects" data-roll>Projects</a></li>
+              <!-- hidden for now: <li><a href="about" data-roll>About</a></li> -->
               <li><a href="#reviews" data-roll>Reviews</a></li>
-                            <!-- hidden for now: <li><a href="pricing.html" data-roll>Pricing</a></li> -->
+                            <!-- hidden for now: <li><a href="pricing" data-roll>Pricing</a></li> -->
             </ul>
           </div>
           <div class="footer__col">
@@ -520,18 +528,18 @@
           <div class="footer__col">
             <h2 class="footer__heading">Resources</h2>
             <ul class="footer__list" role="list">
-              <!-- hidden for now: <li><a href="resources.html" data-roll>All resources</a></li> -->
-              <!-- hidden for now: <li><a href="blog.html" data-roll>Blog</a></li> -->
-              <li><a href="webflow-launch-checklist.html" data-roll>Launch checklist</a></li>
-              <li><a href="wordpress-to-webflow-migration.html" data-roll>Migration guide</a></li>
-              <li><a href="figma-design-requirements.html" data-roll>Figma requirements</a></li>
-              <li><a href="project-checklist.html" data-roll>Project checklist</a></li>
+              <!-- hidden for now: <li><a href="resources" data-roll>All resources</a></li> -->
+              <!-- hidden for now: <li><a href="blog" data-roll>Blog</a></li> -->
+              <li><a href="webflow-launch-checklist" data-roll>Launch checklist</a></li>
+              <li><a href="wordpress-to-webflow-migration" data-roll>Migration guide</a></li>
+              <li><a href="figma-design-requirements" data-roll>Figma requirements</a></li>
+              <li><a href="project-checklist" data-roll>Project checklist</a></li>
             </ul>
           </div>
           <div class="footer__col">
             <h2 class="footer__heading">Get in touch</h2>
             <ul class="footer__list" role="list">
-              <li><a href="book-a-call.html" data-roll>Book a call</a></li>
+              <li><a href="book-a-call" data-roll>Book a call</a></li>
               <li><a href="./#contact" data-roll>Send a brief</a></li>
               <li><a href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" data-roll>LinkedIn<span class="u-sr"> (opens in a new tab)</span></a></li>
             </ul>
@@ -545,10 +553,10 @@
         <p class="footer__copy">© 2026 Miniflow. All rights reserved.</p>
         <nav class="footer__legal" aria-label="Legal">
           <ul role="list">
-            <li><a href="privacy-policy.html" data-roll>Privacy</a></li>
-            <li><a href="terms-of-use.html" data-roll>Terms</a></li>
-            <li><a href="cookie-policy.html" data-roll>Cookies</a></li>
-            <li><a href="accessibility-statement.html" data-roll>Accessibility</a></li>
+            <li><a href="privacy-policy" data-roll>Privacy</a></li>
+            <li><a href="terms-of-use" data-roll>Terms</a></li>
+            <li><a href="cookie-policy" data-roll>Cookies</a></li>
+            <li><a href="accessibility-statement" data-roll>Accessibility</a></li>
           </ul>
         </nav>
         <a class="footer__totop" data-roll href="#main">Back to top

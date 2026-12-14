@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    /* Clean URLs: show /projects instead of /projects.html in the address bar (live site only) */
+    (function (l) {
+      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) return;
+      var p = l.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+      if (p !== l.pathname) history.replaceState(null, "", p + l.search + l.hash);
+    })(location);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Style Guide | Miniflow</title>
   <meta name="description" content="Miniflow design system: colours, typography, spacing, components and assets.">

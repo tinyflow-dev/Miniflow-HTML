@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    /* Clean URLs: show /projects instead of /projects.html in the address bar (live site only) */
+    (function (l) {
+      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) return;
+      var p = l.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+      if (p !== l.pathname) history.replaceState(null, "", p + l.search + l.hash);
+    })(location);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pricing | Miniflow</title>
   <meta name="description" content="Simple monthly Webflow retainers from Miniflow: 40, 80 or 160 hours a month of design, development or both, for marketing teams and agencies.">
@@ -122,7 +130,7 @@
           <li><a class="nav__link" data-roll href="./#projects">Projects</a></li>
           <li><a class="nav__link" data-roll href="#reviews">Reviews</a></li>
         </ul>
-        <a class="btn btn--primary nav__cta" data-roll href="book-a-call.html">Book a call
+        <a class="btn btn--primary nav__cta" data-roll href="book-a-call">Book a call
           <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
       </nav>
     </div>
@@ -148,7 +156,7 @@
             <p class="plan__who">For teams that need a reliable pair of hands to keep their site fresh.</p>
             <p class="plan__price"><span class="plan__amount">$2,000</span><span class="plan__per">/month</span></p>
             <p class="plan__hours"><strong>40 hours a month</strong><span>$50 an hour</span></p>
-            <a class="btn btn--primary plan__btn" data-roll href="book-a-call.html">Start with Starter
+            <a class="btn btn--primary plan__btn" data-roll href="book-a-call">Start with Starter
               <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
             <p class="plan__intro">What’s included:</p>
             <ul class="plan__feats" role="list">
@@ -169,7 +177,7 @@
             <p class="plan__who">For marketing teams shipping new pages and campaigns every month.</p>
             <p class="plan__price"><span class="plan__amount">$3,000</span><span class="plan__per">/month</span></p>
             <p class="plan__hours"><strong>80 hours a month</strong><span>$37.50 an hour</span><span class="plan__save">Save 25% per hour</span></p>
-            <a class="btn btn--secondary plan__btn" data-roll href="book-a-call.html">Choose Growth
+            <a class="btn btn--secondary plan__btn" data-roll href="book-a-call">Choose Growth
               <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
             <p class="plan__intro">Everything in Starter, plus:</p>
             <ul class="plan__feats" role="list">
@@ -189,7 +197,7 @@
             <p class="plan__who">For agencies and busy teams that need a full Webflow team on call.</p>
             <p class="plan__price"><span class="plan__amount">$5,000</span><span class="plan__per">/month</span></p>
             <p class="plan__hours"><strong>160 hours a month</strong><span>$31.25 an hour</span><span class="plan__save">Save 37% per hour</span></p>
-            <a class="btn btn--primary plan__btn" data-roll href="book-a-call.html">Choose Scale
+            <a class="btn btn--primary plan__btn" data-roll href="book-a-call">Choose Scale
               <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
             <p class="plan__intro">Everything in Growth, plus:</p>
             <ul class="plan__feats" role="list">
@@ -308,7 +316,7 @@
           <div class="cta__pill">
             <span class="cta__avatar"><svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg></span>
             <span class="cta__pill-text">Book a 30-minute call with our team</span>
-            <a class="btn btn--secondary cta__btn" data-roll href="book-a-call.html">Book a call
+            <a class="btn btn--secondary cta__btn" data-roll href="book-a-call">Book a call
               <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
           </div>
           <p class="cta__mail">Or send us an email
@@ -346,7 +354,7 @@
               <li><a href="./#services" data-roll>Services</a></li>
               <li><a href="./#projects" data-roll>Projects</a></li>
               <li><a href="#reviews" data-roll>Reviews</a></li>
-                            <!-- hidden for now: <li><a href="pricing.html" data-roll>Pricing</a></li> -->
+                            <!-- hidden for now: <li><a href="pricing" data-roll>Pricing</a></li> -->
             </ul>
           </div>
           <div class="footer__col">
@@ -362,7 +370,7 @@
           <div class="footer__col">
             <h2 class="footer__heading">Get in touch</h2>
             <ul class="footer__list" role="list">
-              <li><a href="book-a-call.html" data-roll>Book a call</a></li>
+              <li><a href="book-a-call" data-roll>Book a call</a></li>
               <li><a href="./#contact" data-roll>Send a brief</a></li>
               <li><a href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" data-roll>LinkedIn<span class="u-sr"> (opens in a new tab)</span></a></li>
             </ul>
@@ -376,10 +384,10 @@
         <p class="footer__copy">© 2026 Miniflow. All rights reserved.</p>
         <nav class="footer__legal" aria-label="Legal">
           <ul role="list">
-            <li><a href="privacy-policy.html" data-roll>Privacy</a></li>
-            <li><a href="terms-of-use.html" data-roll>Terms</a></li>
-            <li><a href="cookie-policy.html" data-roll>Cookies</a></li>
-            <li><a href="accessibility-statement.html" data-roll>Accessibility</a></li>
+            <li><a href="privacy-policy" data-roll>Privacy</a></li>
+            <li><a href="terms-of-use" data-roll>Terms</a></li>
+            <li><a href="cookie-policy" data-roll>Cookies</a></li>
+            <li><a href="accessibility-statement" data-roll>Accessibility</a></li>
           </ul>
         </nav>
         <a class="footer__totop" data-roll href="#main">Back to top

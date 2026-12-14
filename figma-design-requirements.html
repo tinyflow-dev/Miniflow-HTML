@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    /* Clean URLs: show /projects instead of /projects.html in the address bar (live site only) */
+    (function (l) {
+      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) return;
+      var p = l.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+      if (p !== l.pathname) history.replaceState(null, "", p + l.search + l.hash);
+    })(location);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Figma design requirements | Miniflow</title>
   <meta name="description" content="The checklist for a smooth Figma to Webflow handoff: layouts for every screen size, a style guide, component states, real content, assets, SEO and access.">
@@ -120,7 +128,7 @@
           <li><a class="nav__link" data-roll href="./#projects">Projects</a></li>
           <li><a class="nav__link" data-roll href="#reviews">Reviews</a></li>
         </ul>
-        <a class="btn btn--primary nav__cta" data-roll href="book-a-call.html">Book a call
+        <a class="btn btn--primary nav__cta" data-roll href="book-a-call">Book a call
           <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
       </nav>
     </div>
@@ -137,11 +145,11 @@
         <div class="req-hero__actions">
           <a class="btn btn--primary" data-roll href="mailto:hello@miniflow.agency?subject=Figma%20file%20for%20review&amp;body=Hi%20Miniflow%2C%0A%0AHere%27s%20our%20Figma%20file%3A%20%0A%0APlatform%20%28Webflow%2C%20Astro%20or%20Next.js%29%3A%20%0ANumber%20of%20pages%3A%20%0ATarget%20launch%20date%3A%20%0A%0AAnything%20else%20we%20should%20know%3A%20%0A">Send us the file
               <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
-          <a class="btn" data-roll href="book-a-call.html">Book a call
+          <a class="btn" data-roll href="book-a-call">Book a call
             <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
         </div>
         <p class="req-hero__note">Missing a few items? Send the file anyway. We’ll tell you what’s missing and can design the gaps for you.</p>
-        <p class="req-hero__note">Beyond the design, we also need things like domain, hosting and tool access. See the <a class="process-step__link" href="project-checklist.html">project checklist</a>.</p>
+        <p class="req-hero__note">Beyond the design, we also need things like domain, hosting and tool access. See the <a class="process-step__link" href="project-checklist">project checklist</a>.</p>
       </div>
     </header>
 
@@ -273,7 +281,7 @@
             <div class="req-group__head">
               <span class="req-group__num" aria-hidden="true">08</span>
               <h2 class="req-group__title" id="access-title">Access and accounts</h2>
-              <p class="req-group__intro">Getting access sorted early means development can start on day one. The <a class="process-step__link" href="project-checklist.html">project checklist</a> covers everything beyond the design in more detail.</p>
+              <p class="req-group__intro">Getting access sorted early means development can start on day one. The <a class="process-step__link" href="project-checklist">project checklist</a> covers everything beyond the design in more detail.</p>
             </div>
             <ul class="req-list" role="list">
               <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Figma access</strong> Edit or Dev Mode access, so we can inspect spacing and export assets.</span></li>
@@ -284,7 +292,7 @@
             </ul>
           </section>
 
-          <a class="req-next" href="project-checklist.html">
+          <a class="req-next" href="project-checklist">
             <span class="req-next__text">
               <span class="req-next__eyebrow">Next: beyond the design</span>
               <span class="req-next__title">Domain, hosting, Webflow account, tools and contacts</span>
@@ -325,7 +333,7 @@
           <div class="cta__pill">
             <span class="cta__avatar"><svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg></span>
             <span class="cta__pill-text">Not sure your file is ready? Talk it through with us</span>
-            <a class="btn btn--secondary cta__btn" data-roll href="book-a-call.html">Book a call
+            <a class="btn btn--secondary cta__btn" data-roll href="book-a-call">Book a call
               <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
           </div>
           <p class="cta__mail">Or send the file by email
@@ -363,7 +371,7 @@
               <li><a href="./#services" data-roll>Services</a></li>
               <li><a href="./#projects" data-roll>Projects</a></li>
               <li><a href="#reviews" data-roll>Reviews</a></li>
-                            <!-- hidden for now: <li><a href="pricing.html" data-roll>Pricing</a></li> -->
+                            <!-- hidden for now: <li><a href="pricing" data-roll>Pricing</a></li> -->
             </ul>
           </div>
           <div class="footer__col">
@@ -379,7 +387,7 @@
           <div class="footer__col">
             <h2 class="footer__heading">Get in touch</h2>
             <ul class="footer__list" role="list">
-              <li><a href="book-a-call.html" data-roll>Book a call</a></li>
+              <li><a href="book-a-call" data-roll>Book a call</a></li>
               <li><a href="./#contact" data-roll>Send a brief</a></li>
               <li><a href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" data-roll>LinkedIn<span class="u-sr"> (opens in a new tab)</span></a></li>
             </ul>
@@ -393,10 +401,10 @@
         <p class="footer__copy">© 2026 Miniflow. All rights reserved.</p>
         <nav class="footer__legal" aria-label="Legal">
           <ul role="list">
-            <li><a href="privacy-policy.html" data-roll>Privacy</a></li>
-            <li><a href="terms-of-use.html" data-roll>Terms</a></li>
-            <li><a href="cookie-policy.html" data-roll>Cookies</a></li>
-            <li><a href="accessibility-statement.html" data-roll>Accessibility</a></li>
+            <li><a href="privacy-policy" data-roll>Privacy</a></li>
+            <li><a href="terms-of-use" data-roll>Terms</a></li>
+            <li><a href="cookie-policy" data-roll>Cookies</a></li>
+            <li><a href="accessibility-statement" data-roll>Accessibility</a></li>
           </ul>
         </nav>
         <a class="footer__totop" data-roll href="#main">Back to top

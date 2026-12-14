@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    /* Clean URLs: show /projects instead of /projects.html in the address bar (live site only) */
+    (function (l) {
+      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) return;
+      var p = l.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+      if (p !== l.pathname) history.replaceState(null, "", p + l.search + l.hash);
+    })(location);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resources: Webflow guides, checklists and articles | Miniflow</title>
   <meta name="description" content="Free Webflow resources from Miniflow: blog posts, launch and project checklists, migration and Figma guides for marketing teams and agencies.">
@@ -136,7 +144,7 @@
           <li><a class="nav__link" data-roll href="./#projects">Projects</a></li>
           <li><a class="nav__link" data-roll href="./#reviews">Reviews</a></li>
         </ul>
-        <a class="btn btn--primary nav__cta" data-roll href="book-a-call.html">Book a call
+        <a class="btn btn--primary nav__cta" data-roll href="book-a-call">Book a call
           <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
       </nav>
     </div>
@@ -158,33 +166,33 @@
       <div class="container">
         <div class="blog-list__head">
           <h2 class="blog-list__title" id="posts-title">Latest from the blog</h2>
-          <a class="btn btn--primary" data-roll href="blog.html">View all blog posts
+          <a class="btn btn--primary" data-roll href="blog">View all blog posts
             <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
         </div>
         <ul class="post-cards" role="list">
           <li>
             <article class="post-card">
-              <a class="post-card__media" href="blog/wordpress-to-webflow-migration-checklist.html" tabindex="-1" aria-label="WordPress to Webflow migration: 10 things to get right">
+              <a class="post-card__media" href="blog/wordpress-to-webflow-migration-checklist" tabindex="-1" aria-label="WordPress to Webflow migration: 10 things to get right">
                 <img src="assets/blog/wordpress-to-webflow/cover.avif" alt="" width="1200" height="630" loading="lazy" decoding="async">
               </a>
               <div class="post-card__body">
                 <p class="post-card__meta"><span>WordPress to Webflow</span> <span aria-hidden="true">·</span> <time datetime="2026-12-14">14 December 2026</time> <span aria-hidden="true">·</span> 7 min read</p>
-                <h3 class="post-card__title"><a href="blog/wordpress-to-webflow-migration-checklist.html">WordPress to Webflow migration: 10 things to get right</a></h3>
+                <h3 class="post-card__title"><a href="blog/wordpress-to-webflow-migration-checklist">WordPress to Webflow migration: 10 things to get right</a></h3>
                 <p class="post-card__text">The 10 things to check so you keep your rankings, leads and data when you move: redirects, SEO, CMS, media, forms, tracking and launch.</p>
-                <a class="post-card__more" href="blog/wordpress-to-webflow-migration-checklist.html" aria-hidden="true" tabindex="-1">Read the post <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <a class="post-card__more" href="blog/wordpress-to-webflow-migration-checklist" aria-hidden="true" tabindex="-1">Read the post <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </article>
           </li>
           <li>
             <article class="post-card">
-              <a class="post-card__media" href="blog/webflow-vs-wordpress-for-marketing-teams.html" tabindex="-1" aria-label="Webflow vs WordPress: which is better for marketing teams?">
+              <a class="post-card__media" href="blog/webflow-vs-wordpress-for-marketing-teams" tabindex="-1" aria-label="Webflow vs WordPress: which is better for marketing teams?">
                 <img src="assets/blog/wordpress-to-webflow/plugins.avif" alt="" width="1200" height="630" loading="lazy" decoding="async">
               </a>
               <div class="post-card__body">
                 <p class="post-card__meta"><span>Webflow</span> <span aria-hidden="true">·</span> <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> 6 min read</p>
-                <h3 class="post-card__title"><a href="blog/webflow-vs-wordpress-for-marketing-teams.html">Webflow vs WordPress: which is better for marketing teams?</a></h3>
+                <h3 class="post-card__title"><a href="blog/webflow-vs-wordpress-for-marketing-teams">Webflow vs WordPress: which is better for marketing teams?</a></h3>
                 <p class="post-card__text">How the two compare on editing, speed, security, plugins and cost, and when each one is the right choice for your team.</p>
-                <a class="post-card__more" href="blog/webflow-vs-wordpress-for-marketing-teams.html" aria-hidden="true" tabindex="-1">Read the post <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <a class="post-card__more" href="blog/webflow-vs-wordpress-for-marketing-teams" aria-hidden="true" tabindex="-1">Read the post <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </article>
           </li>
@@ -198,7 +206,7 @@
         <h2 class="blog-list__title" id="guides-title">Guides and checklists</h2>
         <ul class="guide-cards" role="list">
           <li>
-            <a class="guide-card" href="webflow-launch-checklist.html">
+            <a class="guide-card" href="webflow-launch-checklist">
               <span class="guide-card__type">Checklist</span>
               <span class="guide-card__title">Webflow launch checklist</span>
               <span class="guide-card__text">83 checks to run before your Webflow site goes live, with progress saved as you go.</span>
@@ -206,7 +214,7 @@
             </a>
           </li>
           <li>
-            <a class="guide-card" href="wordpress-to-webflow-migration.html">
+            <a class="guide-card" href="wordpress-to-webflow-migration">
               <span class="guide-card__type">Guide</span>
               <span class="guide-card__title">WordPress to Webflow migration</span>
               <span class="guide-card__text">How we move a site off WordPress, step by step, from audit to launch.</span>
@@ -214,7 +222,7 @@
             </a>
           </li>
           <li>
-            <a class="guide-card" href="figma-design-requirements.html">
+            <a class="guide-card" href="figma-design-requirements">
               <span class="guide-card__type">Guide</span>
               <span class="guide-card__title">Figma design requirements</span>
               <span class="guide-card__text">How to prepare a Figma file so the build is fast and accurate.</span>
@@ -222,7 +230,7 @@
             </a>
           </li>
           <li>
-            <a class="guide-card" href="project-checklist.html">
+            <a class="guide-card" href="project-checklist">
               <span class="guide-card__type">Checklist</span>
               <span class="guide-card__title">Project checklist</span>
               <span class="guide-card__text">Domain, hosting, accounts and access we need before a project starts.</span>
@@ -242,7 +250,7 @@
           <div class="cta__pill">
             <span class="cta__avatar"><svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg></span>
             <span class="cta__pill-text">Book a 30-minute call with our team</span>
-            <a class="btn btn--secondary cta__btn" data-roll href="book-a-call.html">Book a call
+            <a class="btn btn--secondary cta__btn" data-roll href="book-a-call">Book a call
               <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
           </div>
           <p class="cta__mail">Or send us an email
@@ -279,9 +287,9 @@
             <ul class="footer__list" role="list">
               <li><a href="./#services" data-roll>Services</a></li>
               <li><a href="./#projects" data-roll>Projects</a></li>
-              <!-- hidden for now: <li><a href="about.html" data-roll>About</a></li> -->
+              <!-- hidden for now: <li><a href="about" data-roll>About</a></li> -->
               <li><a href="./#reviews" data-roll>Reviews</a></li>
-                            <!-- hidden for now: <li><a href="pricing.html" data-roll>Pricing</a></li> -->
+                            <!-- hidden for now: <li><a href="pricing" data-roll>Pricing</a></li> -->
             </ul>
           </div>
           <div class="footer__col">
@@ -297,18 +305,18 @@
           <div class="footer__col">
             <h2 class="footer__heading">Resources</h2>
             <ul class="footer__list" role="list">
-              <!-- hidden for now: <li><a href="resources.html" data-roll>All resources</a></li> -->
-              <!-- hidden for now: <li><a href="blog.html" data-roll>Blog</a></li> -->
-              <li><a href="webflow-launch-checklist.html" data-roll>Launch checklist</a></li>
-              <li><a href="wordpress-to-webflow-migration.html" data-roll>Migration guide</a></li>
-              <li><a href="figma-design-requirements.html" data-roll>Figma requirements</a></li>
-              <li><a href="project-checklist.html" data-roll>Project checklist</a></li>
+              <!-- hidden for now: <li><a href="resources" data-roll>All resources</a></li> -->
+              <!-- hidden for now: <li><a href="blog" data-roll>Blog</a></li> -->
+              <li><a href="webflow-launch-checklist" data-roll>Launch checklist</a></li>
+              <li><a href="wordpress-to-webflow-migration" data-roll>Migration guide</a></li>
+              <li><a href="figma-design-requirements" data-roll>Figma requirements</a></li>
+              <li><a href="project-checklist" data-roll>Project checklist</a></li>
             </ul>
           </div>
           <div class="footer__col">
             <h2 class="footer__heading">Get in touch</h2>
             <ul class="footer__list" role="list">
-              <li><a href="book-a-call.html" data-roll>Book a call</a></li>
+              <li><a href="book-a-call" data-roll>Book a call</a></li>
               <li><a href="./#contact" data-roll>Send a brief</a></li>
               <li><a href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" data-roll>LinkedIn<span class="u-sr"> (opens in a new tab)</span></a></li>
             </ul>
@@ -322,10 +330,10 @@
         <p class="footer__copy">© 2026 Miniflow. All rights reserved.</p>
         <nav class="footer__legal" aria-label="Legal">
           <ul role="list">
-            <li><a href="privacy-policy.html" data-roll>Privacy</a></li>
-            <li><a href="terms-of-use.html" data-roll>Terms</a></li>
-            <li><a href="cookie-policy.html" data-roll>Cookies</a></li>
-            <li><a href="accessibility-statement.html" data-roll>Accessibility</a></li>
+            <li><a href="privacy-policy" data-roll>Privacy</a></li>
+            <li><a href="terms-of-use" data-roll>Terms</a></li>
+            <li><a href="cookie-policy" data-roll>Cookies</a></li>
+            <li><a href="accessibility-statement" data-roll>Accessibility</a></li>
           </ul>
         </nav>
         <a class="footer__totop" data-roll href="#main">Back to top

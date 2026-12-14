@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    /* Clean URLs: show /projects instead of /projects.html in the address bar (live site only) */
+    (function (l) {
+      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) return;
+      var p = l.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+      if (p !== l.pathname) history.replaceState(null, "", p + l.search + l.hash);
+    })(location);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy policy | Miniflow</title>
   <meta name="description" content="How Miniflow collects, uses and protects personal information when you visit miniflow.agency, contact us or book a call.">
@@ -121,7 +129,7 @@
           <li><a class="nav__link" data-roll href="./#projects">Projects</a></li>
           <li><a class="nav__link" data-roll href="#reviews">Reviews</a></li>
         </ul>
-        <a class="btn btn--primary nav__cta" data-roll href="book-a-call.html">Book a call
+        <a class="btn btn--primary nav__cta" data-roll href="book-a-call">Book a call
           <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
       </nav>
     </div>
@@ -251,7 +259,7 @@
 
           <section class="legal-section" id="cookies" aria-labelledby="cookies-title">
             <h2 class="legal-section__title" id="cookies-title">Cookies</h2>
-            <p>We use cookies and similar technologies for analytics. See our <a href="cookie-policy.html">cookie policy</a> for details and how to control them.</p>
+            <p>We use cookies and similar technologies for analytics. See our <a href="cookie-policy">cookie policy</a> for details and how to control them.</p>
           </section>
 
           <section class="legal-section" id="security" aria-labelledby="security-title">
@@ -300,7 +308,7 @@
               <li><a href="./#services" data-roll>Services</a></li>
               <li><a href="./#projects" data-roll>Projects</a></li>
               <li><a href="#reviews" data-roll>Reviews</a></li>
-                            <!-- hidden for now: <li><a href="pricing.html" data-roll>Pricing</a></li> -->
+                            <!-- hidden for now: <li><a href="pricing" data-roll>Pricing</a></li> -->
             </ul>
           </div>
           <div class="footer__col">
@@ -316,7 +324,7 @@
           <div class="footer__col">
             <h2 class="footer__heading">Get in touch</h2>
             <ul class="footer__list" role="list">
-              <li><a href="book-a-call.html" data-roll>Book a call</a></li>
+              <li><a href="book-a-call" data-roll>Book a call</a></li>
               <li><a href="./#contact" data-roll>Send a brief</a></li>
               <li><a href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" data-roll>LinkedIn<span class="u-sr"> (opens in a new tab)</span></a></li>
             </ul>
@@ -330,10 +338,10 @@
         <p class="footer__copy">© 2026 Miniflow. All rights reserved.</p>
         <nav class="footer__legal" aria-label="Legal">
           <ul role="list">
-            <li><a href="privacy-policy.html" data-roll>Privacy</a></li>
-            <li><a href="terms-of-use.html" data-roll>Terms</a></li>
-            <li><a href="cookie-policy.html" data-roll>Cookies</a></li>
-            <li><a href="accessibility-statement.html" data-roll>Accessibility</a></li>
+            <li><a href="privacy-policy" data-roll>Privacy</a></li>
+            <li><a href="terms-of-use" data-roll>Terms</a></li>
+            <li><a href="cookie-policy" data-roll>Cookies</a></li>
+            <li><a href="accessibility-statement" data-roll>Accessibility</a></li>
           </ul>
         </nav>
         <a class="footer__totop" data-roll href="#main">Back to top

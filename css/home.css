@@ -484,70 +484,6 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   .brands__item img { height: 18px; }
 }
 
-/* Brands & agencies: two half-width grids side by side, same cell style
-   as the brands block above. */
-.partners {
-  padding: 0 var(--section-inline) var(--section-block);
-}
-
-/* Temporarily hidden; the 8-logo brands block is shown instead.
-   Delete this rule to bring the split block back. */
-.partners { display: none; }
-
-.partners__inner {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-8);
-}
-
-.partners__grid { grid-template-columns: repeat(2, 1fr); }
-
-/* Agency wordmarks have more built-in whitespace, so render them a bit taller */
-.partners__agency img { height: 30px; }
-
-/* Oryx is a symbol with no wordmark, so it's shown a little larger */
-.partners__agency img[src*="oryx"] { width: 36px; height: 36px; }
-.partners__agency img[src*="designmonks"] { height: 22px; }
-
-/* Wide invite cell at the bottom of each grid */
-.partners__cta { grid-column: span 2; padding: 0; }
-
-/* Two lines: a soft hint, then the action with its arrow */
-.partners__cta-link {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  align-content: center;
-  justify-content: center;
-  gap: 4px var(--space-3);
-  width: 100%;
-  height: 100%;
-  color: var(--color-primary-strong);
-  font-weight: 500;
-  text-decoration: none;
-  transition: background-color var(--duration-fast);
-}
-
-.partners__cta-link:hover { background: var(--color-cream); }
-
-.partners__cta-hint {
-  flex-basis: 100%;
-  text-align: center;
-  color: var(--color-gray-500);
-  font-size: var(--text-body-2);
-  font-weight: 400;
-}
-
-.partners__cta-action { font-weight: 600; }
-
-.partners__cta-link .swap,
-.partners__cta-icon { width: 11px; height: 11px; }
-
-@media (max-width: 767px) {
-  .partners__inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-9); }
-  .partners__agency img { height: 24px; }
-}
-
 /* Projects ----------------------------------------------------------------- */
 
 .projects {
@@ -1299,135 +1235,8 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   @keyframes sticker-fade { to { opacity: 0; } }
 }
 
-.form {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-6) var(--space-5);
-  padding: var(--space-9);
-  background: var(--color-white);
-}
-
-.form__group { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
-.form__group--full { grid-column: 1 / -1; }
-
-.form__label {
-  font-size: var(--text-body-1);
-  font-weight: 600;
-}
-
-.form__label span { color: var(--color-gray-500); font-weight: 400; }
-
-select.field {
-  -webkit-appearance: none;
-  appearance: none;
-  padding-right: 3rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23130E0D' stroke-width='2'/%3E%3C/svg%3E");
-  background-position: right 1.25rem center;
-  background-repeat: no-repeat;
-  cursor: pointer;
-}
-
-select.field:invalid { color: var(--color-gray-500); }
-
-textarea.field {
-  height: auto;
-  min-height: 120px;
-  padding-block: 0.875rem;
-  border-radius: 1.25rem;
-  resize: vertical;
-}
-
-/* Service checkboxes rendered as pills */
-.options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.option {
-  position: relative;
-}
-
-.option input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.option span {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-white);
-  font-size: var(--text-body-2);
-  transition: all var(--duration-fast);
-}
-
-.option span::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 1px solid var(--color-gray-300);
-  transition: all var(--duration-fast);
-}
-
-.option:hover span { border-color: var(--color-primary); }
-
-.option input:checked + span {
-  border-color: var(--color-primary);
-  background: #3D89560F;
-  color: var(--color-primary-strong);
-}
-
-.option input:checked + span::before {
-  border-color: var(--color-primary);
-  background: var(--color-primary-strong);
-}
-
-.option input:focus-visible + span {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
-.form__footer {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-top: var(--space-3);
-}
-
-.form__note {
-  margin: 0;
-  color: var(--color-gray-500);
-  font-size: var(--text-body-1);
-}
-
-.form__status {
-  grid-column: 1 / -1;
-  margin: 0;
-  color: var(--color-primary-strong);
-  font-size: var(--text-body-2);
-}
-
-.form__status:empty { display: none; }
-
 @media (max-width: 991px) {
   .contact__inner { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 767px) {
-  .form { grid-template-columns: 1fr; padding: var(--space-6); }
 }
 
 /* Reviews ------------------------------------------------------------------ */
@@ -1561,68 +1370,147 @@ textarea.field {
 
 .footer {
   padding: 0 var(--section-inline);
+  background: var(--color-white);
+  overflow: hidden;
 }
 
 .footer__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5);
-  padding: var(--space-8) 0;
+  padding-top: clamp(3rem, 2rem + 3vw, 4.5rem);
   border-top: 1px dashed var(--color-border);
 }
 
-.footer .logo__mark { width: 28px; height: 28px; }
-.footer .logo__word { font-size: 1.375rem; }
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
+  gap: var(--space-10);
+}
 
-.footer__links {
+.footer__brand {
   display: flex;
-  gap: var(--space-7);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.footer .logo__mark { width: 32px; height: 32px; }
+.footer .logo__word { font-size: 1.5rem; }
+
+.footer__tagline {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--color-gray-500);
+  font-size: var(--text-body-2);
+  line-height: 1.55;
+}
+
+.footer__mail {
+  color: var(--color-primary-strong);
+  font-size: var(--text-body-3);
+  font-weight: 500;
+}
+
+.footer__nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.footer__heading {
+  margin: 0 0 var(--space-5);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-h6);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer__list {
+  display: grid;
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
   font-size: var(--text-body-2);
-  font-weight: 500;
 }
 
-.footer__links a { display: inline-flex; align-items: center; transition: color var(--duration-fast); }
+.footer__list a { display: inline-flex; color: var(--color-gray-700, #444); font-weight: 500; }
+.footer__list--plain li { color: var(--color-gray-500); }
+
+/* Oversized wordmark, cut off by the page edge (decorative) */
+.footer__wordmark {
+  margin: clamp(2.5rem, 1.5rem + 4vw, 5rem) 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(5rem, 1rem + 19vw, 17rem);
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  text-align: center;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(61 137 86 / 0.22);
+  user-select: none;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-6) 0 var(--space-7);
+  border-top: 1px dashed var(--color-border);
+}
 
 .footer__copy {
   margin: 0;
   color: var(--color-gray-500);
-  font-size: var(--text-body-1);
+  font-size: var(--text-body-2);
 }
 
-.footer__social {
+.footer__totop {
   display: inline-flex;
-  color: var(--color-gray-700);
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-body-2);
+  font-weight: 500;
+}
+
+.footer__totop svg { width: 12px; height: 12px; }
+
+/* Legal links (privacy, terms, cookies, accessibility) */
+.footer__legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-body-2);
+}
+
+.footer__legal a {
+  display: inline-flex;
+  color: var(--color-gray-500);
   transition: color var(--duration-fast);
 }
 
-.footer__social svg { width: 20px; height: 20px; fill: currentColor; }
-.footer__social:hover { color: var(--color-primary); }
+.footer__legal a:is(:hover, :focus-visible) { color: var(--color-ink); }
 
-/* Tighter focus corners for the small square icon.
-   The outline's visible radius is border-radius + outline-offset (6 + 3 = 9px);
-   3.3px brings it to about 6.3px, i.e. 30% less round. */
-.footer__social:focus-visible { border-radius: 3.3px; }
+@media (max-width: 991px) {
+  .footer__top { grid-template-columns: minmax(0, 1fr); gap: var(--space-9); }
+}
 
-/* Mobile: logo on its own row, then links (left) and LinkedIn (right) on one line */
-@media (max-width: 479px) {
-  .footer__inner {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: var(--space-6) var(--space-5);
-  }
-
-  .footer__inner > .logo {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
-
-  .footer__links { gap: var(--space-6); }
+@media (max-width: 599px) {
+  .footer__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
 }
 
 [hidden] { display: none !important; }
+
+/* Footer with a fourth column (Resources): give the links more room */
+@media (min-width: 600px) {
+  .footer__nav:has(> .footer__col:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 992px) {
+  .footer__top:has(.footer__col:nth-child(4)) { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); }
+}

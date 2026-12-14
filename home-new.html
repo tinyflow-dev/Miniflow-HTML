@@ -96,6 +96,7 @@
     })(window, document);
   </script>
   <!-- End Google Tag Manager -->
+  <script src="js/nav-menu.js" defer></script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -116,14 +117,38 @@
            in <nav> below, so assistive tech only ever meets one set. -->
       <ul class="nav__center" aria-hidden="true">
         <li><a class="nav__link" data-roll href="#services" tabindex="-1">Services</a></li>
-        <li><a class="nav__link" data-roll href="#projects" tabindex="-1">Projects</a></li>
+        <li><a class="nav__link" data-roll href="projects.html" tabindex="-1">Projects</a></li>
         <li><a class="nav__link" data-roll href="#reviews" tabindex="-1">Reviews</a></li>
+        <li class="nav__item--menu">
+            <a class="nav__link" data-roll href="resources.html" tabindex="-1">Resources</a><span class="nav__menu-btn" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="nav__menu">
+              <ul role="list">
+              <li><a class="nav__menu-link" href="blog.html" tabindex="-1"><span class="nav__menu-title">Blog</span><span class="nav__menu-text">Guides and how-tos on Webflow</span></a></li>
+              <li><a class="nav__menu-link" href="webflow-launch-checklist.html" tabindex="-1"><span class="nav__menu-title">Webflow launch checklist</span><span class="nav__menu-text">83 checks before you go live</span></a></li>
+              <li><a class="nav__menu-link" href="project-checklist.html" tabindex="-1"><span class="nav__menu-title">Project checklist</span><span class="nav__menu-text">What we need before we start</span></a></li>
+              <li><a class="nav__menu-link" href="figma-design-requirements.html" tabindex="-1"><span class="nav__menu-title">Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li>
+              <li><a class="nav__menu-link" href="wordpress-to-webflow-migration.html" tabindex="-1"><span class="nav__menu-title">WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li>
+              </ul>
+            </div>
+          </li>
       </ul>
       <nav class="nav__right" aria-label="Main">
         <ul class="nav__links">
           <li><a class="nav__link" data-roll href="#services">Services</a></li>
-          <li><a class="nav__link" data-roll href="#projects">Projects</a></li>
+          <li><a class="nav__link" data-roll href="projects.html">Projects</a></li>
           <li><a class="nav__link" data-roll href="#reviews">Reviews</a></li>
+          <li class="nav__item--menu">
+            <a class="nav__link" data-roll href="resources.html">Resources</a><button class="nav__menu-btn" type="button" aria-expanded="false" aria-controls="resources-menu" aria-label="Show resources menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="nav__menu" id="resources-menu">
+              <ul role="list">
+              <li><a class="nav__menu-link" href="blog.html"><span class="nav__menu-title">Blog</span><span class="nav__menu-text">Guides and how-tos on Webflow</span></a></li>
+              <li><a class="nav__menu-link" href="webflow-launch-checklist.html"><span class="nav__menu-title">Webflow launch checklist</span><span class="nav__menu-text">83 checks before you go live</span></a></li>
+              <li><a class="nav__menu-link" href="project-checklist.html"><span class="nav__menu-title">Project checklist</span><span class="nav__menu-text">What we need before we start</span></a></li>
+              <li><a class="nav__menu-link" href="figma-design-requirements.html"><span class="nav__menu-title">Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li>
+              <li><a class="nav__menu-link" href="wordpress-to-webflow-migration.html"><span class="nav__menu-title">WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li>
+              </ul>
+            </div>
+          </li>
         </ul>
         <a class="btn btn--primary nav__cta" data-roll href="#contact">Contact us
           <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
@@ -249,7 +274,7 @@
 
         <div class="projects__grid">
           <article class="project">
-            <a class="project__media" href="https://riverside.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <a class="project__media" href="https://riverside.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Riverside project">
               <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/riverside-preview.avif" alt="" width="1022" height="572">
               <noscript><img src="assets/projects/riverside-preview.avif" alt="" width="1022" height="572" loading="lazy"></noscript>
             </a>
@@ -268,7 +293,7 @@
           </article>
 
           <article class="project">
-            <a class="project__media" href="https://www.workstreet.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <a class="project__media" href="https://www.workstreet.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Workstreet project">
               <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/workstreet-preview.avif" alt="" width="1022" height="574">
               <noscript><img src="assets/projects/workstreet-preview.avif" alt="" width="1022" height="574" loading="lazy"></noscript>
             </a>
@@ -287,7 +312,7 @@
           </article>
 
           <article class="project">
-            <a class="project__media" href="https://fourthwall.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <a class="project__media" href="https://fourthwall.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Fourthwall project">
               <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/fourthwall-preview.avif" alt="" width="1022" height="572">
               <noscript><img src="assets/projects/fourthwall-preview.avif" alt="" width="1022" height="572" loading="lazy"></noscript>
             </a>
@@ -307,7 +332,7 @@
 
           <!-- Omotive: hidden for now. Remove "hidden" to show it again. -->
           <article class="project" hidden>
-            <a class="project__media" href="https://www.omotive.co/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <a class="project__media" href="https://www.omotive.co/" target="_blank" rel="noopener" tabindex="-1" aria-label="Omotive project">
               <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/omotive-preview.avif" alt="" width="1022" height="572">
               <noscript><img src="assets/projects/omotive-preview.avif" alt="" width="1022" height="572" loading="lazy"></noscript>
             </a>
@@ -326,7 +351,7 @@
           </article>
 
           <article class="project">
-            <a class="project__media" href="https://www.filllo.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <a class="project__media" href="https://www.filllo.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Filllo project">
               <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/filllo-preview.avif" alt="" width="1022" height="572">
               <noscript><img src="assets/projects/filllo-preview.avif" alt="" width="1022" height="572" loading="lazy"></noscript>
             </a>
@@ -1017,7 +1042,8 @@
             <h2 class="footer__heading">Explore</h2>
             <ul class="footer__list" role="list">
               <li><a href="#services" data-roll>Services</a></li>
-              <li><a href="#projects" data-roll>Projects</a></li>
+              <li><a href="projects.html" data-roll>Projects</a></li>
+              <li><a href="about.html" data-roll>About</a></li>
               <li><a href="#reviews" data-roll>Reviews</a></li>
               <li><a href="#why" data-roll>Why Miniflow</a></li>
               <li><a href="#pricing" data-roll>Pricing</a></li>
@@ -1031,6 +1057,17 @@
               <li>Next.js websites</li>
               <li>Sanity CMS setups</li>
               <li>Marketing integrations</li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__heading">Resources</h2>
+            <ul class="footer__list" role="list">
+              <li><a href="resources.html" data-roll>All resources</a></li>
+              <li><a href="blog.html" data-roll>Blog</a></li>
+              <li><a href="webflow-launch-checklist.html" data-roll>Launch checklist</a></li>
+              <li><a href="wordpress-to-webflow-migration.html" data-roll>Migration guide</a></li>
+              <li><a href="figma-design-requirements.html" data-roll>Figma requirements</a></li>
+              <li><a href="project-checklist.html" data-roll>Project checklist</a></li>
             </ul>
           </div>
           <div class="footer__col">

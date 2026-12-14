@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources: Webflow guides, checklists and articles | Miniflow</title>
+  <meta name="description" content="Free Webflow resources from Miniflow: blog posts, launch and project checklists, migration and Figma guides for marketing teams and agencies.">
+  <meta name="theme-color" content="#3D8956">
+
+  <link rel="canonical" href="https://miniflow.agency/resources">
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <!-- Web clip (iOS home screen) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Miniflow">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Social sharing (crawlers need absolute URLs) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Miniflow">
+  <meta property="og:url" content="https://miniflow.agency/resources">
+  <meta property="og:title" content="Resources: Webflow guides, checklists and articles | Miniflow">
+  <meta property="og:description" content="Free Webflow resources from Miniflow: blog posts, launch and project checklists, migration and Figma guides for marketing teams and agencies.">
+  <meta property="og:image" content="https://miniflow.agency/assets/og-image.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Resources: Webflow guides, checklists and articles | Miniflow">
+  <meta name="twitter:description" content="Free Webflow resources from Miniflow: blog posts, launch and project checklists, migration and Figma guides for marketing teams and agencies.">
+  <meta name="twitter:image" content="https://miniflow.agency/assets/og-image.jpg?v=2">
+  <meta name="twitter:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams">
+
+  <!-- Fonts: self-hosted and preloaded so text renders in the right font straight away -->
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/P22MackinacPro-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/style-guide.css">
+  <link rel="stylesheet" href="css/home-update.css">
+  <link rel="stylesheet" href="css/figma-requirements.css">
+  <link rel="stylesheet" href="css/blog.css">
+  <script src="js/roll.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script>
+    /* Title reveal: hide titles before first paint (unless reduced motion);
+       show them anyway if js/reveal.js hasn't run within 3s. */
+    (function (r) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      r.classList.add("reveal-ready");
+      setTimeout(function () { if (!window.mfReveal) r.classList.remove("reveal-ready"); }, 3000);
+    })(document.documentElement);
+  </script>
+
+  <!-- Google Tag Manager (GTM-T4N3ZJG5), loaded without slowing the page:
+       the dataLayer is ready immediately, but gtm.js is only fetched once the
+       page has fully loaded and the browser is idle, or on the first click,
+       tap or key press if that comes sooner. -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    (function (w, d) {
+      var done = false;
+      var events = ["pointerdown", "keydown", "touchstart"];
+      function load() {
+        if (done) return;
+        done = true;
+        events.forEach(function (e) { w.removeEventListener(e, load); });
+        var s = d.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-T4N3ZJG5";
+        d.head.appendChild(s);
+      }
+      function whenIdle() {
+        // after the next painted frame, then when the main thread is free
+        w.requestAnimationFrame(function () {
+          w.setTimeout(function () {
+            if ("requestIdleCallback" in w) w.requestIdleCallback(load, { timeout: 3000 });
+            else w.setTimeout(load, 1500);
+          }, 0);
+        });
+      }
+      if (d.readyState === "complete") whenIdle();
+      else w.addEventListener("load", whenIdle, { once: true });
+      events.forEach(function (e) { w.addEventListener(e, load, { once: true, passive: true }); });
+    })(window, document);
+  </script>
+  <!-- End Google Tag Manager -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Miniflow resources",
+  "url": "https://miniflow.agency/resources",
+  "description": "Free Webflow resources from Miniflow: blog posts, launch and project checklists, migration and Figma guides for marketing teams and agencies.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Miniflow",
+    "url": "https://miniflow.agency/"
+  }
+}
+  </script>
+</head>
+<body class="page-req page-legal">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4N3ZJG5" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <!-- Navbar =============================================================== -->
+  <header class="nav">
+    <div class="nav__inner container">
+      <a class="logo" data-roll href="./" aria-label="Miniflow home">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+        <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+      </a>
+      <!-- Centre links: a visual copy shown once the page is scrolled.
+           Hidden from screen readers and skipped by Tab; the real links are
+           in <nav> below, so assistive tech only ever meets one set. -->
+      <ul class="nav__center" aria-hidden="true">
+        <li><a class="nav__link" data-roll href="./#services" tabindex="-1">Services</a></li>
+        <li><a class="nav__link" data-roll href="./#projects" tabindex="-1">Projects</a></li>
+        <li><a class="nav__link" data-roll href="./#reviews" tabindex="-1">Reviews</a></li>
+      </ul>
+      <nav class="nav__right" aria-label="Main">
+        <ul class="nav__links">
+          <li><a class="nav__link" data-roll href="./#services">Services</a></li>
+          <li><a class="nav__link" data-roll href="./#projects">Projects</a></li>
+          <li><a class="nav__link" data-roll href="./#reviews">Reviews</a></li>
+        </ul>
+        <a class="btn btn--primary nav__cta" data-roll href="book-a-call.html">Book a call
+          <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- Resources header ====================================================== -->
+    <header class="req-hero post-hero">
+      <div class="container">
+        <span class="badge badge--tint">Resources</span>
+        <h1 class="req-hero__title u-h2" data-reveal>Webflow resources</h1>
+        <p class="req-hero__lead u-body-4">Articles, guides and checklists for marketing teams and agencies planning, building and launching websites on Webflow.</p>
+      </div>
+    </header>
+
+    <!-- Posts ============================================================ -->
+    <section class="blog-list" aria-labelledby="posts-title">
+      <div class="container">
+        <div class="blog-list__head">
+          <h2 class="blog-list__title" id="posts-title">Latest from the blog</h2>
+          <a class="btn btn--primary" data-roll href="blog.html">View all blog posts
+            <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+        </div>
+        <ul class="post-cards" role="list">
+          <li>
+            <article class="post-card">
+              <a class="post-card__media" href="blog/wordpress-to-webflow-migration-checklist.html" tabindex="-1" aria-label="WordPress to Webflow migration: 10 things to get right">
+                <img src="assets/blog/wordpress-to-webflow/cover.avif" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              </a>
+              <div class="post-card__body">
+                <p class="post-card__meta"><span>WordPress to Webflow</span> <span aria-hidden="true">·</span> <time datetime="2026-12-14">14 December 2026</time> <span aria-hidden="true">·</span> 7 min read</p>
+                <h3 class="post-card__title"><a href="blog/wordpress-to-webflow-migration-checklist.html">WordPress to Webflow migration: 10 things to get right</a></h3>
+                <p class="post-card__text">The 10 things to check so you keep your rankings, leads and data when you move: redirects, SEO, CMS, media, forms, tracking and launch.</p>
+                <a class="post-card__more" href="blog/wordpress-to-webflow-migration-checklist.html" aria-hidden="true" tabindex="-1">Read the post <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="post-card">
+              <a class="post-card__media" href="blog/webflow-vs-wordpress-for-marketing-teams.html" tabindex="-1" aria-label="Webflow vs WordPress: which is better for marketing teams?">
+                <img src="assets/blog/wordpress-to-webflow/plugins.avif" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              </a>
+              <div class="post-card__body">
+                <p class="post-card__meta"><span>Webflow</span> <span aria-hidden="true">·</span> <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> 6 min read</p>
+                <h3 class="post-card__title"><a href="blog/webflow-vs-wordpress-for-marketing-teams.html">Webflow vs WordPress: which is better for marketing teams?</a></h3>
+                <p class="post-card__text">How the two compare on editing, speed, security, plugins and cost, and when each one is the right choice for your team.</p>
+                <a class="post-card__more" href="blog/webflow-vs-wordpress-for-marketing-teams.html" aria-hidden="true" tabindex="-1">Read the post <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Guides =========================================================== -->
+    <section class="blog-list blog-list--guides" aria-labelledby="guides-title">
+      <div class="container">
+        <h2 class="blog-list__title" id="guides-title">Guides and checklists</h2>
+        <ul class="guide-cards" role="list">
+          <li>
+            <a class="guide-card" href="webflow-launch-checklist.html">
+              <span class="guide-card__type">Checklist</span>
+              <span class="guide-card__title">Webflow launch checklist</span>
+              <span class="guide-card__text">83 checks to run before your Webflow site goes live, with progress saved as you go.</span>
+              <span class="guide-card__more">Open checklist <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="guide-card" href="wordpress-to-webflow-migration.html">
+              <span class="guide-card__type">Guide</span>
+              <span class="guide-card__title">WordPress to Webflow migration</span>
+              <span class="guide-card__text">How we move a site off WordPress, step by step, from audit to launch.</span>
+              <span class="guide-card__more">Open guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="guide-card" href="figma-design-requirements.html">
+              <span class="guide-card__type">Guide</span>
+              <span class="guide-card__title">Figma design requirements</span>
+              <span class="guide-card__text">How to prepare a Figma file so the build is fast and accurate.</span>
+              <span class="guide-card__more">Open guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="guide-card" href="project-checklist.html">
+              <span class="guide-card__type">Checklist</span>
+              <span class="guide-card__title">Project checklist</span>
+              <span class="guide-card__text">Domain, hosting, accounts and access we need before a project starts.</span>
+              <span class="guide-card__more">Open checklist <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Closing CTA ======================================================== -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__panel">
+          <p class="cta__eyebrow">Trusted by marketing teams and agencies</p>
+          <h2 class="cta__title" id="cta-title" data-reveal>Start your next Webflow project with Miniflow today.</h2>
+          <div class="cta__pill">
+            <span class="cta__avatar"><svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg></span>
+            <span class="cta__pill-text">Book a 30-minute call with our team</span>
+            <a class="btn btn--secondary cta__btn" data-roll href="book-a-call.html">Book a call
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+          </div>
+          <p class="cta__mail">Or send us an email
+            <a class="cta__mail-link" href="mailto:hello@miniflow.agency?subject=New%20project%20enquiry"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12v9H2zM2.5 4l5.5 4.5L13.5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>hello@miniflow.agency</a></p>
+          <p class="cta__stack">
+            <span class="cta__stack-label">Built on</span>
+            <span class="cta__tool"><img src="assets/stack/webflow.png" alt="" width="20" height="20" loading="lazy">Webflow</span>
+            <span class="cta__tool"><img src="assets/stack/astro.png" alt="" width="20" height="20" loading="lazy">Astro</span>
+            <span class="cta__tool"><img src="assets/stack/next.png" alt="" width="20" height="20" loading="lazy">Next.js</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Footer ============================================================= -->
+  <footer class="footer">
+    <div class="footer__inner container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo" data-roll href="./" aria-label="Miniflow home">
+            <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+            <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+          </a>
+          <p class="footer__tagline">Webflow, Astro and Next.js websites for marketing teams and agencies. Built fast, without cutting corners.</p>
+          <a class="footer__mail" data-roll href="mailto:hello@miniflow.agency">hello@miniflow.agency</a>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer">
+          <div class="footer__col">
+            <h2 class="footer__heading">Explore</h2>
+            <ul class="footer__list" role="list">
+              <li><a href="./#services" data-roll>Services</a></li>
+              <li><a href="./#projects" data-roll>Projects</a></li>
+              <li><a href="about.html" data-roll>About</a></li>
+              <li><a href="./#reviews" data-roll>Reviews</a></li>
+                            <li><a href="pricing.html" data-roll>Pricing</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__heading">What we build</h2>
+            <ul class="footer__list footer__list--plain" role="list">
+              <li>Webflow websites</li>
+              <li>Astro websites</li>
+              <li>Next.js websites</li>
+              <li>Sanity CMS setups</li>
+              <li>Marketing integrations</li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__heading">Resources</h2>
+            <ul class="footer__list" role="list">
+              <li><a href="resources.html" data-roll>All resources</a></li>
+              <li><a href="blog.html" data-roll>Blog</a></li>
+              <li><a href="webflow-launch-checklist.html" data-roll>Launch checklist</a></li>
+              <li><a href="wordpress-to-webflow-migration.html" data-roll>Migration guide</a></li>
+              <li><a href="figma-design-requirements.html" data-roll>Figma requirements</a></li>
+              <li><a href="project-checklist.html" data-roll>Project checklist</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__heading">Get in touch</h2>
+            <ul class="footer__list" role="list">
+              <li><a href="book-a-call.html" data-roll>Book a call</a></li>
+              <li><a href="./#contact" data-roll>Send a brief</a></li>
+              <li><a href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" data-roll>LinkedIn<span class="u-sr"> (opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <p class="footer__wordmark" aria-hidden="true">miniflow</p>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 Miniflow. All rights reserved.</p>
+        <nav class="footer__legal" aria-label="Legal">
+          <ul role="list">
+            <li><a href="privacy-policy.html" data-roll>Privacy</a></li>
+            <li><a href="terms-of-use.html" data-roll>Terms</a></li>
+            <li><a href="cookie-policy.html" data-roll>Cookies</a></li>
+            <li><a href="accessibility-statement.html" data-roll>Accessibility</a></li>
+          </ul>
+        </nav>
+        <a class="footer__totop" data-roll href="#main">Back to top
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

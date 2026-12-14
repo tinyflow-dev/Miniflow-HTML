@@ -163,11 +163,122 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
     transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 80ms;
 }
 
+/* Fourth nav item (Resources) rolls in after the other three */
+.nav__links > li:nth-child(4),
+.nav__center > li:nth-child(4) { --i: 3; }
+
+/* Resources dropdown -------------------------------------------------------
+   The link goes to the Resources page; the menu opens on hover (mouse), or
+   with the chevron button (keyboard and touch), handled by js/nav-menu.js. */
+.nav__item--menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Gap text -> outline (6px padding - 2px outline) matches gap outline -> icon
+   ((20px button - 12px icon) / 2), so the focus ring sits evenly between them */
+.nav__item--menu > .nav__link { padding-right: 6px; }
+
+.nav__menu-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: var(--space-2);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-gray-500);
+  cursor: pointer;
+}
+
+.nav__menu-btn:focus-visible { outline-offset: 0; }
+
+.nav__menu-btn svg {
+  width: 12px;
+  height: 12px;
+  transition: transform var(--duration-fast) ease;
+}
+
+.nav__menu-btn:is(:hover, :focus-visible) { color: var(--color-ink); }
+
+.nav__menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 10;
+  width: 320px;
+  padding-top: var(--space-3); /* bridge so hover doesn't drop in the gap */
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0s linear 0.2s;
+}
+
+.nav__menu ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  box-shadow: 0 16px 40px rgb(19 14 13 / 0.12);
+}
+
+.nav__item--menu:hover > .nav__menu,
+.nav__item--menu.is-open > .nav__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0s;
+}
+
+/* The right-hand copy sits at the edge of the screen: align its menu right */
+.nav__links .nav__menu { left: auto; right: 0; transform: translateY(6px); }
+.nav__links .nav__item--menu:hover > .nav__menu,
+.nav__links .nav__item--menu.is-open > .nav__menu { transform: none; }
+
+.nav__item--menu:hover .nav__menu-btn svg,
+.nav__item--menu.is-open .nav__menu-btn svg { transform: rotate(180deg); }
+
+.nav__menu-link {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 8px;
+  color: var(--color-ink);
+  transition: background-color var(--duration-fast) ease;
+}
+
+.nav__menu-link:is(:hover, :focus-visible) { background: var(--color-light); }
+
+.nav__menu-title { font-size: var(--text-body-2); font-weight: 600; }
+.nav__menu-text { color: var(--color-gray-500); font-size: var(--text-body-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__menu,
+  .nav__item--menu:hover > .nav__menu,
+  .nav__item--menu.is-open > .nav__menu { transform: translate(-50%, 0); transition: none; }
+  .nav__links .nav__menu,
+  .nav__links .nav__item--menu:hover > .nav__menu,
+  .nav__links .nav__item--menu.is-open > .nav__menu { transform: none; }
+  .nav__menu-btn svg { transition: none; }
+}
+
 /* Phones: no room for centred links beside the logo and button, so the
    scrolled bar shows just the logo and "Contact us" (the real links are
    still reachable by keyboard and screen reader on the right). */
 @media (max-width: 679px) {
   .nav__center { display: none; }
+}
+
+/* With a fourth link (Resources, home-new only) the centre links need more room */
+@media (max-width: 767px) {
+  .nav__center:has(> li:nth-child(4)) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2470,3 +2581,12 @@ textarea.field {
 }
 
 [hidden] { display: none !important; }
+
+/* Footer with a fourth column (Resources): give the links more room */
+@media (min-width: 600px) {
+  .footer__nav:has(> .footer__col:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 992px) {
+  .footer__top:has(.footer__col:nth-child(4)) { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); }
+}

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SAMPLE POST: layout preview only. Body copied from the WordPress to Webflow
+       migration post. Replace the content (or delete this file) before relying on it. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Webflow vs WordPress: which is better for marketing teams? | Miniflow</title>
+  <meta name="description" content="How the two compare on editing, speed, security, plugins and cost, and when each one is the right choice for your team.">
+  <meta name="theme-color" content="#3D8956">
+
+  <link rel="canonical" href="https://miniflow.agency/blog/webflow-vs-wordpress-for-marketing-teams">
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <!-- Web clip (iOS home screen) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Miniflow">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Social sharing (crawlers need absolute URLs) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Miniflow">
+  <meta property="og:url" content="https://miniflow.agency/blog/webflow-vs-wordpress-for-marketing-teams">
+  <meta property="og:title" content="Webflow vs WordPress: which is better for marketing teams? | Miniflow">
+  <meta property="og:description" content="How the two compare on editing, speed, security, plugins and cost, and when each one is the right choice for your team.">
+  <meta property="og:image" content="https://miniflow.agency/assets/blog/wordpress-to-webflow/cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="10 things to get right when moving from WordPress to Webflow">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Webflow vs WordPress: which is better for marketing teams? | Miniflow">
+  <meta name="twitter:description" content="How the two compare on editing, speed, security, plugins and cost, and when each one is the right choice for your team.">
+  <meta name="twitter:image" content="https://miniflow.agency/assets/blog/wordpress-to-webflow/cover.jpg">
+  <meta name="twitter:image:alt" content="10 things to get right when moving from WordPress to Webflow">
+
+  <!-- Fonts: self-hosted and preloaded so text renders in the right font straight away -->
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/P22MackinacPro-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../css/style-guide.css">
+  <link rel="stylesheet" href="../css/home-update.css">
+  <link rel="stylesheet" href="../css/figma-requirements.css">
+  <link rel="stylesheet" href="../css/legal.css">
+  <link rel="stylesheet" href="../css/blog.css">
+  <script src="../js/roll.js" defer></script>
+  <script src="../js/reveal.js" defer></script>
+  <script>
+    /* Title reveal: hide titles before first paint (unless reduced motion);
+       show them anyway if js/reveal.js hasn't run within 3s. */
+    (function (r) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      r.classList.add("reveal-ready");
+      setTimeout(function () { if (!window.mfReveal) r.classList.remove("reveal-ready"); }, 3000);
+    })(document.documentElement);
+  </script>
+
+  <!-- Google Tag Manager (GTM-T4N3ZJG5), loaded without slowing the page:
+       the dataLayer is ready immediately, but gtm.js is only fetched once the
+       page has fully loaded and the browser is idle, or on the first click,
+       tap or key press if that comes sooner. -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    (function (w, d) {
+      var done = false;
+      var events = ["pointerdown", "keydown", "touchstart"];
+      function load() {
+        if (done) return;
+        done = true;
+        events.forEach(function (e) { w.removeEventListener(e, load); });
+        var s = d.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-T4N3ZJG5";
+        d.head.appendChild(s);
+      }
+      function whenIdle() {
+        // after the next painted frame, then when the main thread is free
+        w.requestAnimationFrame(function () {
+          w.setTimeout(function () {
+            if ("requestIdleCallback" in w) w.requestIdleCallback(load, { timeout: 3000 });
+            else w.setTimeout(load, 1500);
+          }, 0);
+        });
+      }
+      if (d.readyState === "complete") whenIdle();
+      else w.addEventListener("load", whenIdle, { once: true });
+      events.forEach(function (e) { w.addEventListener(e, load, { once: true, passive: true }); });
+    })(window, document);
+  </script>
+  <!-- End Google Tag Manager -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Webflow vs WordPress: which is better for marketing teams?",
+  "description": "How the two compare on editing, speed, security, plugins and cost, and when each one is the right choice for your team.",
+  "image": "https://miniflow.agency/assets/blog/wordpress-to-webflow/cover.jpg",
+  "url": "https://miniflow.agency/blog/webflow-vs-wordpress-for-marketing-teams",
+  "mainEntityOfPage": "https://miniflow.agency/blog/webflow-vs-wordpress-for-marketing-teams",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Organization",
+    "name": "Miniflow",
+    "url": "https://miniflow.agency/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Miniflow",
+    "url": "https://miniflow.agency/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://miniflow.agency/assets/icon-512.png"
+    }
+  }
+}
+  </script>
+</head>
+<body class="page-req page-legal">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4N3ZJG5" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <!-- Navbar =============================================================== -->
+  <header class="nav">
+    <div class="nav__inner container">
+      <a class="logo" data-roll href="../" aria-label="Miniflow home">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+        <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+      </a>
+      <!-- Centre links: a visual copy shown once the page is scrolled.
+           Hidden from screen readers and skipped by Tab; the real links are
+           in <nav> below, so assistive tech only ever meets one set. -->
+      <ul class="nav__center" aria-hidden="true">
+        <li><a class="nav__link" data-roll href="../#services" tabindex="-1">Services</a></li>
+        <li><a class="nav__link" data-roll href="../#projects" tabindex="-1">Projects</a></li>
+        <li><a class="nav__link" data-roll href="../#reviews" tabindex="-1">Reviews</a></li>
+      </ul>
+      <nav class="nav__right" aria-label="Main">
+        <ul class="nav__links">
+          <li><a class="nav__link" data-roll href="../#services">Services</a></li>
+          <li><a class="nav__link" data-roll href="../#projects">Projects</a></li>
+          <li><a class="nav__link" data-roll href="../#reviews">Reviews</a></li>
+        </ul>
+        <a class="btn btn--primary nav__cta" data-roll href="../book-a-call.html">Book a call
+          <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- Post header ====================================================== -->
+    <header class="req-hero post-hero">
+      <div class="container">
+        <nav class="post-crumbs" aria-label="Breadcrumb">
+          <ol role="list">
+            <li><a href="../blog.html" data-roll>Blog</a></li>
+            <li aria-current="page">Webflow</li>
+          </ol>
+        </nav>
+        <h1 class="req-hero__title u-h2" data-reveal>Webflow vs WordPress: which is better for marketing teams?</h1>
+        <p class="req-hero__lead u-body-4">Moving from WordPress to Webflow pays off, but only if you protect what the old site already earned: rankings, links, leads and data.</p>
+        <p class="req-hero__note post-meta"><span>By <span class="post-meta__author">Miniflow team</span></span> <span aria-hidden="true">·</span> <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> 6 min read</p>
+      </div>
+    </header>
+
+    <div class="post-cover">
+      <div class="container">
+        <img src="../assets/blog/wordpress-to-webflow/plugins.avif" alt="Cover illustration: 10 things to get right when moving from WordPress to Webflow" width="1200" height="630" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+
+    <!-- Post ============================================================= -->
+    <div class="req">
+      <div class="req__inner container">
+        <div class="post-side">
+        <nav class="req__toc" aria-label="On this page">
+          <button class="req__toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list">
+            <span class="req__toc-toggle-text"><span class="req__toc-toggle-label">On this page</span><span class="req__toc-current" data-toc-current>Jump to a section</span></span>
+            <svg class="req__toc-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="req__toc-title">On this page</p>
+          <ol class="req__toc-list" id="toc-list" role="list">
+            <li><a href="#inventory" data-roll>Content inventory</a></li>
+            <li><a href="#redirects" data-roll>301 redirects</a></li>
+            <li><a href="#seo" data-roll>SEO metadata</a></li>
+            <li><a href="#cms" data-roll>CMS structure</a></li>
+            <li><a href="#media" data-roll>Images and files</a></li>
+            <li><a href="#plugins" data-roll>Plugins</a></li>
+            <li><a href="#forms" data-roll>Forms</a></li>
+            <li><a href="#tracking" data-roll>Analytics and tracking</a></li>
+            <li><a href="#performance" data-roll>Speed and accessibility</a></li>
+            <li><a href="#launch" data-roll>Launch and after</a></li>
+            <li><a href="#checklist" data-roll>Quick checklist</a></li>
+          </ol>
+        </nav>
+
+          <aside class="post-side-cta" aria-labelledby="side-cta-title" data-side-cta>
+            <p class="post-side-cta__title" id="side-cta-title">Moving off WordPress?</p>
+            <p class="post-side-cta__text">We migrate WordPress sites to Webflow without losing your rankings, content or leads.</p>
+            <a class="btn btn--secondary post-side-cta__btn" data-roll href="../book-a-call.html">Book a call
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+            <a class="post-side-cta__link" href="../wordpress-to-webflow-migration.html">How our migration works</a>
+          </aside>
+        </div>
+
+        <article class="legal post">
+          <aside class="post-tldr" aria-labelledby="tldr-title">
+            <p class="post-tldr__title" id="tldr-title">TL;DR</p>
+            <ul>
+              <li><strong>Protect your rankings:</strong> crawl every WordPress URL, then 301-redirect each one that changes and carry over titles, descriptions and schema.</li>
+              <li><strong>Plan the CMS before importing:</strong> map posts, custom post types and fields to Webflow collections, and clean out shortcodes and page-builder markup.</li>
+              <li><strong>Replace, don’t forget:</strong> every plugin, form and tracking script needs a Webflow feature or integration, tested before launch.</li>
+              <li><strong>Launch carefully:</strong> lower your DNS TTL ahead of time, keep a WordPress backup and watch Search Console for 404s in the weeks after.</li>
+            </ul>
+          </aside>
+
+          <div class="post-intro">
+            <p>Most migrations that go wrong don’t fail on design. They fail on the quiet details, like a missing redirect, a form that stops sending, or tracking that drops for two weeks before anyone notices.</p>
+            <p>This guide is for marketing leads, founders and in-house teams planning a move. It covers the 10 things we check on every WordPress to Webflow migration, in the order we deal with them.</p>
+          </div>
+
+          <section class="legal-section" id="inventory" aria-labelledby="inventory-title">
+            <h2 class="legal-section__title" id="inventory-title">Take a full content inventory first<span class="post-num" aria-hidden="true">01</span></h2>
+            <p>You can’t migrate what you haven’t counted. Before any design work, crawl the live WordPress site with a tool like Screaming Frog and export every URL: pages, posts, categories, tags, author archives, attachment pages and PDFs.</p>
+            <p>Then decide what happens to each one: keep, merge, rewrite or retire. A migration is the cheapest moment you’ll ever get to drop thin or outdated pages. Pull traffic and backlink data from Google Search Console and Analytics so you don’t retire a page that quietly brings in leads.</p>
+            <figure class="post-figure">
+              <img src="../assets/blog/wordpress-to-webflow/content-inventory.avif" alt="A content inventory table listing old URLs with monthly visits and a keep, merge, rewrite or retire decision for each" width="1200" height="630" loading="lazy" decoding="async">
+              <figcaption>Example: every URL from the crawl gets a decision, backed by its traffic.</figcaption>
+            </figure>
+          </section>
+
+          <section class="legal-section" id="redirects" aria-labelledby="redirects-title">
+            <h2 class="legal-section__title" id="redirects-title">Map every old URL and set up 301 redirects<span class="post-num" aria-hidden="true">02</span></h2>
+            <p>Redirects are the single biggest factor in keeping your rankings. WordPress URLs often carry dates, categories or <code>?p=123</code> IDs, while Webflow uses clean collection paths like <code>/blog/post-name</code>.</p>
+            <p>Build a spreadsheet with two columns, old URL and new URL, for every page you keep or merge. Add each pair as a 301 redirect in Webflow’s site settings before launch. Pages you retire should point to the closest relevant page, not the homepage. Test a sample of old URLs on launch day and check Search Console for 404s in the following weeks.</p>
+            <figure class="post-figure">
+              <img src="../assets/blog/wordpress-to-webflow/redirect-map.avif" alt="A redirect map: old WordPress URLs on the left, each pointing with a 301 redirect to its new Webflow URL on the right" width="1200" height="630" loading="lazy" decoding="async">
+              <figcaption>Example: each old WordPress URL points to its closest new page.</figcaption>
+            </figure>
+          </section>
+
+          <section class="legal-section" id="seo" aria-labelledby="seo-title">
+            <h2 class="legal-section__title" id="seo-title">Carry over your SEO metadata<span class="post-num" aria-hidden="true">03</span></h2>
+            <p>Titles, meta descriptions, Open Graph images, canonical tags and alt text usually live inside a plugin like Yoast or Rank Math. They don’t come across with a plain content export.</p>
+            <p>Export them separately and map them to Webflow’s SEO and Open Graph fields, using CMS fields for blog posts so each post keeps its own values. Also rebuild your structured data (schema markup), set noindex on pages that had it, and generate a fresh XML sitemap to submit in Search Console.</p>
+          </section>
+
+          <section class="legal-section" id="cms" aria-labelledby="cms-title">
+            <h2 class="legal-section__title" id="cms-title">Rebuild your content structure in the Webflow CMS<span class="post-num" aria-hidden="true">04</span></h2>
+            <p>WordPress posts, custom post types and Advanced Custom Fields need a new home in Webflow CMS collections. Plan the collections and fields before you import anything: authors, categories, case studies, team members and so on.</p>
+            <p>Keep Webflow’s limits in mind. Plans cap the number of collections and items, and reference fields work differently from WordPress taxonomies. Clean the content as you import it: strip old shortcodes, page-builder markup and inline styles, which otherwise show up as broken text.</p>
+          </section>
+
+          <section class="legal-section" id="media" aria-labelledby="media-title">
+            <h2 class="legal-section__title" id="media-title">Move and optimise your media<span class="post-num" aria-hidden="true">05</span></h2>
+            <p>Images embedded in WordPress posts point to <code>/wp-content/uploads/</code>. Those links break once the old server is switched off, so every image has to be uploaded into Webflow, not hotlinked.</p>
+            <p>Use the move to tidy up. Compress images, convert large photos to WebP or AVIF, give each file a descriptive name and write alt text where it’s missing. PDFs and downloads need the same treatment, plus redirects if their URLs change.</p>
+          </section>
+
+          <section class="legal-section" id="plugins" aria-labelledby="plugins-title">
+            <h2 class="legal-section__title" id="plugins-title">Replace each plugin with a native feature or integration<span class="post-num" aria-hidden="true">06</span></h2>
+            <p>List every active WordPress plugin and write down the job it does. Many jobs are built into Webflow, such as SEO fields, sitemaps, SSL, hosting, backups and basic interactions. The rest need a replacement, usually an embed, a third-party tool or an automation through Zapier or Make.</p>
+            <p>Pay special attention to e-commerce, memberships, multilingual content and search. These can change the plan, the cost or the timeline, so confirm the replacement before design starts, not after.</p>
+            <figure class="post-figure">
+              <img src="../assets/blog/wordpress-to-webflow/plugins.avif" alt="Plugins sorted into three groups: built into Webflow, replaced by an integration or embed, and rethink or drop" width="1200" height="630" loading="lazy" decoding="async">
+              <figcaption>Sort every plugin by where its job goes in Webflow.</figcaption>
+            </figure>
+          </section>
+
+          <section class="legal-section" id="forms" aria-labelledby="forms-title">
+            <h2 class="legal-section__title" id="forms-title">Rebuild forms and check where submissions go<span class="post-num" aria-hidden="true">07</span></h2>
+            <p>Forms built with Contact Form 7, Gravity Forms or WPForms don’t migrate. Rebuild each one in Webflow or your form tool, then connect it to wherever leads should land: your inbox, CRM, Slack or email platform.</p>
+            <p>Submit a real test entry through every form before launch and confirm it arrives in each destination. Keep the same hidden fields and UTM capture if your sales team relies on them for attribution.</p>
+          </section>
+
+          <section class="legal-section" id="tracking" aria-labelledby="tracking-title">
+            <h2 class="legal-section__title" id="tracking-title">Keep analytics and tracking running without a gap<span class="post-num" aria-hidden="true">08</span></h2>
+            <p>Move Google Tag Manager, GA4, ad pixels and any heatmap or chat scripts into Webflow’s custom code settings. Recreate the conversion events your reports depend on, such as form submissions, button clicks and thank-you page views.</p>
+            <p>Check them in GTM preview mode and GA4 DebugView on the staging site. Add an annotation on launch day so a change in the numbers can be traced to the migration. If you serve visitors in the EU or UK, set up cookie consent and consent mode at the same time.</p>
+          </section>
+
+          <section class="legal-section" id="performance" aria-labelledby="performance-title">
+            <h2 class="legal-section__title" id="performance-title">Check performance and accessibility before launch<span class="post-num" aria-hidden="true">09</span></h2>
+            <p>A rebuild is the right moment to fix what slowed the old site down. Run Lighthouse or PageSpeed Insights on key templates and compare the Core Web Vitals against your WordPress baseline.</p>
+            <p>Check accessibility too: heading order, colour contrast, alt text, keyboard navigation and visible focus states. These are much easier to get right in the build than to fix after launch.</p>
+          </section>
+
+          <section class="legal-section" id="launch" aria-labelledby="launch-title">
+            <h2 class="legal-section__title" id="launch-title">Plan the launch, DNS switch and first weeks after<span class="post-num" aria-hidden="true">10</span></h2>
+            <p>Pick a low-traffic window and lower your DNS TTL a day or two ahead so the switch spreads quickly. Connect the domain in Webflow, update the DNS records, confirm SSL is active and decide on one version of the domain (www or non-www).</p>
+            <p>Keep the WordPress site and a full backup available for a few weeks in case you need to recover content. After launch, submit the new sitemap, watch Search Console for crawl errors and 404s, and compare traffic and conversions with the weeks before the move.</p>
+            <figure class="post-figure">
+              <img src="../assets/blog/wordpress-to-webflow/launch-plan.avif" alt="Launch timeline: lower DNS TTL 1 to 2 days before, switch DNS on launch day, watch closely in week 1, compare and close in weeks 2 to 4" width="1200" height="630" loading="lazy" decoding="async">
+              <figcaption>A simple launch timeline, from the days before to the first month.</figcaption>
+            </figure>
+          </section>
+
+          <section class="legal-section post-check" id="checklist" aria-labelledby="checklist-title">
+            <h2 class="legal-section__title" id="checklist-title">Quick checklist</h2>
+            <p>Run through this list before you switch the domain over.</p>
+            <ul class="req-list" role="list">
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every URL crawled, with a keep, merge, rewrite or retire decision</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>301 redirect for every old URL that changes</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Titles, descriptions, Open Graph, schema and alt text carried over</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CMS collections planned and content cleaned on import</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>All images and files uploaded to Webflow and optimised</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every plugin replaced or consciously dropped</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every form tested end to end</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tags, pixels and conversion events verified on staging</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Performance and accessibility checked against the old site</span></li>
+              <li class="req-item"><svg class="mark mark--yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DNS, SSL, sitemap and Search Console handled on launch day</span></li>
+            </ul>
+          </section>
+
+          <aside class="post-next" aria-label="Related guides">
+            <p class="post-next__title">Planning a move to Webflow?</p>
+            <p>We handle WordPress to Webflow migrations from content audit to launch, including redirects, CMS setup and tracking.</p>
+            <ul role="list">
+              <li><a href="../wordpress-to-webflow-migration.html">How our WordPress to Webflow migration works</a></li>
+              <li><a href="../webflow-launch-checklist.html">The full Webflow launch checklist</a></li>
+            </ul>
+          </aside>
+        </article>
+      </div>
+    </div>
+
+    <!-- Closing CTA ======================================================== -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__panel">
+          <p class="cta__eyebrow">Trusted by marketing teams and agencies</p>
+          <h2 class="cta__title" id="cta-title" data-reveal>Ready to leave WordPress behind?</h2>
+          <div class="cta__pill">
+            <span class="cta__avatar"><svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg></span>
+            <span class="cta__pill-text">Talk through your migration with our team</span>
+            <a class="btn btn--secondary cta__btn" data-roll href="../book-a-call.html">Book a call
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+          </div>
+          <p class="cta__mail">Or send us your site details by email
+            <a class="cta__mail-link" href="mailto:hello@miniflow.agency?subject=WordPress%20to%20Webflow%20migration&amp;body=Hi%20Miniflow%2C%0A%0AWe%27d%20like%20to%20move%20our%20website%20from%20WordPress%20to%20Webflow.%0A%0ACurrent%20website%20URL%3A%20%0ARoughly%20how%20many%20pages%3A%20%0ARoughly%20how%20many%20blog%20posts%20or%20CMS%20items%3A%20%0AKey%20plugins%20we%20use%20%28forms%2C%20SEO%2C%20membership%2C%20shop...%29%3A%20%0ARedesign%2C%20or%20rebuild%20as%20it%20is%3A%20%0ATarget%20launch%20date%3A%20%0A"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12v9H2zM2.5 4l5.5 4.5L13.5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>hello@miniflow.agency</a></p>
+          <p class="cta__stack">
+            <span class="cta__stack-label">Built on</span>
+            <span class="cta__tool"><img src="../assets/stack/webflow.png" alt="" width="20" height="20" loading="lazy">Webflow</span>
+            <span class="cta__tool"><img src="../assets/stack/astro.png" alt="" width="20" height="20" loading="lazy">Astro</span>
+            <span class="cta__tool"><img src="../assets/stack/next.png" alt="" width="20" height="20" loading="lazy">Next.js</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Footer ============================================================= -->
+  <footer class="footer">
+    <div class="footer__inner container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo" data-roll href="../" aria-label="Miniflow home">
+            <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+            <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+          </a>
+          <p class="footer__tagline">Webflow, Astro and Next.js websites for marketing teams and agencies. Built fast, without cutting corners.</p>
+          <a class="footer__mail" data-roll href="mailto:hello@miniflow.agency">hello@miniflow.agency</a>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer">
+          <div class="footer__col">
+            <h2 class="footer__heading">Explore</h2>
+            <ul class="footer__list" role="list">
+              <li><a href="../#services" data-roll>Services</a></li>
+              <li><a href="../#projects" data-roll>Projects</a></li>
+              <li><a href="../about.html" data-roll>About</a></li>
+              <li><a href="../#reviews" data-roll>Reviews</a></li>
+                            <li><a href="../pricing.html" data-roll>Pricing</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__heading">What we build</h2>
+            <ul class="footer__list footer__list--plain" role="list">
+              <li>Webflow websites</li>
+              <li>Astro websites</li>
+              <li>Next.js websites</li>
+              <li>Sanity CMS setups</li>
+              <li>Marketing integrations</li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__heading">Resources</h2>
+            <ul class="footer__list" role="list">
+              <li><a href="../resources.html" data-roll>All resources</a></li>
+              <li><a href="../blog.html" data-roll>Blog</a></li>
+              <li><a href="../webflow-launch-checklist.html" data-roll>Launch checklist</a></li>
+              <li><a href="../wordpress-to-webflow-migration.html" data-roll>Migration guide</a></li>
+              <li><a href="../figma-design-requirements.html" data-roll>Figma requirements</a></li>
+              <li><a href="../project-checklist.html" data-roll>Project checklist</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__heading">Get in touch</h2>
+            <ul class="footer__list" role="list">
+              <li><a href="../book-a-call.html" data-roll>Book a call</a></li>
+              <li><a href="../#contact" data-roll>Send a brief</a></li>
+              <li><a href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" data-roll>LinkedIn<span class="u-sr"> (opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <p class="footer__wordmark" aria-hidden="true">miniflow</p>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 Miniflow. All rights reserved.</p>
+        <nav class="footer__legal" aria-label="Legal">
+          <ul role="list">
+            <li><a href="../privacy-policy.html" data-roll>Privacy</a></li>
+            <li><a href="../terms-of-use.html" data-roll>Terms</a></li>
+            <li><a href="../cookie-policy.html" data-roll>Cookies</a></li>
+            <li><a href="../accessibility-statement.html" data-roll>Accessibility</a></li>
+          </ul>
+        </nav>
+        <a class="footer__totop" data-roll href="#main">Back to top
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/toc.js" defer></script>
+  <script src="../js/post-cta.js" defer></script>
+</body>
+</html>

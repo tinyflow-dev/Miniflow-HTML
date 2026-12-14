@@ -1,0 +1,9 @@
+# Miniflow: https://miniflow.agency
+# All pages may be crawled. Pages that shouldn't appear in search results
+# (drafts, previews, the style guide) carry a noindex meta tag instead,
+# which search engines can only see if they're allowed to crawl the page.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://miniflow.agency/sitemap.xml

@@ -26,7 +26,9 @@ DRAFT = {'about': 'About', 'blog': 'Blog', 'resources': 'Resources', 'pricing': 
          'blog/webflow-seo-settings-before-launch': 'Blog post: SEO settings',
          'blog/webflow-vs-wordpress-for-marketing-teams': 'Blog post: Webflow vs WordPress',
          'blog/wordpress-to-webflow-migration-checklist': 'Blog post: migration checklist'}
-NAMES = {**LIVE, **DRAFT}
+# Sections taken off every page, kept only so the components page can show them
+ARCHIVE = {'archive/closing-banner': 'Removed from the site'}
+NAMES = {**LIVE, **DRAFT, **ARCHIVE}
 POST = 'blog/wordpress-to-webflow-migration-checklist'
 VOID = {'img', 'br', 'meta', 'link', 'input', 'hr', 'source', 'base', 'col', 'embed', 'wbr'}
 
@@ -83,6 +85,8 @@ for path in sorted(glob.glob('*.html') + glob.glob('blog/*.html')):
     if key.startswith('blog/'):
         src = src.replace('="../', '="')
     PAGES[key] = Tree(src)
+for key in ARCHIVE:
+    PAGES[key] = Tree(open(f'tools/{key}.html', encoding='utf-8').read())
 
 
 def find(key, sel, has='', no='', hidden=True):
@@ -134,9 +138,8 @@ C = [
     S('Integrations, brand colours', 'Raised tool blocks with each logo in its own colour.', 'integrations.integrations--brand', 'index'),
     S("What's included", 'Two rows of moving labels with a pause button.', 'coverage', 'index', inline='coverage__toggle'),
     S('Contact section', 'Intro with three steps and the email card. The original closing block.', 'contact', 'index', inline='copy-email'),
-    S('Closing banner', 'Dark banner with a Book a call button. The newer closing block.', 'cta', 'pricing'),
+    S('Closing banner', 'Dark banner with a Book a call button. Removed from every page, kept here only.', 'cta', 'archive/closing-banner'),
     S('FAQ, two columns', 'Intro on the left, questions on the right.', 'home-faq', 'projects'),
-    S('FAQ, guide page', 'Question list used on the migration guide.', 'faq', 'wordpress-to-webflow-migration'),
     S('Booking section', 'Intro and quote beside the Calendly calendar (not loaded in this preview).', 'book', 'book-a-call'),
     S('Checklist with side menu', 'Numbered group of checklist items, with an On this page menu. One group shown.', 'req-group', 'project-checklist', wrap=CHECK, no='lc-item'),
     S('Tickable launch checklist', 'Checklist visitors can tick off, with a progress bar. One group shown.', 'lc-progress', 'webflow-launch-checklist', wrap=CHECK, show='req-group'),
@@ -144,7 +147,8 @@ C = [
     S('Why migrate', 'Reasons and requirements, at the top of the migration guide.', 'mig-why', 'wordpress-to-webflow-migration'),
     S('Text page', 'Long text with a side menu, for legal pages and articles. One part shown.', 'legal-section', 'privacy-policy', wrap=LEGAL, no='post-check'),
     S('404 message', 'The page-not-found design.', 'nf', '404'),
-    S('Footer', 'Link columns, wordmark and legal links.', 'footer', 'index'),
+    S('Footer, earlier version', 'White, with link columns and an outlined wordmark.', 'footer', 'index'),
+    S('Footer', 'Dark green, with a pixel edge and links in a framed grid.', 'foot', 'index'),
     S('Reviews: three equal cards', 'The earlier reviews design, replaced by the one with a lime lead review.', 'reviews', 'index'),
     S('Homepage hero, earlier version', 'Squares light up on hover and click. No project slider.', 'hero', 'home-new', no='class="stairs"'),
     S('Brands and agencies', 'Two logo groups side by side: brands and partner agencies.', 'partners', 'home-new', pad=True),
@@ -249,6 +253,8 @@ def page_links(keys):
 def card(c, is_used):
     if is_used:
         where = f'<p class="cmp__where"><strong>Used on {len(c["live"])} page{"s" if len(c["live"]) != 1 else ""}:</strong> {page_links(c["live"])}</p>'
+    elif all(p in ARCHIVE for p in c['draft']):
+        where = '<p class="cmp__where"><strong>Not on any page.</strong> <span>Removed from the site and kept here only</span></p>'
     else:
         where = f'<p class="cmp__where"><strong>Found only on:</strong> {page_links(c["draft"])} <span>(hidden, draft or switched off)</span></p>'
     return f'''        <article class="cmp" id="{c['id']}">

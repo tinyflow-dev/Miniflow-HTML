@@ -60,6 +60,7 @@
   <script src="js/roll.js" defer></script>
   <script src="js/nav-menu.js" defer></script>
   <script src="js/reveal.js" defer></script>
+  <script src="js/foot-edge.js" defer></script>
   <script>
     /* Title reveal: hide titles before first paint (unless reduced motion);
        show them anyway if js/reveal.js hasn't run within 3s. */
@@ -118,7 +119,7 @@
   <header class="nav">
     <div class="nav__inner container">
       <a class="logo" data-roll href="./" aria-label="Miniflow home">
-        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="7"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
         <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
       </a>
       <!-- Centre links: a visual copy shown once the page is scrolled.
@@ -225,7 +226,7 @@
 
           <section class="legal-section" id="feedback" aria-labelledby="feedback-title">
             <h2 class="legal-section__title" id="feedback-title">Feedback and help</h2>
-            <p>If you have trouble using any part of our website, or need information in another format, email <a href="mailto:hello@miniflow.agency">hello@miniflow.agency</a>. Tell us the page and the problem, and we’ll reply within five working days.</p>
+            <p>If you have trouble using any part of our website, or need information in another format, email <a href="mailto:moshfequr@miniflow.agency">moshfequr@miniflow.agency</a>. Tell us the page and the problem, and we’ll reply within five working days.</p>
           </section>
 
           <section class="legal-section" id="assessment" aria-labelledby="assessment-title">
@@ -240,31 +241,34 @@
 
 
   <!-- Footer ============================================================= -->
-  <footer class="footer">
-    <div class="footer__inner container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <a class="logo" data-roll href="./" aria-label="Miniflow home">
-            <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="22"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
-            <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
-          </a>
-          <p class="footer__tagline">Webflow, Astro and Next.js websites for marketing teams and agencies. Built fast, without cutting corners.</p>
-          <a class="footer__mail" data-roll href="mailto:hello@miniflow.agency">hello@miniflow.agency</a>
+  <footer class="foot">
+    <div class="foot__edge" aria-hidden="true"></div>
+    <div class="foot__body u-grid-bg">
+      <div class="container">
+        <div class="foot__top">
+          <div class="foot__brand">
+            <a class="logo" data-roll href="./" aria-label="Miniflow home">
+              <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="7"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+              <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+            </a>
+            <p class="foot__line">Webflow, Astro and Next.js websites for marketing teams and agencies.</p>
+          </div>
+          <a class="btn btn--secondary" data-roll href="book-a-call">Book a call
+            <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
         </div>
 
-        <nav class="footer__nav" aria-label="Footer">
-          <div class="footer__col">
-            <h2 class="footer__heading">Explore</h2>
-            <ul class="footer__list" role="list">
+        <nav class="foot__grid" aria-label="Footer">
+          <div class="foot__cell">
+            <h2 class="foot__heading">Explore</h2>
+            <ul class="foot__list" role="list">
               <li><a href="./#services" data-roll>Services</a></li>
               <li><a href="projects" data-roll>Projects</a></li>
               <li><a href="reviews" data-roll>Reviews</a></li>
-                            <!-- hidden for now: <li><a href="pricing" data-roll>Pricing</a></li> -->
             </ul>
           </div>
-          <div class="footer__col">
-            <h2 class="footer__heading">What we build</h2>
-            <ul class="footer__list footer__list--plain" role="list">
+          <div class="foot__cell">
+            <h2 class="foot__heading">What we build</h2>
+            <ul class="foot__list foot__list--plain" role="list">
               <li>Webflow websites</li>
               <li>Astro websites</li>
               <li>Next.js websites</li>
@@ -272,31 +276,38 @@
               <li>Marketing integrations</li>
             </ul>
           </div>
-          <div class="footer__col">
-            <h2 class="footer__heading">Get in touch</h2>
-            <ul class="footer__list" role="list">
-              <li><a href="book-a-call" data-roll>Book a call</a></li>
+          <div class="foot__cell">
+            <h2 class="foot__heading">Resources</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="webflow-launch-checklist" data-roll>Launch checklist</a></li>
+              <li><a href="wordpress-to-webflow-migration" data-roll>Migration guide</a></li>
+              <li><a href="figma-design-requirements" data-roll>Figma requirements</a></li>
+              <li><a href="project-checklist" data-roll>Project checklist</a></li>
+            </ul>
+          </div>
+          <div class="foot__cell">
+            <h2 class="foot__heading">Get in touch</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="mailto:moshfequr@miniflow.agency" data-roll>Email us</a></li>
               <li><a href="./#contact" data-roll>Send a brief</a></li>
               <li><a href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" data-roll>LinkedIn<span class="u-sr"> (opens in a new tab)</span></a></li>
             </ul>
           </div>
         </nav>
-      </div>
 
-      <p class="footer__wordmark" aria-hidden="true">miniflow</p>
-
-      <div class="footer__bottom">
-        <p class="footer__copy">© 2026 Miniflow. All rights reserved.</p>
-        <nav class="footer__legal" aria-label="Legal">
-          <ul role="list">
-            <li><a href="privacy-policy" data-roll>Privacy</a></li>
-            <li><a href="terms-of-use" data-roll>Terms</a></li>
-            <li><a href="cookie-policy" data-roll>Cookies</a></li>
-            <li><a href="accessibility-statement" data-roll>Accessibility</a></li>
-          </ul>
-        </nav>
-        <a class="footer__totop" data-roll data-swap="up" href="#main">Back to top
-          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="foot__bottom">
+          <p class="foot__copy">© 2026 Miniflow. All rights reserved.</p>
+          <nav aria-label="Legal">
+            <ul class="foot__legal" role="list">
+              <li><a href="privacy-policy" data-roll>Privacy</a></li>
+              <li><a href="terms-of-use" data-roll>Terms</a></li>
+              <li><a href="cookie-policy" data-roll>Cookies</a></li>
+              <li><a href="accessibility-statement" data-roll>Accessibility</a></li>
+            </ul>
+          </nav>
+          <a class="foot__totop" data-roll data-swap="up" href="#main">Back to top
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
       </div>
     </div>
   </footer>

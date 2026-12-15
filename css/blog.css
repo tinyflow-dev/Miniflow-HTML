@@ -243,7 +243,7 @@
   margin-top: var(--space-3);
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-surface-gray);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-button);
   background: var(--color-white);
   color: var(--color-primary-strong);
   font: inherit;
@@ -463,7 +463,7 @@
   aspect-ratio: 1;
   margin-bottom: var(--space-4);
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--radius-button);
   background: var(--color-surface-gray);
   color: var(--color-white);
 }

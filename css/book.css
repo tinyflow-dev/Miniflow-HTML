@@ -159,7 +159,7 @@
   border-left: 1px solid var(--color-surface-gray);
 }
 
-/* Says who TinyFlow is, since the calendar below carries its logo */
+/* Says who Tinyflow is, since the calendar below carries its logo */
 .book__credit {
   margin: 0;
   padding: 0 clamp(1.25rem, 0.5rem + 2vw, 2rem) var(--space-5);
@@ -169,6 +169,15 @@
 }
 
 .book__credit strong { font-weight: 600; }
+.book__credit-note { display: inline-block; } /* moves to its own line as a whole when there is no room */
+
+.book__credit a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.book__credit a:hover { text-decoration-thickness: 2px; }
 
 .book__embed {
   position: relative;
@@ -222,5 +231,9 @@
   .book__inner { border-inline: 0; }
   .book { padding: 0; }
   .book__credit { padding-inline: var(--section-inline); }
-  .book__left { padding-inline: var(--section-inline); }
+  .book__left {
+    --_pad: clamp(3rem, 2rem + 4vw, 5rem); /* same as on larger screens */
+    padding: calc(var(--_pad) - 25px) var(--section-inline) calc(var(--_pad) - 15px);
+  }
+  .book__quote { display: none; } /* phones: straight to the calendar */
 }

@@ -202,6 +202,16 @@
   font-weight: 600;
 }
 
+/* With a check instead of a number: one mint circle, not a circle in a circle */
+.req-step__num:has(> .mark) { background: none; }
+.req-step__num > .mark {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 8px;
+  color: var(--color-dark-green);
+}
+
 .req-step__title {
   margin: 0;
   font-size: var(--text-body-4);
@@ -214,9 +224,6 @@
   font-size: var(--text-body-2);
   line-height: 1.55;
 }
-
-/* Closing CTA: home-update.css has no top padding as it follows Contact there */
-.page-req .cta { padding-top: var(--section-block); }
 
 /* Responsive --------------------------------------------------------------- */
 
@@ -291,7 +298,6 @@
 .req-next:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
 
 /* Tick icon instead of a number inside a step circle */
-.req-step__num .mark { width: 18px; height: 18px; color: var(--color-dark-green); }
 
 /* Contents: current section + mobile dropdown (js/toc.js) ------------------- */
 
@@ -388,7 +394,7 @@
 
   .req__toc-list a {
     padding: var(--space-3) var(--space-4);
-    border-radius: 6px;
+    border-radius: var(--radius-button);
   }
 
   .req__toc-list a:is(:hover, :focus-visible) { background: var(--color-light); }

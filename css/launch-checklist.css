@@ -52,6 +52,17 @@
 
 .lc-progress__reset:is(:hover, :focus-visible) { color: var(--color-ink); }
 
+/* A number that rolls when it changes (js/launch-checklist.js) */
+.lc-num {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(0);
+  font-variant-numeric: tabular-nums;
+}
+
+.lc-num > span { display: inline-block; }
+.lc-num > .lc-num__old { position: absolute; top: 0; right: 0; }
+
 /* "3/6" next to each group title */
 .lc-count {
   margin-left: var(--space-2);

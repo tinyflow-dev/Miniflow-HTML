@@ -17,7 +17,6 @@
 }
 
 .mig-why .req-step { background: var(--color-light); }
-.mig-why .req-step__num .mark { width: 18px; height: 18px; color: var(--color-dark-green); }
 
 /* Step label ("Step 01") is wider than a bare number */
 .page-migration .req-group__num { letter-spacing: 0.02em; }
@@ -30,69 +29,6 @@
   background: var(--color-white);
 }
 
-/* FAQ ---------------------------------------------------------------------- */
-
-.faq {
-  padding: var(--section-block) var(--section-inline) 0;
-}
-
-.faq__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: var(--space-8) var(--space-10);
-  align-items: start;
-}
-
-.faq__list { border-top: 1px solid var(--color-surface-gray); }
-
-.faq__item { border-bottom: 1px solid var(--color-surface-gray); }
-
-.faq__q {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5);
-  padding: var(--space-6) 0;
-  color: var(--color-ink);
-  font-size: var(--text-body-4);
-  font-weight: 600;
-  line-height: 1.4;
-  cursor: pointer;
-  list-style: none;
-}
-
-.faq__q::-webkit-details-marker { display: none; }
-
-.faq__q svg {
-  flex: 0 0 auto;
-  width: 18px;
-  height: 18px;
-  color: var(--color-primary);
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-
-.faq__item[open] .faq__q svg { transform: rotate(45deg); }
-
-.faq__q:hover { color: var(--color-primary-strong); }
-
-.faq__q:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 4px;
-}
-
-.faq__a {
-  margin: 0;
-  padding: 0 var(--space-8) var(--space-6) 0;
-  color: var(--color-gray-500);
-  font-size: var(--text-body-3);
-  line-height: 1.6;
-}
-
-@media (max-width: 991px) {
-  .faq__inner { grid-template-columns: minmax(0, 1fr); }
-}
-
 @media (max-width: 599px) {
   .mig-need__list { padding-inline: var(--space-5); }
-  .faq__a { padding-right: 0; }
 }

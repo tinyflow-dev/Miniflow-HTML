@@ -1,3 +1,2 @@
 /* Pricing page: the shared sections come from home-update.css.
    Here they sit in a different order, so add the gaps between them. */
-.page-pricing .cta { padding-top: var(--section-block); }

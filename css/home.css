@@ -163,11 +163,154 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
     transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 80ms;
 }
 
+/* Fourth nav item (Resources) rolls in after the other three */
+.nav__links > li:nth-child(4),
+.nav__center > li:nth-child(4) { --i: 3; }
+
+/* Resources dropdown -------------------------------------------------------
+   "Resources" is a button that only opens the menu: on hover (mouse), or on
+   click, tap or Enter, handled by js/nav-menu.js. */
+.nav__item--menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Gap text -> outline (6px padding - 2px outline) matches gap outline -> icon
+   ((20px button - 12px icon) / 2), so the focus ring sits evenly between them */
+.nav__item--menu > .nav__link { padding-right: 6px; }
+
+.nav__menu-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: var(--space-2);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-gray-500);
+  cursor: pointer;
+}
+
+.nav__menu-btn:focus-visible { outline-offset: 0; }
+
+.nav__menu-btn svg {
+  width: 12px;
+  height: 12px;
+  transition: transform var(--duration-fast) ease;
+}
+
+.nav__menu-btn:is(:hover, :focus-visible) { color: var(--color-ink); }
+
+/* "Resources" button: looks like the links beside it */
+.nav__item--menu > .nav__trigger {
+  gap: 6px;
+  padding-right: var(--space-4);
+  border: 0;
+  background: none;
+  font-family: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.nav__chevron {
+  display: inline-grid;
+  color: var(--color-gray-500);
+}
+
+.nav__chevron svg {
+  width: 12px;
+  height: 12px;
+  transition: transform var(--duration-fast) ease;
+}
+
+.nav__menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 10;
+  width: min(320px, calc(100vw - 2rem));
+  padding-top: var(--space-3); /* bridge so hover doesn't drop in the gap */
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0s linear 0.2s;
+}
+
+.nav__menu ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  box-shadow: 0 16px 40px rgb(19 14 13 / 0.12);
+}
+
+.nav__item--menu.is-open > .nav__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0s;
+}
+
+/* The right-hand copy sits at the edge of the screen: align its menu right */
+.nav__links .nav__menu { left: auto; right: 0; transform: translateY(6px); }
+.nav__links .nav__item--menu.is-open > .nav__menu { transform: none; }
+
+.nav__item--menu.is-open :is(.nav__menu-btn, .nav__chevron) svg { transform: rotate(180deg); }
+
+/* Hover opens it for a mouse only: on touch, hover sticks after a tap */
+@media (hover: hover) {
+  .nav__item--menu:hover > .nav__menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0s;
+  }
+  .nav__links .nav__item--menu:hover > .nav__menu { transform: none; }
+  .nav__item--menu:hover :is(.nav__menu-btn, .nav__chevron) svg { transform: rotate(180deg); }
+}
+
+.nav__menu-link {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 8px;
+  color: var(--color-ink);
+  transition: background-color var(--duration-fast) ease;
+}
+
+.nav__menu-link:is(:hover, :focus-visible) { background: var(--color-light); }
+
+.nav__menu-title { font-size: var(--text-body-2); font-weight: 600; }
+.nav__menu-text { color: var(--color-gray-500); font-size: var(--text-body-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__menu,
+  .nav__item--menu:hover > .nav__menu,
+  .nav__item--menu.is-open > .nav__menu { transform: translate(-50%, 0); transition: none; }
+  .nav__links .nav__menu,
+  .nav__links .nav__item--menu:hover > .nav__menu,
+  .nav__links .nav__item--menu.is-open > .nav__menu { transform: none; }
+  .nav__menu-btn svg, .nav__chevron svg { transition: none; }
+}
+
 /* Phones: no room for centred links beside the logo and button, so the
    scrolled bar shows just the logo and "Contact us" (the real links are
    still reachable by keyboard and screen reader on the right). */
 @media (max-width: 679px) {
   .nav__center { display: none; }
+}
+
+/* Four centred links need more room: drop Resources (also in the footer) first */
+@media (max-width: 767px) {
+  .nav__center > li:nth-child(4) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -181,6 +324,23 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   .nav__inner { height: 64px; }
   .nav .logo__word { display: none; }
   .nav__link { padding-inline: var(--space-3); }
+}
+
+/* Room for the fourth link on phones */
+@media (max-width: 599px) {
+  .nav__inner:has(.nav__links > li:nth-child(4)) .logo__word { display: none; }
+}
+
+@media (max-width: 479px) {
+  .nav__inner:has(.nav__links > li:nth-child(4)) { gap: var(--space-2); }
+  .nav__links:has(> li:nth-child(4)) { gap: 0; }
+  .nav__links:has(> li:nth-child(4)) .nav__link { padding-inline: 6px; font-size: 0.8125rem; }
+  .nav__links .nav__item--menu > .nav__trigger { gap: 3px; padding-right: 0; }
+}
+
+/* Very small phones: Reviews is one scroll away, so it gives up its place */
+@media (max-width: 359px) {
+  .nav__links:has(> li:nth-child(4)) > li:nth-child(3) { display: none; }
 }
 
 /* Title reveal (js/reveal.js) ---------------------------------------------- */
@@ -234,9 +394,10 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
 }
 
-/* Hover squares on the hero grid (js/hero-grid.js). Same fade-out mask as
+/* Wave squares on the hero grid (js/hero-wave.js). Same fade-out mask as
    the grid lines; sits above the lines but behind the hero content. */
 .hero__grid-fx {
+  animation: hero-wave-in 1.2s ease-out;
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -245,6 +406,12 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   pointer-events: none;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
+}
+
+@keyframes hero-wave-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__grid-fx { animation: none; }
 }
 
 .hero__inner {
@@ -307,6 +474,187 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   width: 16px;
   height: 16px;
   color: var(--color-primary);
+}
+
+/* Project stairs (hero, bottom right; js/hero-stairs.js) --------------------
+   Four cards in layers: the front card sits bottom left and each card behind
+   it is one step up and to the right, with its title bar showing. */
+.hero__inner { position: relative; }
+
+.stairs {
+  --_card: 316px;   /* card width */
+  --_x: 26px;       /* step to the right */
+  --_y: 34px;       /* step up (the title bar's height + borders) */
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  width: calc(var(--_card) + 3 * var(--_x));
+  margin: 0;
+  padding: calc(3 * var(--_y)) 0 0;
+  list-style: none;
+  pointer-events: none; /* only the cards react, not the gaps around them */
+}
+
+.stairs__item {
+  --_s: 0;
+  grid-area: 1 / 1;
+  z-index: calc(4 - var(--_s));
+  width: var(--_card);
+  /* --_p: how far a drag has pulled the cards behind forward (0 to 0.5 step) */
+  --_at: calc(var(--_s) - var(--_p, 0));
+  transform: translate(calc(var(--_at) * var(--_x)), calc(var(--_at) * var(--_y) * -1));
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.stairs__item[data-step="1"] { --_s: 1; }
+.stairs__item[data-step="2"] { --_s: 2; }
+.stairs__item[data-step="3"] { --_s: 3; }
+
+/* Dragging (js/hero-stairs.js): the front card follows the pointer by --_dx */
+.stairs__item[data-step="0"] {
+  transform: translateX(var(--_dx, 0px)) rotate(calc(var(--_dx, 0px) / 1px * 0.03deg));
+}
+
+.stairs.is-dragging { pointer-events: auto; cursor: grabbing; }
+.stairs.is-dragging .stairs__item { transition: none; }
+.stairs.is-dragging .stairs__card { pointer-events: none; }
+.stairs.is-settling .stairs__item { transition-duration: 0.4s; transition-timing-function: var(--ease-out); }
+
+/* Front card going to the back: drops away, then returns on the top step */
+.stairs__item.is-leaving {
+  animation: stairs-cycle 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.stairs__item.is-leaving .stairs__card { pointer-events: none; }
+
+/* Tab and Shift+Tab: quicker, so the cards keep up with the keys */
+.stairs.is-settling .stairs__item.is-leaving:not(.is-swiped) { animation-duration: 0.4s; }
+.stairs__item.is-returning { animation: stairs-cycle 0.4s ease-in-out reverse; }
+
+/* Swiped away: carries on in the direction of the drag */
+.stairs__item.is-leaving.is-swiped {
+  animation: stairs-swipe 0.6s var(--ease-out);
+}
+
+@keyframes stairs-swipe {
+  0% { z-index: 5; opacity: 1; transform: translateX(var(--_dx)) rotate(calc(var(--_dx) / 1px * 0.03deg)); }
+  45% { z-index: 5; opacity: 0; transform: translateX(calc(var(--_dx) * 1.8)) rotate(calc(var(--_dx) / 1px * 0.05deg)); }
+  46% { z-index: 1; opacity: 0; transform: translate(calc(3 * var(--_x) + 14px), calc(-3 * var(--_y) - 18px)); }
+  100% { z-index: 1; opacity: 1; transform: translate(calc(3 * var(--_x)), calc(-3 * var(--_y))); }
+}
+
+@keyframes stairs-cycle {
+  0% { z-index: 5; opacity: 1; transform: none; }
+  45% { z-index: 5; opacity: 0; transform: translateY(40px); }
+  46% { z-index: 1; opacity: 0; transform: translate(calc(3 * var(--_x) + 14px), calc(-3 * var(--_y) - 18px)); }
+  100% { z-index: 1; opacity: 1; transform: translate(calc(3 * var(--_x)), calc(-3 * var(--_y))); }
+}
+
+.stairs__card {
+  display: block;
+  border: 1px solid var(--color-light-green);
+  background: var(--color-white);
+  box-shadow: var(--shadow-soft);
+  color: var(--color-ink);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y; /* swipe sideways to drag, up and down still scrolls */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.stairs__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  font-size: var(--text-body-5);
+  font-weight: 600;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.stairs__arrow {
+  display: grid;
+  place-items: center;
+  color: var(--color-primary-strong);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.stairs__arrow svg { width: 16px; height: 16px; }
+
+.stairs__shot {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1022 / 572;
+  overflow: hidden;
+  border-top: 1px solid var(--color-surface-gray);
+}
+
+.stairs__shot img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.stairs__shot > noscript { display: block; grid-area: 1 / 1; }
+
+/* Large arrow over the front card's screenshot */
+.stairs__go {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(1 39 13 / 0.35);
+  opacity: 0;
+  transition: opacity var(--duration-fast) ease;
+}
+
+.stairs__go svg {
+  box-sizing: border-box;
+  width: 52px;
+  height: 52px;
+  padding: 14px;
+  border-radius: var(--radius-round);
+  background: var(--color-secondary);
+  color: var(--color-ink);
+  transform: scale(0.8);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.stairs__card:focus-visible .stairs__bar { background: var(--color-secondary); }
+.stairs__card:focus-visible .stairs__arrow { opacity: 1; transform: none; }
+.stairs__item[data-step="0"] .stairs__card:focus-visible .stairs__go { opacity: 1; }
+.stairs__item[data-step="0"] .stairs__card:focus-visible .stairs__go svg { transform: none; }
+
+@media (hover: hover) {
+  .stairs__card:hover .stairs__bar { background: var(--color-secondary); }
+  .stairs__card:hover .stairs__arrow { opacity: 1; transform: none; }
+  .stairs__item[data-step="0"] .stairs__card:hover .stairs__go { opacity: 1; }
+  .stairs__item[data-step="0"] .stairs__card:hover .stairs__go svg { transform: none; }
+}
+
+/* Small laptops: narrower text leaves room for slightly smaller cards */
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .hero__subtitle { max-width: 29em; }
+  .hero__meta { max-width: 36em; }
+  .stairs { --_card: 272px; --_x: 20px; }
+}
+
+/* Tablets and phones: no room beside the text, so the stairs are hidden */
+@media (max-width: 1023px) {
+  .stairs { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stairs__item, .stairs__arrow, .stairs__go, .stairs__go svg { transition: none; }
+  .stairs__item:is(.is-leaving, .is-returning) { animation: none; }
 }
 
 /* Featured review (between hero and brands) --------------------------------- */
@@ -1364,6 +1712,136 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 
 @media (max-width: 767px) {
   .review { padding: var(--space-7); }
+}
+
+/* Reviews (current design; the old one is .reviews, hidden in index.html) --------------------------------------------------------
+   One large lead review beside two smaller ones, joined in a single frame. */
+.voices {
+  padding: var(--section-block) var(--section-inline);
+  background: var(--color-light);
+}
+
+.voices__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  margin-bottom: var(--space-9);
+}
+
+.voices__title { margin: 0; text-wrap: balance; }
+
+.voices__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--color-light-green);
+  background: var(--color-white);
+}
+
+/* Decorative: corner handles, matching the featured review under the hero */
+.voices__grid::before {
+  --_h: 10px;
+  --_c: linear-gradient(var(--color-primary), var(--color-primary));
+  content: "";
+  position: absolute;
+  inset: -5.5px; /* centres the 10px squares on the 1px border */
+  z-index: 1;
+  pointer-events: none;
+  background:
+    var(--_c) top left / var(--_h) var(--_h) no-repeat,
+    var(--_c) top right / var(--_h) var(--_h) no-repeat,
+    var(--_c) bottom left / var(--_h) var(--_h) no-repeat,
+    var(--_c) bottom right / var(--_h) var(--_h) no-repeat;
+}
+
+.voices__item { display: flex; }
+.voices__item:first-child { grid-row: span 2; border-right: 1px solid var(--color-light-green); }
+.voices__item:last-child { border-top: 1px solid var(--color-light-green); }
+
+.voice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+  margin: 0;
+  padding: var(--space-8);
+}
+
+.voice__stars { width: auto; height: 14px; align-self: flex-start; }
+
+.voice__quote {
+  flex: 1;
+  margin: 0;
+  color: var(--color-gray-700);
+  font-size: var(--text-body-3);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.voice__quote p { margin: 0; }
+.voice__quote strong { color: var(--color-ink); font-weight: 600; }
+
+.voice__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.voice__avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: var(--radius-round);
+  object-fit: cover;
+}
+
+.voice__meta { display: grid; gap: 2px; }
+.voice__name { font-weight: 600; }
+.voice__role { color: var(--color-gray-500); font-size: var(--text-body-2); }
+.voice__logo { width: auto; height: 22px; margin-left: auto; }
+
+/* Lead review: lime panel with the hero's grid, large serif quote */
+.voice--lead {
+  gap: var(--space-8);
+  padding: var(--space-10);
+  background-color: var(--color-secondary);
+  background-image:
+    linear-gradient(to right, rgb(1 39 13 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(1 39 13 / 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.voice--lead .voice__stars { height: 18px; }
+
+.voice--lead .voice__quote {
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 1.1rem + 1.15vw, 2rem);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+}
+
+.voice--lead .voice__quote strong { color: var(--color-primary-strong); font-weight: inherit; }
+.voice--lead .voice__role { color: var(--color-gray-700); }
+
+@media (max-width: 991px) {
+  .voices__grid { grid-template-columns: minmax(0, 1fr); }
+  .voices__item:first-child { border-right: 0; border-bottom: 1px solid var(--color-light-green); }
+}
+
+@media (max-width: 767px) {
+  .voice, .voice--lead { padding: var(--space-7) var(--space-6); }
+}
+
+/* Narrow phones: the logo moves to its own line, above the name */
+@media (max-width: 479px) {
+  .voice__author { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .voice__logo { grid-column: 1 / -1; grid-row: 1; margin: 0 0 var(--space-2); justify-self: start; }
 }
 
 /* Footer ------------------------------------------------------------------- */

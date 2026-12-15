@@ -5,7 +5,12 @@
   <script>
     /* Clean URLs: show /projects instead of /projects.html in the address bar (live site only) */
     (function (l) {
-      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) return;
+      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) {
+        var s = document.createElement("script");
+        s.src = "js/local-links.js"; // local preview: link to the .html files
+        document.head.appendChild(s);
+        return;
+      }
       var p = l.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
       if (p !== l.pathname) history.replaceState(null, "", p + l.search + l.hash);
     })(location);
@@ -33,7 +38,7 @@
   <meta property="og:url" content="https://miniflow.agency/">
   <meta property="og:title" content="Miniflow | Website Development partner for Agency and Marketing Teams">
   <meta property="og:description" content="Miniflow turns your designs into fast, CMS-ready websites on Webflow, Astro and Next.js, for agency and marketing teams.">
-  <meta property="og:image" content="https://miniflow.agency/assets/og-image.jpg?v=2">
+  <meta property="og:image" content="https://miniflow.agency/assets/og-image.jpg?v=3">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -41,7 +46,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Miniflow | Website Development partner for Agency and Marketing Teams">
   <meta name="twitter:description" content="Miniflow turns your designs into fast, CMS-ready websites on Webflow, Astro and Next.js, for agency and marketing teams.">
-  <meta name="twitter:image" content="https://miniflow.agency/assets/og-image.jpg?v=2">
+  <meta name="twitter:image" content="https://miniflow.agency/assets/og-image.jpg?v=3">
   <meta name="twitter:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams">
 
   <!-- Fonts: self-hosted and preloaded so text renders in the right font straight away -->
@@ -51,11 +56,24 @@
   <link rel="stylesheet" href="css/style-guide.css">
   <link rel="stylesheet" href="css/home.css">
   <script src="js/roll.js" defer></script>
+  <script src="js/nav-menu.js" defer></script>
   <script src="js/nav-cta.js" defer></script>
   <script>document.documentElement.classList.add("nav-cta-hidden")</script>
   <script src="js/reveal.js" defer></script>
   <script src="js/defer-images.js" defer></script>
-  <script src="js/hero-grid.js" defer></script>
+  <script src="js/hero-stairs.js" defer></script>
+  <script>
+    /* Hero wave: decorative, so fetch it only once the page has fully loaded and the browser is idle */
+    addEventListener("load", function () {
+      function add() {
+        var s = document.createElement("script");
+        s.src = "js/hero-wave.js";
+        document.head.appendChild(s);
+      }
+      if ("requestIdleCallback" in window) requestIdleCallback(add, { timeout: 3000 });
+      else setTimeout(add, 500);
+    });
+  </script>
   <script>
     /* Title reveal: hide titles before first paint (unless reduced motion);
        show them anyway if js/reveal.js hasn't run within 3s. */
@@ -123,13 +141,35 @@
       <ul class="nav__center" aria-hidden="true">
         <li><a class="nav__link" data-roll href="#services" tabindex="-1">Services</a></li>
         <li><a class="nav__link" data-roll href="#projects" tabindex="-1">Projects</a></li>
-        <li><a class="nav__link" data-roll href="#reviews" tabindex="-1">Reviews</a></li>
+        <li><a class="nav__link" data-roll href="reviews" tabindex="-1">Reviews</a></li>
+        <li class="nav__item--menu">
+          <button class="nav__link nav__trigger" type="button" data-roll tabindex="-1"><span data-roll-label>Resources</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <div class="nav__menu">
+            <ul role="list">
+              <li><a class="nav__menu-link" href="webflow-launch-checklist" tabindex="-1"><span class="nav__menu-title">Webflow launch checklist</span><span class="nav__menu-text">83 checks before you go live</span></a></li>
+              <li><a class="nav__menu-link" href="project-checklist" tabindex="-1"><span class="nav__menu-title">Project checklist</span><span class="nav__menu-text">What we need before we start</span></a></li>
+              <li><a class="nav__menu-link" href="figma-design-requirements" tabindex="-1"><span class="nav__menu-title">Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li>
+              <li><a class="nav__menu-link" href="wordpress-to-webflow-migration" tabindex="-1"><span class="nav__menu-title">WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li>
+            </ul>
+          </div>
+        </li>
       </ul>
       <nav class="nav__right" aria-label="Main">
         <ul class="nav__links">
           <li><a class="nav__link" data-roll href="#services">Services</a></li>
           <li><a class="nav__link" data-roll href="#projects">Projects</a></li>
-          <li><a class="nav__link" data-roll href="#reviews">Reviews</a></li>
+          <li><a class="nav__link" data-roll href="reviews">Reviews</a></li>
+          <li class="nav__item--menu">
+            <button class="nav__link nav__trigger" type="button" data-roll aria-expanded="false" aria-controls="resources-menu"><span data-roll-label>Resources</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <div class="nav__menu" id="resources-menu">
+              <ul role="list">
+                <li><a class="nav__menu-link" href="webflow-launch-checklist"><span class="nav__menu-title">Webflow launch checklist</span><span class="nav__menu-text">83 checks before you go live</span></a></li>
+                <li><a class="nav__menu-link" href="project-checklist"><span class="nav__menu-title">Project checklist</span><span class="nav__menu-text">What we need before we start</span></a></li>
+                <li><a class="nav__menu-link" href="figma-design-requirements"><span class="nav__menu-title">Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li>
+                <li><a class="nav__menu-link" href="wordpress-to-webflow-migration"><span class="nav__menu-title">WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li>
+              </ul>
+            </div>
+          </li>
         </ul>
         <a class="btn btn--primary nav__cta" data-roll href="#contact">Contact us
           <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
@@ -163,6 +203,50 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>SEO and speed built in</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>A CMS your team can manage</li>
         </ul>
+        <!-- Project stairs: step 0 is the front card, step 3 the back one.
+             js/hero-stairs.js moves every card one step forward in a loop. -->
+        <ul class="stairs" role="list" aria-label="Selected projects">
+          <li class="stairs__item" data-step="0">
+            <a class="stairs__card" href="https://riverside.com/" target="_blank" rel="noopener">
+              <span class="stairs__bar"><span class="stairs__name">Riverside.fm</span><span class="u-sr"> (opens in a new tab)</span><span class="stairs__arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/></svg></span></span>
+              <span class="stairs__shot">
+                <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/riverside-preview.avif" alt="" width="1022" height="572">
+                <noscript><img src="assets/projects/riverside-preview.avif" alt="" width="1022" height="572"></noscript>
+                <span class="stairs__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/></svg></span>
+              </span>
+            </a>
+          </li>
+          <li class="stairs__item" data-step="1">
+            <a class="stairs__card" href="https://www.workstreet.com/" target="_blank" rel="noopener">
+              <span class="stairs__bar"><span class="stairs__name">Workstreet.com</span><span class="u-sr"> (opens in a new tab)</span><span class="stairs__arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/></svg></span></span>
+              <span class="stairs__shot">
+                <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/workstreet-preview.avif" alt="" width="1022" height="574">
+                <noscript><img src="assets/projects/workstreet-preview.avif" alt="" width="1022" height="574"></noscript>
+                <span class="stairs__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/></svg></span>
+              </span>
+            </a>
+          </li>
+          <li class="stairs__item" data-step="2">
+            <a class="stairs__card" href="https://fourthwall.com/" target="_blank" rel="noopener">
+              <span class="stairs__bar"><span class="stairs__name">Fourthwall.com</span><span class="u-sr"> (opens in a new tab)</span><span class="stairs__arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/></svg></span></span>
+              <span class="stairs__shot">
+                <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/fourthwall-preview.avif" alt="" width="1022" height="572">
+                <noscript><img src="assets/projects/fourthwall-preview.avif" alt="" width="1022" height="572"></noscript>
+                <span class="stairs__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/></svg></span>
+              </span>
+            </a>
+          </li>
+          <li class="stairs__item" data-step="3">
+            <a class="stairs__card" href="https://www.filllo.com/" target="_blank" rel="noopener">
+              <span class="stairs__bar"><span class="stairs__name">Filllo.com</span><span class="u-sr"> (opens in a new tab)</span><span class="stairs__arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/></svg></span></span>
+              <span class="stairs__shot">
+                <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/filllo-preview.avif" alt="" width="1022" height="572">
+                <noscript><img src="assets/projects/filllo-preview.avif" alt="" width="1022" height="572"></noscript>
+                <span class="stairs__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/></svg></span>
+              </span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -171,7 +255,7 @@
       <div class="container">
         <figure class="spotlight__card">
           <blockquote class="spotlight__quote">
-            <p>“Working with Tinyflow was seamless. They delivered pixel-perfect Figma to Webflow builds with strong SEO and accessibility focus, ensuring high performance, better rankings, and an inclusive user experience.”</p>
+            <p>“Working with Miniflow was seamless. They delivered pixel-perfect Figma to Webflow builds with strong SEO and accessibility focus, ensuring high performance, better rankings, and an inclusive user experience.”</p>
           </blockquote>
           <figcaption class="spotlight__client">
             <span class="spotlight__person">
@@ -297,7 +381,8 @@
     </section>
 
     <!-- Reviews ============================================================ -->
-    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <!-- Old reviews design, hidden for now: delete this section when it's no longer needed -->
+    <section class="reviews" id="reviews-old" aria-labelledby="reviews-title" hidden>
       <div class="container">
         <div class="section-head">
           <div class="section-head__text">
@@ -314,7 +399,7 @@
                 <img class="review__stars" src="assets/reviews/rating.svg" alt="Rated 5 out of 5" width="78" height="14" loading="lazy">
               </div>
               <blockquote class="review__quote">
-                <p>“Was a pleasure working with TinyFlow on launching ExitStack. They understood the vision and worked efficiently, with great communications, to execute it. Looking forward to working with them again!”</p>
+                <p>“Was a pleasure working with Miniflow on launching ExitStack. They understood the vision and worked efficiently, with great communications, to execute it. Looking forward to working with them again!”</p>
               </blockquote>
               <figcaption class="review__author">
                 <img class="review__avatar" src="assets/reviews/rahat-ahmed.png" alt="" width="48" height="48" loading="lazy">
@@ -332,7 +417,7 @@
                 <img class="review__stars" src="assets/reviews/rating.svg" alt="Rated 5 out of 5" width="78" height="14" loading="lazy">
               </div>
               <blockquote class="review__quote">
-                <p>“TinyFlow took the time to understand my industry. They knew what our visitors wanted, and they did an exceptional job to meet those needs. We’ve seen great improvements in impression and conversion after the redesign. I vouch for them!”</p>
+                <p>“Miniflow took the time to understand my industry. They knew what our visitors wanted, and they did an exceptional job to meet those needs. We’ve seen great improvements in impression and conversion after the redesign. I vouch for them!”</p>
               </blockquote>
               <figcaption class="review__author">
                 <img class="review__avatar" src="assets/reviews/arifur-rahaman-naim.png" alt="" width="48" height="48" loading="lazy">
@@ -350,7 +435,7 @@
                 <img class="review__stars" src="assets/reviews/rating.svg" alt="Rated 5 out of 5" width="78" height="14" loading="lazy">
               </div>
               <blockquote class="review__quote">
-                <p>“Working with Tinyflow was seamless. They delivered pixel-perfect Figma to Webflow builds with strong SEO and accessibility focus, ensuring high performance, better rankings, and an inclusive user experience.”</p>
+                <p>“Working with Miniflow was seamless. They delivered pixel-perfect Figma to Webflow builds with strong SEO and accessibility focus, ensuring high performance, better rankings, and an inclusive user experience.”</p>
               </blockquote>
               <figcaption class="review__author">
                 <img class="review__avatar" src="assets/reviews/spencer-lanoue.png" alt="" width="48" height="48" loading="lazy">
@@ -358,6 +443,67 @@
                   <span class="review__name">Spencer Lanoue</span>
                   <span class="review__role">Head of Growth at Bricks</span>
                 </span>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Reviews ============================================================ -->
+    <section class="voices" id="reviews" aria-labelledby="voices-title">
+      <div class="container">
+        <div class="voices__head">
+          <span class="badge badge--tint">Testimonials</span>
+          <h2 class="voices__title u-h2" id="voices-title" data-reveal>Why marketing teams stick with us.</h2>
+        </div>
+
+        <ul class="voices__grid" role="list">
+          <li class="voices__item">
+            <figure class="voice voice--lead">
+              <img class="voice__stars" src="assets/reviews/rating.svg" alt="Rated 5 out of 5" width="78" height="14" loading="lazy">
+              <blockquote class="voice__quote">
+                <p>“Working with Miniflow was seamless. They delivered pixel-perfect Figma to Webflow builds with strong SEO and accessibility focus, ensuring <strong>high performance, better rankings</strong>, and an inclusive user experience.”</p>
+              </blockquote>
+              <figcaption class="voice__author">
+                <img class="voice__avatar" src="assets/reviews/spencer-lanoue.png" alt="" width="48" height="48" loading="lazy">
+                <span class="voice__meta">
+                  <span class="voice__name">Spencer Lanoue</span>
+                  <span class="voice__role">Head of Growth at Bricks</span>
+                </span>
+                <img class="voice__logo" src="assets/reviews/bricks.svg" alt="Bricks" width="79" height="24" loading="lazy">
+              </figcaption>
+            </figure>
+          </li>
+          <li class="voices__item">
+            <figure class="voice">
+              <img class="voice__stars" src="assets/reviews/rating.svg" alt="Rated 5 out of 5" width="78" height="14" loading="lazy">
+              <blockquote class="voice__quote">
+                <p>“Miniflow took the time to understand my industry. They knew what our visitors wanted, and they did an exceptional job to meet those needs. We’ve seen <strong>great improvements in impression and conversion</strong> after the redesign. I vouch for them!”</p>
+              </blockquote>
+              <figcaption class="voice__author">
+                <img class="voice__avatar" src="assets/reviews/arifur-rahaman-naim.png" alt="" width="48" height="48" loading="lazy">
+                <span class="voice__meta">
+                  <span class="voice__name">Arifur Rahaman Naim</span>
+                  <span class="voice__role">CEO at ReviewXpo</span>
+                </span>
+                <img class="voice__logo" src="assets/reviews/reviewxpo.svg" alt="ReviewXpo" width="114" height="24" loading="lazy">
+              </figcaption>
+            </figure>
+          </li>
+          <li class="voices__item">
+            <figure class="voice">
+              <img class="voice__stars" src="assets/reviews/rating.svg" alt="Rated 5 out of 5" width="78" height="14" loading="lazy">
+              <blockquote class="voice__quote">
+                <p>“Was a pleasure working with Miniflow on launching ExitStack. They <strong>understood the vision and worked efficiently</strong>, with great communications, to execute it. Looking forward to working with them again!”</p>
+              </blockquote>
+              <figcaption class="voice__author">
+                <img class="voice__avatar" src="assets/reviews/rahat-ahmed.png" alt="" width="48" height="48" loading="lazy">
+                <span class="voice__meta">
+                  <span class="voice__name">Rahat Ahmed</span>
+                  <span class="voice__role">CEO, Anchorless Bangladesh</span>
+                </span>
+                <img class="voice__logo" src="assets/reviews/exitstack.svg" alt="ExitStack" width="131" height="24" loading="lazy">
               </figcaption>
             </figure>
           </li>
@@ -616,7 +762,7 @@
               <li><a href="#services" data-roll>Services</a></li>
               <li><a href="projects" data-roll>Projects</a></li>
               <!-- hidden for now: <li><a href="about" data-roll>About</a></li> -->
-              <li><a href="#reviews" data-roll>Reviews</a></li>
+              <li><a href="reviews" data-roll>Reviews</a></li>
               <!-- hidden for now: <li><a href="pricing" data-roll>Pricing</a></li> -->
             </ul>
           </div>

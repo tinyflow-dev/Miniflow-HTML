@@ -5,7 +5,12 @@
   <script>
     /* Clean URLs: show /projects instead of /projects.html in the address bar (live site only) */
     (function (l) {
-      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) return;
+      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) {
+        var s = document.createElement("script");
+        s.src = "../js/local-links.js"; // local preview: link to the .html files
+        document.head.appendChild(s);
+        return;
+      }
       var p = l.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
       if (p !== l.pathname) history.replaceState(null, "", p + l.search + l.hash);
     })(location);
@@ -57,6 +62,7 @@
   <link rel="stylesheet" href="../css/legal.css">
   <link rel="stylesheet" href="../css/blog.css">
   <script src="../js/roll.js" defer></script>
+  <script src="../js/nav-menu.js" defer></script>
   <script src="../js/reveal.js" defer></script>
   <script>
     /* Title reveal: hide titles before first paint (unless reduced motion);
@@ -152,13 +158,35 @@
       <ul class="nav__center" aria-hidden="true">
         <li><a class="nav__link" data-roll href="../#services" tabindex="-1">Services</a></li>
         <li><a class="nav__link" data-roll href="../#projects" tabindex="-1">Projects</a></li>
-        <li><a class="nav__link" data-roll href="../#reviews" tabindex="-1">Reviews</a></li>
+        <li><a class="nav__link" data-roll href="../reviews" tabindex="-1">Reviews</a></li>
+        <li class="nav__item--menu">
+          <button class="nav__link nav__trigger" type="button" data-roll tabindex="-1"><span data-roll-label>Resources</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <div class="nav__menu">
+            <ul role="list">
+              <li><a class="nav__menu-link" href="../webflow-launch-checklist" tabindex="-1"><span class="nav__menu-title">Webflow launch checklist</span><span class="nav__menu-text">83 checks before you go live</span></a></li>
+              <li><a class="nav__menu-link" href="../project-checklist" tabindex="-1"><span class="nav__menu-title">Project checklist</span><span class="nav__menu-text">What we need before we start</span></a></li>
+              <li><a class="nav__menu-link" href="../figma-design-requirements" tabindex="-1"><span class="nav__menu-title">Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li>
+              <li><a class="nav__menu-link" href="../wordpress-to-webflow-migration" tabindex="-1"><span class="nav__menu-title">WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li>
+            </ul>
+          </div>
+        </li>
       </ul>
       <nav class="nav__right" aria-label="Main">
         <ul class="nav__links">
           <li><a class="nav__link" data-roll href="../#services">Services</a></li>
           <li><a class="nav__link" data-roll href="../#projects">Projects</a></li>
-          <li><a class="nav__link" data-roll href="../#reviews">Reviews</a></li>
+          <li><a class="nav__link" data-roll href="../reviews">Reviews</a></li>
+          <li class="nav__item--menu">
+            <button class="nav__link nav__trigger" type="button" data-roll aria-expanded="false" aria-controls="resources-menu"><span data-roll-label>Resources</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <div class="nav__menu" id="resources-menu">
+              <ul role="list">
+                <li><a class="nav__menu-link" href="../webflow-launch-checklist"><span class="nav__menu-title">Webflow launch checklist</span><span class="nav__menu-text">83 checks before you go live</span></a></li>
+                <li><a class="nav__menu-link" href="../project-checklist"><span class="nav__menu-title">Project checklist</span><span class="nav__menu-text">What we need before we start</span></a></li>
+                <li><a class="nav__menu-link" href="../figma-design-requirements"><span class="nav__menu-title">Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li>
+                <li><a class="nav__menu-link" href="../wordpress-to-webflow-migration"><span class="nav__menu-title">WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li>
+              </ul>
+            </div>
+          </li>
         </ul>
         <a class="btn btn--primary nav__cta" data-roll href="../book-a-call">Book a call
           <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
@@ -391,7 +419,7 @@
               <li><a href="../#services" data-roll>Services</a></li>
               <li><a href="../#projects" data-roll>Projects</a></li>
               <!-- hidden for now: <li><a href="../about" data-roll>About</a></li> -->
-              <li><a href="../#reviews" data-roll>Reviews</a></li>
+              <li><a href="../reviews" data-roll>Reviews</a></li>
                             <!-- hidden for now: <li><a href="../pricing" data-roll>Pricing</a></li> -->
             </ul>
           </div>

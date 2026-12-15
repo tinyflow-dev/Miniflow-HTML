@@ -168,8 +168,9 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 .nav__center > li:nth-child(4) { --i: 3; }
 
 /* Resources dropdown -------------------------------------------------------
-   The link goes to the Resources page; the menu opens on hover (mouse), or
-   with the chevron button (keyboard and touch), handled by js/nav-menu.js. */
+   "Resources" is a button that only opens the menu: on hover (mouse), or on
+   click, tap or Enter, handled by js/nav-menu.js. (home-new still has the
+   older version: a link to the Resources page plus a chevron button.) */
 .nav__item--menu {
   position: relative;
   display: flex;
@@ -204,12 +205,35 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 
 .nav__menu-btn:is(:hover, :focus-visible) { color: var(--color-ink); }
 
+/* "Resources" button: looks like the links beside it */
+.nav__item--menu > .nav__trigger {
+  gap: 6px;
+  padding-right: var(--space-4);
+  border: 0;
+  background: none;
+  font-family: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.nav__chevron {
+  display: inline-grid;
+  color: var(--color-gray-500);
+}
+
+.nav__chevron svg {
+  width: 12px;
+  height: 12px;
+  transition: transform var(--duration-fast) ease;
+}
+
 .nav__menu {
   position: absolute;
   top: 100%;
   left: 50%;
   z-index: 10;
-  width: 320px;
+  width: min(320px, calc(100vw - 2rem));
   padding-top: var(--space-3); /* bridge so hover doesn't drop in the gap */
   opacity: 0;
   visibility: hidden;
@@ -229,7 +253,6 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   box-shadow: 0 16px 40px rgb(19 14 13 / 0.12);
 }
 
-.nav__item--menu:hover > .nav__menu,
 .nav__item--menu.is-open > .nav__menu {
   opacity: 1;
   visibility: visible;
@@ -239,11 +262,21 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 
 /* The right-hand copy sits at the edge of the screen: align its menu right */
 .nav__links .nav__menu { left: auto; right: 0; transform: translateY(6px); }
-.nav__links .nav__item--menu:hover > .nav__menu,
 .nav__links .nav__item--menu.is-open > .nav__menu { transform: none; }
 
-.nav__item--menu:hover .nav__menu-btn svg,
-.nav__item--menu.is-open .nav__menu-btn svg { transform: rotate(180deg); }
+.nav__item--menu.is-open :is(.nav__menu-btn, .nav__chevron) svg { transform: rotate(180deg); }
+
+/* Hover opens it for a mouse only: on touch, hover sticks after a tap */
+@media (hover: hover) {
+  .nav__item--menu:hover > .nav__menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0s;
+  }
+  .nav__links .nav__item--menu:hover > .nav__menu { transform: none; }
+  .nav__item--menu:hover :is(.nav__menu-btn, .nav__chevron) svg { transform: rotate(180deg); }
+}
 
 .nav__menu-link {
   display: grid;
@@ -266,7 +299,7 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   .nav__links .nav__menu,
   .nav__links .nav__item--menu:hover > .nav__menu,
   .nav__links .nav__item--menu.is-open > .nav__menu { transform: none; }
-  .nav__menu-btn svg { transition: none; }
+  .nav__menu-btn svg, .nav__chevron svg { transition: none; }
 }
 
 /* Phones: no room for centred links beside the logo and button, so the
@@ -276,9 +309,9 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   .nav__center { display: none; }
 }
 
-/* With a fourth link (Resources, home-new only) the centre links need more room */
+/* Four centred links need more room: drop Resources (also in the footer) first */
 @media (max-width: 767px) {
-  .nav__center:has(> li:nth-child(4)) { display: none; }
+  .nav__center > li:nth-child(4) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -292,6 +325,23 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   .nav__inner { height: 64px; }
   .nav .logo__word { display: none; }
   .nav__link { padding-inline: var(--space-3); }
+}
+
+/* Room for the fourth link on phones */
+@media (max-width: 599px) {
+  .nav__inner:has(.nav__links > li:nth-child(4)) .logo__word { display: none; }
+}
+
+@media (max-width: 479px) {
+  .nav__inner:has(.nav__links > li:nth-child(4)) { gap: var(--space-2); }
+  .nav__links:has(> li:nth-child(4)) { gap: 0; }
+  .nav__links:has(> li:nth-child(4)) .nav__link { padding-inline: 6px; font-size: 0.8125rem; }
+  .nav__links .nav__item--menu > .nav__trigger { gap: 3px; padding-right: 0; }
+}
+
+/* Very small phones: Reviews is one scroll away, so it gives up its place */
+@media (max-width: 359px) {
+  .nav__links:has(> li:nth-child(4)) > li:nth-child(3) { display: none; }
 }
 
 /* Title reveal (js/reveal.js) ---------------------------------------------- */

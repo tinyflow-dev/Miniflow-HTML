@@ -1,18 +1,19 @@
 /* Miniflow: Resources dropdown in the navbar
    - Mouse: the menu opens on hover (CSS).
-   - Keyboard and touch: the chevron button opens and closes it.
+   - Click, tap or Enter on the button opens and closes it.
    - Escape closes it and returns focus to the button; so does clicking
-     outside or tabbing out of the menu. */
+     outside, tabbing out or moving the mouse away. */
 (function () {
-  var items = document.querySelectorAll('.nav__links .nav__item--menu');
+  var items = document.querySelectorAll('.nav__item--menu');
   [].forEach.call(items, function (item) {
-    var btn = item.querySelector('.nav__menu-btn');
+    var btn = item.querySelector('button');
     if (!btn) return;
+    var iconOnly = btn.hasAttribute('aria-label'); // home-new: chevron without text
 
     function setOpen(open) {
       item.classList.toggle('is-open', open);
-      btn.setAttribute('aria-expanded', String(open));
-      btn.setAttribute('aria-label', open ? 'Hide resources menu' : 'Show resources menu');
+      if (btn.hasAttribute('aria-expanded')) btn.setAttribute('aria-expanded', String(open));
+      if (iconOnly) btn.setAttribute('aria-label', open ? 'Hide resources menu' : 'Show resources menu');
     }
 
     btn.addEventListener('click', function () {
@@ -27,7 +28,12 @@
     });
 
     item.addEventListener('focusout', function (e) {
-      if (!item.contains(e.relatedTarget)) setOpen(false);
+      // no relatedTarget: a click or tap (Safari doesn't focus links), handled below
+      if (e.relatedTarget && !item.contains(e.relatedTarget)) setOpen(false);
+    });
+
+    item.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse') setOpen(false);
     });
 
     document.addEventListener('click', function (e) {

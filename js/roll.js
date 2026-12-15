@@ -5,7 +5,8 @@
      - its label is split into one span per letter (--i = index, --n = count),
        so each letter rolls up on hover and a copy rolls in from below;
      - any icon directly inside it is doubled, so the current icon slides out
-       while the copy slides in ([data-swap="diagonal"] moves it up-right).
+       while the copy slides in ([data-swap="diagonal"] moves it up-right,
+       [data-swap="up"] straight up).
    The label is the first non-empty text node, or an element marked
    [data-roll-label]. The logo wordmark (.logo__word) is split the same way.
 
@@ -53,10 +54,10 @@
   }
 
   /** Double an icon so one copy can slide out while the other slides in. */
-  function swapIcon(svg, diagonal) {
+  function swapIcon(svg, direction) {
     var box = svg.getBoundingClientRect();
     var swap = document.createElement('span');
-    swap.className = 'swap' + (diagonal ? ' swap--diagonal' : '');
+    swap.className = 'swap' + (direction ? ' swap--' + direction : '');
     swap.setAttribute('aria-hidden', 'true');
     swap.style.width = box.width + 'px';
     swap.style.height = box.height + 'px';
@@ -95,7 +96,7 @@
     // Icons (not the logo mark, which has its own animation)
     Array.from(el.children).forEach(function (child) {
       if (child.tagName.toLowerCase() === 'svg' && !child.classList.contains('logo__mark')) {
-        swapIcon(child, el.dataset.swap === 'diagonal');
+        swapIcon(child, el.dataset.swap);
       }
     });
   });

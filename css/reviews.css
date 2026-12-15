@@ -45,6 +45,18 @@ li:nth-child(3n) > .story .story__client { --_panel: var(--color-cream); }
 
 .story__logo { width: auto; height: 28px; align-self: flex-start; }
 
+/* For a client whose logo is only a symbol: the name sits beside it */
+.story__brand {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+}
+.story__brand .story__logo { align-self: center; }
+
 .story__person {
   display: flex;
   align-items: center;
@@ -97,10 +109,14 @@ li:nth-child(3n) > .story .story__client { --_panel: var(--color-cream); }
     border-top: 1px solid var(--color-light-green);
   }
   .story__logo { order: 1; align-self: center; height: 24px; }
+  .story__brand { order: 1; align-self: center; font-size: 18px; }
+  .story__brand .story__logo { order: 0; }
 }
 
 @media (max-width: 479px) {
   .story__body { gap: var(--space-6); padding: var(--space-7) var(--space-6); }
   .story__client { flex-direction: column; align-items: flex-start; padding: var(--space-6); }
   .story__logo { order: 0; align-self: flex-start; }
+  .story__brand { order: 0; align-self: flex-start; }
+  .story__brand .story__logo { align-self: center; }
 }

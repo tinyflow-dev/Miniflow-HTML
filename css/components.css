@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Miniflow: Components page (components.html)
+   Only the page around the previews. Each preview loads its own styles.
+   ========================================================================== */
+
+.cmp-wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* Sticky bar: jump links and preview size */
+.cmp-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: var(--space-3) var(--section-inline);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-light);
+}
+
+.cmp-bar__inner,
+.cmp-bar nav,
+.cmp-bar__sizes { display: flex; align-items: center; gap: var(--space-3); }
+.cmp-bar__inner { flex-wrap: wrap; justify-content: space-between; }
+.cmp-bar nav { gap: var(--space-6); }
+
+.cmp-bar a { font-size: var(--text-body-2); font-weight: 600; }
+.cmp-bar a:hover { color: var(--color-primary-strong); }
+.cmp-bar a span { color: var(--color-gray-500); font-weight: 400; }
+
+.cmp-bar button {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-body-1);
+  cursor: pointer;
+}
+
+.cmp-bar button[aria-pressed="true"] {
+  border-color: var(--color-primary-strong);
+  background: var(--color-primary-strong);
+  color: var(--color-white);
+}
+
+/* The two lists */
+.cmp-part { padding: var(--space-12) var(--section-inline); scroll-margin-top: 40px; }
+.cmp-part + .cmp-part { border-top: 1px solid var(--color-border); background: var(--color-surface-gray); }
+.cmp-part__title { margin: 0 0 var(--space-3); }
+.cmp-part__count { color: var(--color-gray-500); }
+.cmp-part__text { margin: 0; color: var(--color-gray-700); }
+.cmp-part__sub { margin: var(--space-10) 0 var(--space-5); font-size: var(--text-title-1); font-weight: 600; }
+
+.cmp-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-body-2);
+}
+
+.cmp-index a { color: var(--color-primary-strong); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* One component */
+.cmp { margin-bottom: var(--space-10); scroll-margin-top: 72px; }
+
+.cmp__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.cmp__name { margin: 0; font-size: var(--text-title-1); font-weight: 600; }
+
+.cmp__status {
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-body-5);
+  font-weight: 600;
+}
+
+.cmp__status--used { background: var(--color-mint); color: var(--color-dark-green); }
+.cmp__status--unused { border: 1px solid var(--color-gray-500); color: var(--color-gray-700); }
+
+.cmp__class { color: var(--color-gray-700); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--text-body-5); }
+
+.cmp__text,
+.cmp__where { flex-basis: 100%; margin: 0; font-size: var(--text-body-2); line-height: 1.5; }
+.cmp__where { color: var(--color-gray-700); }
+.cmp__where a { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Preview: the frame keeps its real width and is scaled down to fit */
+.cmp__stage {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-light);
+}
+
+.cmp__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 320px;
+  border: 0;
+  transform-origin: 0 0;
+}

@@ -417,6 +417,7 @@ main:focus { outline: none; }
 
 .swap > .swap__icon--next { left: -100%; }
 .swap--diagonal > .swap__icon--next { top: 100%; }
+.swap--up > .swap__icon--next { top: 100%; left: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .swap__icon {
@@ -430,6 +431,10 @@ main:focus { outline: none; }
 
   [data-roll]:is(:hover, :focus-visible) .swap--diagonal .swap__icon {
     transform: translate(100%, -100%);
+  }
+
+  [data-roll]:is(:hover, :focus-visible) .swap--up .swap__icon {
+    transform: translateY(-100%);
   }
 
   /* Logo: the mark tilts and lifts, the dots pop in one after another,

@@ -1,0 +1,325 @@
+#!/usr/bin/env python3
+"""Builds components.html: every component on the site, used ones first.
+
+Run from the project folder after changing the site:
+    python3 tools/build-components.py
+
+A component counts as "in use" when it is visible on at least one page in LIVE.
+When a page launches, add it to LIVE. To list a new component, add it to C.
+"""
+import glob, html, os, re, sys
+from html.parser import HTMLParser
+
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+
+# Pages visitors can reach from the menus and footer (plus the 404 page)
+LIVE = {'index': 'Homepage', 'projects': 'Projects', 'reviews': 'Reviews', 'book-a-call': 'Book a call',
+        'webflow-launch-checklist': 'Launch checklist', 'project-checklist': 'Project checklist',
+        'figma-design-requirements': 'Figma requirements', 'wordpress-to-webflow-migration': 'Migration guide',
+        'privacy-policy': 'Privacy', 'terms-of-use': 'Terms', 'cookie-policy': 'Cookies',
+        'accessibility-statement': 'Accessibility', '404': '404 page'}
+# Pages that exist but are hidden or drafts
+DRAFT = {'about': 'About', 'blog': 'Blog', 'resources': 'Resources', 'pricing': 'Pricing',
+         'home-new': 'Homepage draft (home-new)', 'oldhome': 'Old homepage', 'integrations-options': 'Integrations options',
+         'style-guide': 'Style guide',
+         'blog/how-to-brief-a-webflow-agency': 'Blog post: brief an agency',
+         'blog/webflow-seo-settings-before-launch': 'Blog post: SEO settings',
+         'blog/webflow-vs-wordpress-for-marketing-teams': 'Blog post: Webflow vs WordPress',
+         'blog/wordpress-to-webflow-migration-checklist': 'Blog post: migration checklist'}
+NAMES = {**LIVE, **DRAFT}
+POST = 'blog/wordpress-to-webflow-migration-checklist'
+VOID = {'img', 'br', 'meta', 'link', 'input', 'hr', 'source', 'base', 'col', 'embed', 'wbr'}
+
+
+class Node:
+    __slots__ = ('tag', 'cls', 'hidden', 'a', 'b', 'top')
+
+
+class Tree(HTMLParser):
+    """Flat list of elements with their position in the source."""
+    def __init__(self, src):
+        super().__init__(convert_charrefs=False)
+        self.src, self.nodes, self.stack = src, [], []
+        self.lines = [0] + [m.end() for m in re.finditer('\n', src)]
+        self.feed(src)
+
+    def pos(self):
+        l, c = self.getpos()
+        return self.lines[l - 1] + c
+
+    def add(self, tag, attrs):
+        n, at = Node(), dict(attrs)
+        n.tag, n.cls, n.a = tag, (at.get('class') or '').split(), self.pos()
+        n.b = n.a + len(self.get_starttag_text())
+        n.hidden = 'hidden' in at or any(p.hidden for p in self.stack)
+        n.top = bool(self.stack) and self.stack[-1].tag in ('main', 'body')
+        self.nodes.append(n)
+        return n
+
+    def handle_starttag(self, tag, attrs):
+        n = self.add(tag, attrs)
+        if tag not in VOID:
+            self.stack.append(n)
+
+    def handle_startendtag(self, tag, attrs):
+        self.add(tag, attrs)
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i].tag == tag:
+                self.stack[i].b = self.src.index('>', self.pos()) + 1
+                del self.stack[i:]
+                break
+
+
+PAGES = {}
+for path in sorted(glob.glob('*.html') + glob.glob('blog/*.html')):
+    key = path[:-5]
+    if key == 'components':
+        continue
+    if key not in NAMES:
+        sys.exit(f'{path} is new: add it to LIVE or DRAFT in this script.')
+    src = open(path, encoding='utf-8').read()
+    if key.startswith('blog/'):
+        src = src.replace('="../', '="')
+    PAGES[key] = Tree(src)
+
+
+def find(key, sel, has='', no='', hidden=True):
+    """Elements matching 'cls.other'. has / no: regex the element's code must / must not match."""
+    t, need = PAGES[key], sel.split('.')
+    out = []
+    for n in t.nodes:
+        if all(c in n.cls for c in need) and (hidden or not n.hidden):
+            code = t.src[n.a:n.b]
+            if (not has or re.search(has, code)) and not (no and re.search(no, code)):
+                out.append(code)
+    return out
+
+
+def first(key, sel, n=0, **k):
+    r = find(key, sel, **k)
+    if len(r) <= n:
+        sys.exit(f'"{sel}" not found on {key}')
+    return re.sub(r'^(<\w+[^>]*?)\shidden(?=[\s>])', r'\1', r[n])
+
+
+def S(name, text, sel, page, **k):
+    """A full-width section."""
+    return dict(name=name, text=text, sel=sel, page=page, kind='section', **k)
+
+
+def E(name, text, sel, page, **k):
+    """A small element, shown at its real size."""
+    return dict(name=name, text=text, sel=sel, page=page, kind='element', **k)
+
+
+CHECK = '<div class="req"><div class="req__inner container">{toc}<div class="req__groups">{x}</div></div></div>'
+LEGAL = '<div class="req"><div class="req__inner container">{toc}<div class="legal">{x}</div></div></div>'
+DARK = 'background:var(--color-dark-green)'
+FIRST_BTN = r'^<\w+[^>]*class="[^"]*btn--'
+
+C = [
+    # Sections ---------------------------------------------------------------
+    S('Navigation bar', 'Logo, links, Resources dropdown and button. Hover or click Resources to open the menu.', 'nav', 'projects', has='nav__right', min=380),
+    S('Navigation bar, logo only', 'Simple header without links, for pages with one goal.', 'nav', 'book-a-call', no='nav__right'),
+    S('Homepage hero', 'Headline and buttons over the moving wave, with the draggable project slider (desktop only).', 'hero', 'index', has='class="stairs"', js=['hero-wave']),
+    S('Page header', 'Badge, title, intro and button at the top of inner pages.', 'req-hero', 'projects', no='post-crumbs'),
+    S('Featured review', 'One highlighted quote with corner handles, under the homepage hero.', 'spotlight', 'index', pad=True),
+    S('Client logos', 'A grid of company logos.', 'brands', 'index', pad=True),
+    S('Project grid', 'Project cards with a screenshot, category and link.', 'projects', 'index'),
+    S('Reviews: one large, two small', 'The current reviews section, with a lime lead review.', 'voices', 'index'),
+    S('Reviews: full-width rows', 'One review per row, with a coloured client panel.', 'stories', 'reviews', pad=True),
+    S('Tech stack cards', 'Dark section listing the platforms you build on.', 'stack', 'index'),
+    S('Integrations, brand colours', 'Raised tool blocks with each logo in its own colour.', 'integrations.integrations--brand', 'index'),
+    S("What's included", 'Two rows of moving labels with a pause button.', 'coverage', 'index', inline='coverage__toggle'),
+    S('Contact section', 'Intro with three steps and the email card. The original closing block.', 'contact', 'index', inline='copy-email'),
+    S('Closing banner', 'Dark banner with a Book a call button. The newer closing block.', 'cta', 'pricing'),
+    S('FAQ, two columns', 'Intro on the left, questions on the right.', 'home-faq', 'projects'),
+    S('FAQ, guide page', 'Question list used on the migration guide.', 'faq', 'wordpress-to-webflow-migration'),
+    S('Booking section', 'Intro and quote beside the Calendly calendar (not loaded in this preview).', 'book', 'book-a-call'),
+    S('Checklist with side menu', 'Numbered group of checklist items, with an On this page menu. One group shown.', 'req-group', 'project-checklist', wrap=CHECK, no='lc-item'),
+    S('Tickable launch checklist', 'Checklist visitors can tick off, with a progress bar. One group shown.', 'lc-progress', 'webflow-launch-checklist', wrap=CHECK, show='req-group'),
+    S('Process steps', 'Numbered steps in a row, at the end of the guides.', 'req-steps', 'webflow-launch-checklist'),
+    S('Why migrate', 'Reasons and requirements, at the top of the migration guide.', 'mig-why', 'wordpress-to-webflow-migration'),
+    S('Text page', 'Long text with a side menu, for legal pages and articles. One part shown.', 'legal-section', 'privacy-policy', wrap=LEGAL, no='post-check'),
+    S('404 message', 'The page-not-found design.', 'nf', '404'),
+    S('Footer', 'Link columns, wordmark and legal links.', 'footer', 'index'),
+    S('Reviews: three equal cards', 'The earlier reviews design, replaced by the one with a lime lead review.', 'reviews', 'index'),
+    S('Homepage hero, earlier version', 'Squares light up on hover and click. No project slider.', 'hero', 'home-new', no='class="stairs"'),
+    S('Brands and agencies', 'Two logo groups side by side: brands and partner agencies.', 'partners', 'home-new', pad=True),
+    S('How we work', 'Process section with steps.', 'process', 'home-new', pad=True),
+    S('Figma handoff banner', 'Dark banner that sits under the projects grid.', 'figma-cta', 'home-new', wrap='<section class="projects"><div class="container">{x}</div></section>'),
+    S('Comparison table', 'Miniflow compared with the alternatives.', 'compare', 'home-new'),
+    S('Pricing plans', 'Plan cards with features and prices.', 'pricing', 'pricing'),
+    S('Contact form', 'Project enquiry form. Switched off on the site; the email card shows instead.', 'form', 'home-new', wrap='<section class="contact"><div class="container">{x}</div></section>', off=True),
+    S('Team section', 'Team member cards.', 'team', 'about'),
+    S('Blog post list', 'Post cards with a cover, date and summary.', 'blog-list', 'blog', no='blog-list--guides', pad=True),
+    S('Guide cards', 'Links to the guides and checklists.', 'blog-list.blog-list--guides', 'blog', pad=True),
+    S('Blog post header', 'Breadcrumb, title, author and date.', 'req-hero', POST, has='post-crumbs'),
+    S('Blog post cover', 'Wide image under the post header.', 'post-cover', POST),
+    S('Integrations, plain', 'Tool blocks in brand palette colours.', 'integrations', 'integrations-options', no=r'^<\w+[^>]*integrations--'),
+    S('Integrations, single colour', 'Tool blocks with one-colour logos.', 'integrations.integrations--mono', 'integrations-options'),
+    S('First homepage design', 'The whole page from before the redesign, kept for reference.', 'mf-page', 'oldhome'),
+    # Small elements ---------------------------------------------------------
+    E('Button, primary', 'Green fill. The main action on a page.', 'btn.btn--primary', 'index', no='nav__cta'),
+    E('Button, outline', 'The default button, for second actions.', 'btn', 'index', no=FIRST_BTN),
+    E('Button, lime', 'Stands out on dark green.', 'btn.btn--secondary', 'index', bg=DARK),
+    E('Button, light outline', 'Second action on dark green.', 'btn.btn--ghost-light', 'index', bg=DARK),
+    E('Badge, tint', 'Small label above section titles.', 'badge.badge--tint', 'index'),
+    E('Badge, lime', 'Section label for dark backgrounds.', 'badge.badge--lime', 'index', bg=DARK),
+    E('Badge, light', 'Category tag on project cards.', 'badge.badge--light', 'index'),
+    E('Logo', 'Logo mark with the wordmark. Hover to see it move.', 'logo', 'index'),
+    E('Email card', 'Email address with send and copy buttons.', 'mail-card', 'index', inline='copy-email'),
+    E('Table', 'Data table, used for the cookie list.', 'legal-table', 'cookie-policy', wrap='<div class="legal">{x}</div>'),
+    E('Next guide link', 'Link card to the next guide.', 'req-next', 'figma-design-requirements'),
+    E('Button, dark', 'Near-black fill.', 'btn.btn--dark', 'style-guide'),
+    E('Button, green', 'Brighter green, for dark sections.', 'btn.btn--green', 'style-guide', bg=DARK),
+    E('Button, white', 'White fill, for dark sections.', 'btn.btn--light', 'style-guide', bg=DARK),
+    E('Badge, plain', 'The basic badge without a colour style.', 'badge', 'style-guide', no=r'^<\w+[^>]*class="[^"]*badge--'),
+    E('Stat tag', 'A label with a number beside it.', 'tag', 'style-guide'),
+    E('Link chip', 'Small rounded link with an icon.', 'chip', 'style-guide'),
+    E('Card, white', 'Basic card with a footer.', 'card', 'style-guide', no=r'^<\w+[^>]*class="[^"]*card--', size=380),
+    E('Card, outlined', 'Card with a border and icon tile.', 'card.card--outline', 'style-guide', size=380),
+    E('Card, dark', 'Dark green card with the grid pattern.', 'card.card--dark', 'style-guide', size=380),
+    E('Form field', 'Text input for forms.', 'field', 'style-guide', size=380),
+    E('Article summary', 'Key points at the top of a blog post.', 'post-tldr', POST, wrap='<div class="legal">{x}</div>'),
+    E('Article image', 'Image or diagram with a caption.', 'post-figure', POST, wrap='<div class="legal">{x}</div>'),
+    E('Article checklist', 'Quick checklist at the end of a post.', 'post-check', POST, wrap='<div class="legal">{x}</div>'),
+    E('Related guides', 'Links shown after a post.', 'post-next', POST, wrap='<div class="legal">{x}</div>'),
+    E('Article side banner', 'Small Book a call card beside a post.', 'post-side-cta', POST, size=300),
+]
+
+SKIP_JS = {'local-links', 'reveal', 'nav-cta', 'post-cta', 'split'}
+
+
+def document(c):
+    """A small page holding one component, with the styles and scripts of the page it comes from."""
+    t = PAGES[c['page']]
+    k = {x: c[x] for x in ('has', 'no') if x in c}
+    x = first(c['page'], c['show']) if 'show' in c else first(c['page'], c['sel'], **k)
+    if 'pad' in c:  # sections that rely on the one above for their top space
+        x = f'<div style="padding-top:64px">{x}</div>'
+    if 'wrap' in c:
+        toc = first(c['page'], 'req__toc') if '{toc}' in c['wrap'] else ''
+        x = c['wrap'].replace('{toc}', toc).replace('{x}', x)
+    x = re.sub(r'<iframe.*?</iframe>', '<p style="display:grid;place-items:center;min-height:420px;margin:0">Calendly calendar</p>', x, flags=re.S)
+    # icons that live in a sprite elsewhere on the page
+    have = set(re.findall(r'<symbol[^>]*id="([^"]+)"', x))
+    if set(re.findall(r'<use href="#([^"]+)"', x)) - have:
+        x = ''.join(find(c['page'], 'u-sr-sprite')) + x
+    css = re.findall(r'<link rel="stylesheet" href="([^"]+)"', t.src)
+    js = [j for j in re.findall(r'<script src="js/([\w-]+)\.js"', t.src) if j not in SKIP_JS] + c.get('js', [])
+    head = ''.join(f'<link rel="stylesheet" href="{u}">' for u in css)
+    head += ''.join(f'<script src="js/{j}.js" defer></script>' for j in js)
+    if c['kind'] == 'element':
+        size = f'max-width:{c["size"]}px' if 'size' in c else ''
+        x = f'<div style="padding:32px;{c.get("bg", "background:#fff")}"><div style="{size}">{x}</div></div>'
+    if 'inline' in c:
+        x += ''.join(s for s in re.findall(r'<script>.*?</script>', t.src, re.S) if c['inline'] in s)
+    body = re.search(r'<body[^>]*>', t.src)[0]
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><base target="_blank">'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">{head}'
+            f'<style>body{{display:flow-root;margin:0;min-height:0}}</style></head>{body}{x}</body></html>')
+
+
+used, unused, covered = [], [], set()
+for c in C:
+    covered.add(c['sel'].split('.')[0])
+    k = {x: c[x] for x in ('has', 'no') if x in c}
+    c['live'] = [] if c.get('off') else [p for p in LIVE if find(p, c['sel'], hidden=False, **k)]
+    c['draft'] = [p for p in NAMES if p not in c['live'] and find(p, c['sel'], **k)]
+    c['id'] = re.sub(r'[^a-z0-9]+', '-', c['name'].lower()).strip('-')
+    (used if c['live'] else unused).append(c)
+
+# Tell the person running this about sections nobody has listed yet
+covered |= {'mf-hero', 'mf-columns', 'skip-link', 'req', 'container', 'options-intro'}
+for key, t in PAGES.items():
+    for n in t.nodes:
+        if n.top and key != 'style-guide' and n.cls and n.cls[0] not in covered and not set(n.cls) & covered and n.tag not in ('script', 'noscript', 'svg'):
+            print(f'Not listed yet: .{n.cls[0]} on {key}')
+
+esc = html.escape
+
+
+def page_links(keys):
+    return ', '.join(f'<a href="{"./" if k == "index" else k}">{esc(NAMES[k])}</a>' for k in keys)
+
+
+def card(c, is_used):
+    if is_used:
+        where = f'<p class="cmp__where"><strong>Used on {len(c["live"])} page{"s" if len(c["live"]) != 1 else ""}:</strong> {page_links(c["live"])}</p>'
+    else:
+        where = f'<p class="cmp__where"><strong>Found only on:</strong> {page_links(c["draft"])} <span>(hidden, draft or switched off)</span></p>'
+    return f'''        <article class="cmp" id="{c['id']}">
+          <div class="cmp__head">
+            <h3 class="cmp__name">{esc(c['name'])}</h3>
+            <span class="cmp__status cmp__status--{'used' if is_used else 'unused'}">{'In use' if is_used else 'Not in use'}</span>
+            <code class="cmp__class">.{c['sel'].split('.')[-1]}</code>
+            <p class="cmp__text">{esc(c['text'])}</p>
+            {where}
+          </div>
+          <div class="cmp__stage" data-kind="{c['kind']}" data-min="{c.get('min', 0)}">
+            <iframe class="cmp__frame" title="Preview: {esc(c['name'])}" data-doc="{esc(document(c))}"></iframe>
+          </div>
+        </article>
+'''
+
+
+def part(pid, title, text, items, is_used):
+    out = f'''    <section class="cmp-part" id="{pid}" aria-labelledby="{pid}-title">
+      <div class="cmp-wrap">
+        <h2 class="cmp-part__title u-h2" id="{pid}-title">{title} <span class="cmp-part__count">{len(items)}</span></h2>
+        <p class="cmp-part__text u-body-4">{text}</p>
+'''
+    for kind, label in (('section', 'Sections'), ('element', 'Small elements')):
+        group = [c for c in items if c['kind'] == kind]
+        if not group:
+            continue
+        out += f'        <h3 class="cmp-part__sub">{label} ({len(group)})</h3>\n        <ul class="cmp-index" role="list">\n'
+        out += ''.join(f'          <li><a href="#{c["id"]}">{esc(c["name"])}</a></li>\n' for c in group) + '        </ul>\n'
+        out += ''.join(card(c, is_used) for c in group)
+    return out + '      </div>\n    </section>\n'
+
+
+guide = PAGES['style-guide'].src
+head = guide[:guide.index('</head>')]
+head = re.sub(r'<title>.*?</title>', '<title>Components | Miniflow</title>', head)
+head = re.sub(r'(<meta name="description" content=")[^"]*', r'\1Every component on the Miniflow site: in use first, then not in use.', head)
+page = head + f'''  <link rel="stylesheet" href="css/components.css">
+  <script src="js/components.js" defer></script>
+</head>
+<!-- Made by tools/build-components.py. Don't edit by hand: run the script again instead. -->
+<body>
+  <header class="sg-header u-grid-bg">
+    <div class="cmp-wrap">
+      <span class="badge badge--lime">Design system</span>
+      <h1 class="sg-header__title u-display">Miniflow <em>Components</em></h1>
+      <p class="sg-header__lead u-body-4">Every component built for the site, shown live. Components in use come first, then those not in use. Colours, type and spacing are in the <a href="style-guide">style guide</a>.</p>
+    </div>
+  </header>
+
+  <div class="cmp-bar">
+    <div class="cmp-bar__inner cmp-wrap">
+      <nav aria-label="Component lists">
+        <a href="#in-use">In use <span>{len(used)}</span></a>
+        <a href="#not-in-use">Not in use <span>{len(unused)}</span></a>
+      </nav>
+      <div class="cmp-bar__sizes" role="group" aria-label="Preview size">
+        <button type="button" data-width="1440" aria-pressed="true">Desktop</button>
+        <button type="button" data-width="768" aria-pressed="false">Tablet</button>
+        <button type="button" data-width="375" aria-pressed="false">Phone</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+{part('in-use', 'In use', 'Visible on at least one page that visitors can reach.', used, True)}
+{part('not-in-use', 'Not in use', 'Built, but only on hidden pages, drafts or the style guide. Ready to use when you need them.', unused, False)}  </main>
+</body>
+</html>
+'''
+open('components.html', 'w', encoding='utf-8').write(page)
+print(f'components.html: {len(used)} in use, {len(unused)} not in use')
+for c in unused:
+    print('  not in use:', c['name'], '|', ', '.join(c['draft']))

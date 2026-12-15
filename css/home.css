@@ -2161,6 +2161,12 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 }
 
 .foot__list a { display: inline-flex; font-weight: 500; }
+
+/* LinkedIn icon after its link text, centred on the line */
+.foot__list a:has(.foot__icon) { align-items: center; gap: 7px; }
+.foot__icon { flex: none; width: 15px; height: 15px; }
+.foot__icon svg { display: block; width: 100%; height: 100%; }
+
 .foot__list--plain li { color: #6D997B; cursor: default; } /* plain text, not links: muted, 5:1 on the dark green */
 
 .foot__bottom {

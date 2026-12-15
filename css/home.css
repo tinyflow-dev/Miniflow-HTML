@@ -177,12 +177,21 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 .nav-cta-ready:not(.nav-cta-hidden) .nav { margin-bottom: 20px; }
 .nav-cta-ready:not(.nav-cta-hidden) .nav__inner { height: 52px; }
 
+/* The logo moves up 10px with the slimmer bar, so the skip link does too */
+.nav-cta-ready .skip-link {
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-cta-ready:not(.nav-cta-hidden) .skip-link { translate: 0 -10px; }
+
 @media (max-width: 479px) {
   .nav-cta-ready:not(.nav-cta-hidden) .nav__inner { height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-cta-ready .nav, .nav-cta-ready .nav__inner { transition: none; }
+  .nav-cta-ready .nav, .nav-cta-ready .nav__inner, .nav-cta-ready .skip-link { transition: none; }
 }
 
 /* Fourth nav item (Resources) rolls in after the other three */

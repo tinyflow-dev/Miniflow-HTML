@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    /* Clean URLs: show /projects instead of /projects.html in the address bar (live site only) */
+    (function (l) {
+      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) {
+        var s = document.createElement("script");
+        s.src = "js/local-links.js"; // local preview: link to the .html files
+        document.head.appendChild(s);
+        return;
+      }
+      var p = l.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+      if (p !== l.pathname) history.replaceState(null, "", p + l.search + l.hash);
+    })(location);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanity CMS development | Miniflow</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="We set up Sanity so your team can edit content in a dashboard made for them, and connect it to your Astro or Next.js website. Fixed quote before we start.">
+  <meta name="theme-color" content="#3D8956">
+
+  <link rel="canonical" href="https://miniflow.agency/sanity-cms">
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <!-- Web clip (iOS home screen) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Miniflow">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Social sharing (crawlers need absolute URLs) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Miniflow">
+  <meta property="og:url" content="https://miniflow.agency/sanity-cms">
+  <meta property="og:title" content="Sanity CMS development | Miniflow">
+  <meta property="og:description" content="We set up Sanity so your team can edit content in a dashboard made for them, and connect it to your Astro or Next.js website. Fixed quote before we start.">
+  <meta property="og:image" content="https://miniflow.agency/assets/og-image.jpg?v=3">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sanity CMS development | Miniflow">
+  <meta name="twitter:description" content="We set up Sanity so your team can edit content in a dashboard made for them, and connect it to your Astro or Next.js website. Fixed quote before we start.">
+  <meta name="twitter:image" content="https://miniflow.agency/assets/og-image.jpg?v=3">
+  <meta name="twitter:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams">
+
+  <!-- Fonts: self-hosted and preloaded so text renders in the right font straight away -->
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/P22MackinacPro-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/style-guide.css">
+  <link rel="stylesheet" href="css/home-update.css">
+  <link rel="stylesheet" href="css/figma-requirements.css">
+  <link rel="stylesheet" href="css/service-page.css">
+  <script src="js/roll.js" defer></script>
+  <script src="js/nav-menu.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/foot-edge.js" defer></script>
+  <script src="js/live-edit.js" defer></script>
+  <script>
+    /* Title reveal: hide titles before first paint (unless reduced motion);
+       show them anyway if js/reveal.js hasn't run within 3s. */
+    (function (r) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      r.classList.add("reveal-ready");
+      setTimeout(function () { if (!window.mfReveal) r.classList.remove("reveal-ready"); }, 3000);
+    })(document.documentElement);
+  </script>
+
+  <!-- Google Tag Manager (GTM-T4N3ZJG5), loaded without slowing the page:
+       the dataLayer is ready immediately, but gtm.js is only fetched once the
+       page has fully loaded and the browser is idle, or on the first click,
+       tap or key press if that comes sooner. -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    (function (w, d) {
+      var done = false;
+      var events = ["pointerdown", "keydown", "touchstart"];
+      function load() {
+        if (done) return;
+        done = true;
+        events.forEach(function (e) { w.removeEventListener(e, load); });
+        var s = d.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-T4N3ZJG5";
+        d.head.appendChild(s);
+      }
+      function whenIdle() {
+        // after the next painted frame, then when the main thread is free
+        w.requestAnimationFrame(function () {
+          w.setTimeout(function () {
+            if ("requestIdleCallback" in w) w.requestIdleCallback(load, { timeout: 3000 });
+            else w.setTimeout(load, 1500);
+          }, 0);
+        });
+      }
+      if (d.readyState === "complete") whenIdle();
+      else w.addEventListener("load", whenIdle, { once: true });
+      events.forEach(function (e) { w.addEventListener(e, load, { once: true, passive: true }); });
+    })(window, document);
+  </script>
+  <!-- End Google Tag Manager -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Sanity CMS development",
+  "serviceType": "CMS development",
+  "url": "https://miniflow.agency/sanity-cms",
+  "description": "We set up Sanity so your team can edit content in a dashboard made for them, and connect it to your Astro or Next.js website. Fixed quote before we start.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Miniflow",
+    "url": "https://miniflow.agency/"
+  }
+}
+  </script>
+</head>
+<body class="page-req page-svc">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4N3ZJG5" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <!-- Navbar =============================================================== -->
+  <header class="nav">
+    <div class="nav__inner container">
+      <a class="logo" data-roll href="./" aria-label="Miniflow home">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="7"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+        <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+      </a>
+      <!-- Centre links: a visual copy shown once the page is scrolled.
+           Hidden from screen readers and skipped by Tab; the real links are
+           in <nav> below, so assistive tech only ever meets one set. -->
+      <ul class="nav__center" aria-hidden="true">
+        <li class="nav__item--menu">
+          <button class="nav__link nav__trigger" type="button" data-roll tabindex="-1"><span data-roll-label>Services</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <div class="nav__menu">
+            <ul role="list">
+              <li><a class="nav__menu-link" href="figma-to-webflow" tabindex="-1"><span class="nav__menu-title">Figma to Webflow</span><span class="nav__menu-text">Sites your team can edit visually</span></a></li>
+              <li><a class="nav__menu-link" href="figma-to-astro" tabindex="-1"><span class="nav__menu-title">Figma to Astro</span><span class="nav__menu-text">Light, fast sites you own</span></a></li>
+              <li><a class="nav__menu-link" href="figma-to-nextjs" tabindex="-1"><span class="nav__menu-title">Figma to Next.js</span><span class="nav__menu-text">Sites with logins or live data</span></a></li>
+              <li><a class="nav__menu-link" href="sanity-cms" tabindex="-1"><span class="nav__menu-title">Sanity CMS</span><span class="nav__menu-text">Easy editing for custom sites</span></a></li>
+              <li><a class="nav__menu-link" href="./#services" tabindex="-1"><span class="nav__menu-title">All services</span><span class="nav__menu-text">Everything we build</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a class="nav__link" data-roll href="projects" tabindex="-1">Projects</a></li>
+        <li><a class="nav__link" data-roll href="reviews" tabindex="-1">Reviews</a></li>
+        <li class="nav__item--menu">
+          <button class="nav__link nav__trigger" type="button" data-roll tabindex="-1"><span data-roll-label>Resources</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <div class="nav__menu">
+            <ul role="list">
+              <li><a class="nav__menu-link" href="webflow-launch-checklist" tabindex="-1"><span class="nav__menu-title">Webflow launch checklist</span><span class="nav__menu-text">83 checks before you go live</span></a></li>
+              <li><a class="nav__menu-link" href="project-checklist" tabindex="-1"><span class="nav__menu-title">Project checklist</span><span class="nav__menu-text">What we need before we start</span></a></li>
+              <li><a class="nav__menu-link" href="figma-design-requirements" tabindex="-1"><span class="nav__menu-title">Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li>
+              <li><a class="nav__menu-link" href="wordpress-to-webflow-migration" tabindex="-1"><span class="nav__menu-title">WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+      <nav class="nav__right" aria-label="Main">
+        <ul class="nav__links">
+          <li class="nav__item--menu">
+            <button class="nav__link nav__trigger" type="button" data-roll aria-expanded="false" aria-controls="services-menu"><span data-roll-label>Services</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <div class="nav__menu" id="services-menu">
+              <ul role="list">
+                <li><a class="nav__menu-link" href="figma-to-webflow"><span class="nav__menu-title">Figma to Webflow</span><span class="nav__menu-text">Sites your team can edit visually</span></a></li>
+                <li><a class="nav__menu-link" href="figma-to-astro"><span class="nav__menu-title">Figma to Astro</span><span class="nav__menu-text">Light, fast sites you own</span></a></li>
+                <li><a class="nav__menu-link" href="figma-to-nextjs"><span class="nav__menu-title">Figma to Next.js</span><span class="nav__menu-text">Sites with logins or live data</span></a></li>
+                <li><a class="nav__menu-link" href="sanity-cms"><span class="nav__menu-title">Sanity CMS</span><span class="nav__menu-text">Easy editing for custom sites</span></a></li>
+                <li><a class="nav__menu-link" href="./#services"><span class="nav__menu-title">All services</span><span class="nav__menu-text">Everything we build</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a class="nav__link" data-roll href="projects">Projects</a></li>
+          <li><a class="nav__link" data-roll href="reviews">Reviews</a></li>
+          <li class="nav__item--menu">
+            <button class="nav__link nav__trigger" type="button" data-roll aria-expanded="false" aria-controls="resources-menu"><span data-roll-label>Resources</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <div class="nav__menu" id="resources-menu">
+              <ul role="list">
+                <li><a class="nav__menu-link" href="webflow-launch-checklist"><span class="nav__menu-title">Webflow launch checklist</span><span class="nav__menu-text">83 checks before you go live</span></a></li>
+                <li><a class="nav__menu-link" href="project-checklist"><span class="nav__menu-title">Project checklist</span><span class="nav__menu-text">What we need before we start</span></a></li>
+                <li><a class="nav__menu-link" href="figma-design-requirements"><span class="nav__menu-title">Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li>
+                <li><a class="nav__menu-link" href="wordpress-to-webflow-migration"><span class="nav__menu-title">WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="btn btn--primary nav__cta" data-roll href="book-a-call">Book a call
+          <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- Header =========================================================== -->
+    <header class="req-hero svc-hero">
+      <div class="container">
+        <div class="svc-hero__text">
+          <span class="badge badge--tint">CMS development</span>
+          <h1 class="svc-hero__title u-h1" data-reveal>Sanity CMS development</h1>
+          <p class="req-hero__lead u-body-4">We set up Sanity so your team can edit content in a dashboard made for them, and connect it to your Astro or Next.js website.</p>
+          <div class="req-hero__actions">
+            <a class="btn btn--primary" data-roll href="book-a-call">Book a call
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+            <a class="btn" data-roll href="#compare">Compare with Webflow</a>
+          </div>
+        </div>
+        <div class="studio" data-tag="guide">
+          <div class="studio__stage">
+            <div class="studio__editor">
+              <p class="studio__bar">Edit in Sanity</p>
+              <div class="studio__form">
+                <label class="studio__label" for="studio-headline">Headline</label>
+                <textarea class="studio__input" id="studio-headline" rows="3" maxlength="60" spellcheck="false" autocomplete="off">How to plan a website launch</textarea>
+                <fieldset class="studio__group">
+                  <legend class="studio__label">Category</legend>
+                  <label class="studio__option"><input type="radio" name="studio-tag" value="Guide" checked><span>Guide</span></label>
+                  <label class="studio__option"><input type="radio" name="studio-tag" value="News"><span>News</span></label>
+                  <label class="studio__option"><input type="radio" name="studio-tag" value="Story"><span>Story</span></label>
+                </fieldset>
+              </div>
+            </div>
+            <div class="studio__site">
+              <p class="studio__bar">Live on your website</p>
+              <div class="studio__page">
+                <span class="studio__photo" aria-hidden="true"></span>
+                <span class="studio__tag">Guide</span>
+                <p class="studio__headline">How to plan a website launch</p>
+                <span class="studio__lines" aria-hidden="true"><i></i><i></i><i></i></span>
+              </div>
+            </div>
+          </div>
+          <p class="studio__note">Try it: change the headline or category and watch the page update.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- What we set up =================================================== -->
+    <section class="svc-map u-grid-bg" aria-labelledby="map-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <h2 class="section-head__title u-h2" id="map-title" data-reveal>An editor built around your content.</h2>
+            <p class="section-head__lead u-body-4">Sanity starts as a blank dashboard. We shape it to match what you publish.</p>
+          </div>
+        </div>
+        <table class="svc-map__table">
+          <thead><tr><th scope="col">What you publish</th><th scope="col">What we set up</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Blog posts and guides</th><td>Clear fields for the title, author, images and SEO</td></tr>
+            <tr><th scope="row">Landing pages</th><td>Ready-made blocks your team can add, remove and reorder</td></tr>
+            <tr><th scope="row">Case studies, people and services</th><td>Linked content, so one edit updates every page that uses it</td></tr>
+            <tr><th scope="row">Checking before you publish</th><td>A live preview of the page beside the editor</td></tr>
+            <tr><th scope="row">More than one language</th><td>Each translation kept next to the original</td></tr>
+            <tr><th scope="row">More than one website or app</th><td>One place to edit, with the content sent to each of them</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Webflow CMS or Sanity ============================================ -->
+    <section class="svc-vs" id="compare" aria-labelledby="vs-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge badge--tint">CMS comparison</span>
+            <h2 class="section-head__title u-h2" id="vs-title" data-reveal>Webflow CMS or Sanity?</h2>
+            <p class="section-head__lead u-body-4">Both let your team publish without code. The right one depends on where your content needs to go.</p>
+          </div>
+        </div>
+        <table class="svc-vs__table" role="table">
+          <thead role="rowgroup"><tr role="row">
+            <td role="cell"></td>
+            <th scope="col" role="columnheader"><span class="svc-vs__brand"><img src="assets/stack/webflow.png" alt="" width="32" height="32" loading="lazy">Webflow CMS</span></th>
+            <th scope="col" role="columnheader" class="svc-vs__on"><span class="svc-vs__brand"><img src="assets/stack/sanity.png" alt="" width="32" height="32" loading="lazy">Sanity</span></th>
+          </tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader">Best for</th><td role="cell">Marketing websites run by a small team</td><td role="cell" class="svc-vs__on">Larger content libraries, or content used in several places</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Where you edit</th><td role="cell">On the page itself, or in a simple list</td><td role="cell" class="svc-vs__on">In an editing dashboard, with a live preview beside it</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Website and hosting</th><td role="cell">Included, all in one place</td><td role="cell" class="svc-vs__on">Built separately, for example in Astro or Next.js</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Layout changes</th><td role="cell">Your team can make them visually</td><td role="cell" class="svc-vs__on">Usually need a developer</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Content structure</th><td role="cell">Ready-made field types, quick to set up</td><td role="cell" class="svc-vs__on">Any structure you need, set up by a developer</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Using content elsewhere</th><td role="cell">Possible through an API</td><td role="cell" class="svc-vs__on">What it’s built for: one source for websites, apps and more</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Running costs</th><td role="cell">Part of your Webflow plan</td><td role="cell" class="svc-vs__on">A Sanity plan plus website hosting. Sanity has a free plan to start with</td></tr>
+          </tbody>
+        </table>
+        <div class="svc-vs__answer">
+          <p><strong>Choose Webflow CMS</strong> if your website is the only place your content appears and your team wants to change pages visually.</p>
+          <p><strong>Choose Sanity</strong> if the same content feeds several sites or apps, or needs a structure of its own.</p>
+        </div>
+        <p class="svc-vs__more"><a href="figma-to-webflow">See Figma to Webflow development</a></p>
+      </div>
+    </section>
+
+    <!-- Process ========================================================== -->
+    <section class="req-steps svc-steps" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge badge--tint">How it works</span>
+            <h2 class="section-head__title u-h2" id="steps-title" data-reveal>From content plan to first post.</h2>
+            <p class="section-head__lead u-body-4">Your editors see the dashboard early, so it fits how they work.</p>
+          </div>
+        </div>
+        <ol class="req-steps__list" role="list">
+          <li class="req-step"><span class="req-step__num">1</span><h3 class="req-step__title">Review your content</h3><p class="req-step__text">We look at what you publish, who edits it and where it needs to appear.</p></li>
+          <li class="req-step"><span class="req-step__num">2</span><h3 class="req-step__title">Agree the structure</h3><p class="req-step__text">We map out each content type, then give you a timeline and a fixed quote.</p></li>
+          <li class="req-step"><span class="req-step__num">3</span><h3 class="req-step__title">Build your dashboard</h3><p class="req-step__text">We set up the fields, blocks and help text, named the way your team talks.</p></li>
+          <li class="req-step"><span class="req-step__num">4</span><h3 class="req-step__title">Connect the website</h3><p class="req-step__text">Your Astro or Next.js site shows the content, with live preview for editors.</p></li>
+          <li class="req-step"><span class="req-step__num">5</span><h3 class="req-step__title">Move your content</h3><p class="req-step__text">We bring over your existing posts and images, and check them with you.</p></li>
+          <li class="req-step"><span class="req-step__num">6</span><h3 class="req-step__title">Train and launch</h3><p class="req-step__text">We show your team how to publish, then go live.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Client quote ===================================================== -->
+    <div class="spotlight">
+      <div class="container">
+        <figure class="spotlight__card">
+          <blockquote class="spotlight__quote">
+            <p>“Miniflow took the time to understand my industry. They knew what our visitors wanted, and they did an exceptional job to meet those needs. We’ve seen great improvements in impression and conversion after the redesign. I vouch for them!”</p>
+          </blockquote>
+          <figcaption class="spotlight__client">
+            <span class="spotlight__person">
+              <img class="spotlight__avatar" src="assets/reviews/arifur-rahaman-naim.png" alt="" width="56" height="56">
+              <span class="spotlight__meta">
+                <span class="spotlight__name">Arifur Rahaman Naim</span>
+                <span class="spotlight__role">CEO at ReviewXpo</span>
+              </span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Website options ================================================== -->
+    <section class="svc-pick" aria-labelledby="pick-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <h2 class="section-head__title u-h2" id="pick-title" data-reveal>Which website goes with Sanity?</h2>
+            <p class="section-head__lead u-body-4">Sanity stores and manages your content. We also build the site that shows it.</p>
+          </div>
+        </div>
+        <div class="svc-pick__grid">
+          <div class="svc-pick__card svc-pick__card--main">
+            <h3 class="svc-pick__name u-h3">Sanity with Astro</h3>
+            <p class="svc-pick__text">For blogs, guides and marketing sites where pages should be light and quick to load.</p>
+            <p class="svc-pick__more"><a href="figma-to-astro">See Figma to Astro</a></p>
+          </div>
+          <div class="svc-pick__card">
+            <h3 class="svc-pick__name u-h3">Sanity with Next.js</h3>
+            <p class="svc-pick__text">For sites that also need logins, live data or a connection to your own product.</p>
+            <p class="svc-pick__more"><a href="figma-to-nextjs">See Figma to Next.js</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Handover ========================================================= -->
+    <section class="svc-care svc-care--light" aria-labelledby="care-title">
+      <div class="svc-care__inner container">
+        <div class="svc-care__intro">
+          <span class="badge badge--tint">Handover</span>
+          <h2 class="svc-care__title u-h2" id="care-title" data-reveal>Your content stays yours.</h2>
+          <p class="svc-care__lead u-body-4">Your team runs it day to day, and we’re there when you need something new.</p>
+        </div>
+        <ul class="svc-care__list" role="list">
+          <li class="svc-care__item"><h3 class="svc-care__name u-h4">An account you own</h3><p class="svc-care__text">Sanity is set up in your company’s name, so the content and access always belong to you.</p></li>
+          <li class="svc-care__item"><h3 class="svc-care__name u-h4">Training for editors</h3><p class="svc-care__text">We walk your team through writing, previewing and publishing on your own site.</p></li>
+          <li class="svc-care__item"><h3 class="svc-care__name u-h4">Ongoing support</h3><p class="svc-care__text">Need a new content type or block later? We can add it through a monthly plan.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ ============================================================== -->
+    <section class="home-faq" id="faq" aria-labelledby="faq-title">
+      <div class="home-faq__inner container">
+        <div class="home-faq__intro">
+          <span class="badge badge--tint">FAQ</span>
+          <h2 class="home-faq__title u-h2" id="faq-title" data-reveal>Sanity questions.</h2>
+          <p class="home-faq__lead u-body-4">Not sure which CMS fits? Ask us on a call.</p>
+          <a class="btn btn--primary" data-roll href="book-a-call">Book a call
+            <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+        </div>
+        <div class="home-faq__list">
+          <details class="home-faq__item" name="home-faq" open>
+            <summary class="home-faq__q"><span>What is Sanity?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>Sanity is a headless CMS. That means your team writes and stores content in one dashboard, and your website or app pulls it in and displays it.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>Do we need Sanity, or is Webflow enough?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>If you have one marketing website, the Webflow CMS is often enough and quicker to set up. Sanity makes more sense when the content is complex or used in several places. <a class="process-step__link" href="#compare">See the comparison</a>.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>Can you add Sanity to our existing website?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>Usually, if the site is built in code, such as Astro or Next.js. We look at the site first and tell you what needs to change.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>Can you move our content from another CMS?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>Yes. We export your posts, images and SEO details, tidy them up and import them into Sanity. If any URLs change, we set up redirects.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>How much does Sanity itself cost?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>Sanity has a free plan, and its paid plans are charged per user. We check which plan you need before you commit to anything.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>How much does the setup cost, and how long does it take?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>It depends on how many content types you have and how much content needs moving. Tell us what you publish and we’ll reply with a plan, a timeline and a fixed quote.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact ========================================================== -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__inner container">
+        <div class="contact__intro">
+          <span class="badge badge--tint">Contact</span>
+          <h2 class="contact__title u-h2" id="contact-title" data-reveal>Let’s build your next website.</h2>
+          <p class="contact__lead u-body-4">Tell us a little about your project. We reply within <br class="contact__break">one business day.</p>
+          <ol class="contact__steps contact__steps--squares">
+            <li>We review your brief and designs</li>
+            <li>A short call to agree scope and timeline</li>
+            <li>You get a fixed quote, then we start building</li>
+          </ol>
+        </div>
+
+        <!-- Highlighted email (shown while the form is switched off) -->
+        <div class="mail-card u-grid-bg">
+          <span class="mail-card__label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Email us directly
+          </span>
+          <a class="mail-card__email" href="mailto:moshfequr@miniflow.agency?subject=New%20project%20enquiry">moshfequr@miniflow.agency</a>
+          <p class="mail-card__text">Share your designs, timeline and budget. A real person replies within one business day.</p>
+          <div class="mail-card__actions">
+            <a class="btn btn--secondary" data-roll href="mailto:moshfequr@miniflow.agency?subject=New%20project%20enquiry">Send an email
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+            <button class="btn btn--ghost-light" data-roll type="button" id="copy-email" data-email="moshfequr@miniflow.agency">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V4H4v12h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span data-roll-label>Copy email</span></button>
+            <span class="u-sr" id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Footer ============================================================= -->
+  <footer class="foot">
+    <div class="foot__edge" aria-hidden="true"></div>
+    <div class="foot__body u-grid-bg">
+      <div class="container">
+        <div class="foot__top">
+          <div class="foot__brand">
+            <a class="logo" data-roll href="./" aria-label="Miniflow home">
+              <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="7"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+              <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+            </a>
+            <p class="foot__line">Webflow, Astro and Next.js websites for marketing teams and agencies.</p>
+          </div>
+          <a class="btn btn--secondary" data-roll href="book-a-call">Book a call
+            <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+        </div>
+
+        <nav class="foot__grid" aria-label="Footer">
+          <div class="foot__cell">
+            <h2 class="foot__heading">Explore</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="./#services" data-roll>Services</a></li>
+              <li><a href="projects" data-roll>Projects</a></li>
+              <li><a href="reviews" data-roll>Reviews</a></li>
+            </ul>
+          </div>
+          <div class="foot__cell">
+            <h2 class="foot__heading">What we build</h2>
+            <ul class="foot__list foot__list--plain" role="list">
+              <li>Webflow websites</li>
+              <li>Astro websites</li>
+              <li>Next.js websites</li>
+              <li>Sanity CMS setups</li>
+              <li>Marketing integrations</li>
+            </ul>
+          </div>
+          <div class="foot__cell">
+            <h2 class="foot__heading">Resources</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="webflow-launch-checklist" data-roll>Launch checklist</a></li>
+              <li><a href="wordpress-to-webflow-migration" data-roll>Migration guide</a></li>
+              <li><a href="figma-design-requirements" data-roll>Figma requirements</a></li>
+              <li><a href="project-checklist" data-roll>Project checklist</a></li>
+            </ul>
+          </div>
+          <div class="foot__cell">
+            <h2 class="foot__heading">Get in touch</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="mailto:moshfequr@miniflow.agency" data-roll>Email us</a></li>
+              <li><a href="./#contact" data-roll>Send a brief</a></li>
+              <li><a href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" data-roll>LinkedIn<span class="u-sr"> (opens in a new tab)</span><span class="foot__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" fill="currentColor"/></svg></span></a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="foot__bottom">
+          <p class="foot__copy">© 2026 Miniflow. All rights reserved.</p>
+          <nav aria-label="Legal">
+            <ul class="foot__legal" role="list">
+              <li><a href="privacy-policy" data-roll>Privacy</a></li>
+              <li><a href="terms-of-use" data-roll>Terms</a></li>
+              <li><a href="cookie-policy" data-roll>Cookies</a></li>
+              <li><a href="accessibility-statement" data-roll>Accessibility</a></li>
+            </ul>
+          </nav>
+          <a class="foot__totop" data-roll data-swap="up" href="#main">Back to top
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Copy the email address to the clipboard
+    (function () {
+      var btn = document.getElementById('copy-email');
+      if (!btn || !navigator.clipboard) return;
+      var label = btn.querySelector('[data-roll-label]');
+      var status = document.getElementById('copy-status');
+      function setLabel(text) {
+        if (window.mfRoll) window.mfRoll.setText(label, text);
+        else label.textContent = text;
+      }
+      btn.addEventListener('click', function () {
+        navigator.clipboard.writeText(btn.dataset.email).then(function () {
+          // keep the button exactly as wide as "Copy email" while it says "Copied!"
+          if (!btn.style.width) btn.style.width = btn.getBoundingClientRect().width + 'px';
+          setLabel('Copied!');
+          status.textContent = 'Email address copied to clipboard';
+          // restart the thumbs-up blink-and-fly-away animation
+          btn.classList.remove('is-copied');
+          void btn.offsetWidth;
+          btn.classList.add('is-copied');
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            setLabel('Copy email');
+            status.textContent = '';
+            btn.classList.remove('is-copied');
+            btn.style.width = '';
+          }, 1600);
+        });
+      });
+    })();
+
+  </script>
+</body>
+</html>

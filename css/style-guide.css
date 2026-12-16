@@ -629,6 +629,8 @@ main:focus { outline: none; }
   color: var(--color-mint);
 }
 
+.sg-header__lead--line { max-width: none; } /* one line where the screen is wide enough */
+
 .sg-header__lead a {
   color: var(--color-secondary);
   text-decoration: underline;

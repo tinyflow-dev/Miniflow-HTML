@@ -1,4 +1,4 @@
-/* Miniflow: Resources dropdown in the navbar
+/* Miniflow: Services and Resources dropdowns in the navbar
    - Mouse: the menu opens on hover (CSS).
    - Click, tap or Enter on the button opens and closes it.
    - Escape closes it and returns focus to the button; so does clicking

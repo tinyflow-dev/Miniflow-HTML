@@ -46,13 +46,16 @@
   <div class="cmp-bar">
     <div class="cmp-bar__inner cmp-wrap">
       <nav aria-label="Component lists">
-        <a href="#in-use">In use <span>33</span></a>
-        <a href="#not-in-use">Not in use <span>33</span></a>
+        <a href="#in-use">In use <span>43</span></a>
+        <a href="#not-in-use">Not in use <span>34</span></a>
       </nav>
+      <div class="cmp-bar__view">
+      <button type="button" class="cmp-bar__switch" data-device role="switch" aria-checked="false">Device mockup</button>
       <div class="cmp-bar__sizes" role="group" aria-label="Preview size">
         <button type="button" data-width="1440" aria-pressed="true">Desktop</button>
         <button type="button" data-width="768" aria-pressed="false">Tablet</button>
         <button type="button" data-width="375" aria-pressed="false">Phone</button>
+      </div>
       </div>
     </div>
   </div>
@@ -60,9 +63,9 @@
   <main>
     <section class="cmp-part" id="in-use" aria-labelledby="in-use-title">
       <div class="cmp-wrap">
-        <h2 class="cmp-part__title u-h2" id="in-use-title">In use <span class="cmp-part__count">33</span></h2>
+        <h2 class="cmp-part__title u-h2" id="in-use-title">In use <span class="cmp-part__count">43</span></h2>
         <p class="cmp-part__text u-body-4">Visible on at least one page that visitors can reach.</p>
-        <h3 class="cmp-part__sub">Sections (22)</h3>
+        <h3 class="cmp-part__sub">Sections (32)</h3>
         <ul class="cmp-index" role="list">
           <li><a href="#navigation-bar">Navigation bar</a></li>
           <li><a href="#navigation-bar-logo-only">Navigation bar, logo only</a></li>
@@ -83,6 +86,16 @@
           <li><a href="#tickable-launch-checklist">Tickable launch checklist</a></li>
           <li><a href="#process-steps">Process steps</a></li>
           <li><a href="#why-migrate">Why migrate</a></li>
+          <li><a href="#service-page-header">Service page header</a></li>
+          <li><a href="#cms-page-header">CMS page header</a></li>
+          <li><a href="#figma-to-webflow-table">Figma to Webflow table</a></li>
+          <li><a href="#platform-choice">Platform choice</a></li>
+          <li><a href="#code-and-hosting">Code and hosting</a></li>
+          <li><a href="#cms-comparison">CMS comparison</a></li>
+          <li><a href="#client-story">Client story</a></li>
+          <li><a href="#inside-the-build">Inside the build</a></li>
+          <li><a href="#what-the-quote-depends-on">What the quote depends on</a></li>
+          <li><a href="#handover-list">Handover list</a></li>
           <li><a href="#text-page">Text page</a></li>
           <li><a href="#404-message">404 message</a></li>
           <li><a href="#footer">Footer</a></li>
@@ -92,8 +105,8 @@
             <h3 class="cmp__name">Navigation bar</h3>
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.nav</code>
-            <p class="cmp__text">Logo, links, Resources dropdown and button. Hover or click Resources to open the menu.</p>
-            <p class="cmp__where"><strong>Used on 12 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="privacy-policy">Privacy</a>, <a href="terms-of-use">Terms</a>, <a href="cookie-policy">Cookies</a>, <a href="accessibility-statement">Accessibility</a>, <a href="404">404 page</a></p>
+            <p class="cmp__text">Logo, links, two dropdowns and a button. Hover or click Services or Resources to open its menu.</p>
+            <p class="cmp__where"><strong>Used on 16 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="privacy-policy">Privacy</a>, <a href="terms-of-use">Terms</a>, <a href="cookie-policy">Cookies</a>, <a href="accessibility-statement">Accessibility</a>, <a href="404">404 page</a></p>
           </div>
           <div class="cmp__stage" data-kind="section" data-min="380">
             <iframe class="cmp__frame" title="Preview: Navigation bar" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/figma-requirements.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/blog.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;page-req page-legal&quot;&gt;&lt;header class=&quot;nav&quot;&gt;
@@ -106,7 +119,18 @@
            Hidden from screen readers and skipped by Tab; the real links are
            in &lt;nav&gt; below, so assistive tech only ever meets one set. --&gt;
       &lt;ul class=&quot;nav__center&quot; aria-hidden=&quot;true&quot;&gt;
-        &lt;li&gt;&lt;a class=&quot;nav__link&quot; data-roll href=&quot;./#services&quot; tabindex=&quot;-1&quot;&gt;Services&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;nav__item--menu&quot;&gt;
+          &lt;button class=&quot;nav__link nav__trigger&quot; type=&quot;button&quot; data-roll tabindex=&quot;-1&quot;&gt;&lt;span data-roll-label&gt;Services&lt;/span&gt;&lt;span class=&quot;nav__chevron&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot;&gt;&lt;path d=&quot;M4 6l4 4 4-4&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;
+          &lt;div class=&quot;nav__menu&quot;&gt;
+            &lt;ul role=&quot;list&quot;&gt;
+              &lt;li&gt;&lt;a class=&quot;nav__menu-link&quot; href=&quot;figma-to-webflow&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;nav__menu-title&quot;&gt;Figma to Webflow&lt;/span&gt;&lt;span class=&quot;nav__menu-text&quot;&gt;Sites your team can edit visually&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+              &lt;li&gt;&lt;a class=&quot;nav__menu-link&quot; href=&quot;figma-to-astro&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;nav__menu-title&quot;&gt;Figma to Astro&lt;/span&gt;&lt;span class=&quot;nav__menu-text&quot;&gt;Light, fast sites you own&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+              &lt;li&gt;&lt;a class=&quot;nav__menu-link&quot; href=&quot;figma-to-nextjs&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;nav__menu-title&quot;&gt;Figma to Next.js&lt;/span&gt;&lt;span class=&quot;nav__menu-text&quot;&gt;Sites with logins or live data&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+              &lt;li&gt;&lt;a class=&quot;nav__menu-link&quot; href=&quot;sanity-cms&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;nav__menu-title&quot;&gt;Sanity CMS&lt;/span&gt;&lt;span class=&quot;nav__menu-text&quot;&gt;Easy editing for custom sites&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+              &lt;li&gt;&lt;a class=&quot;nav__menu-link&quot; href=&quot;./#services&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;nav__menu-title&quot;&gt;All services&lt;/span&gt;&lt;span class=&quot;nav__menu-text&quot;&gt;Everything we build&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
         &lt;li&gt;&lt;a class=&quot;nav__link&quot; data-roll href=&quot;projects&quot; tabindex=&quot;-1&quot;&gt;Projects&lt;/a&gt;&lt;/li&gt;
         &lt;li&gt;&lt;a class=&quot;nav__link&quot; data-roll href=&quot;reviews&quot; tabindex=&quot;-1&quot;&gt;Reviews&lt;/a&gt;&lt;/li&gt;
         &lt;li class=&quot;nav__item--menu&quot;&gt;
@@ -123,7 +147,18 @@
       &lt;/ul&gt;
       &lt;nav class=&quot;nav__right&quot; aria-label=&quot;Main&quot;&gt;
         &lt;ul class=&quot;nav__links&quot;&gt;
-          &lt;li&gt;&lt;a class=&quot;nav__link&quot; data-roll href=&quot;./#services&quot;&gt;Services&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;nav__item--menu&quot;&gt;
+            &lt;button class=&quot;nav__link nav__trigger&quot; type=&quot;button&quot; data-roll aria-expanded=&quot;false&quot; aria-controls=&quot;services-menu&quot;&gt;&lt;span data-roll-label&gt;Services&lt;/span&gt;&lt;span class=&quot;nav__chevron&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot;&gt;&lt;path d=&quot;M4 6l4 4 4-4&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;
+            &lt;div class=&quot;nav__menu&quot; id=&quot;services-menu&quot;&gt;
+              &lt;ul role=&quot;list&quot;&gt;
+                &lt;li&gt;&lt;a class=&quot;nav__menu-link&quot; href=&quot;figma-to-webflow&quot;&gt;&lt;span class=&quot;nav__menu-title&quot;&gt;Figma to Webflow&lt;/span&gt;&lt;span class=&quot;nav__menu-text&quot;&gt;Sites your team can edit visually&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a class=&quot;nav__menu-link&quot; href=&quot;figma-to-astro&quot;&gt;&lt;span class=&quot;nav__menu-title&quot;&gt;Figma to Astro&lt;/span&gt;&lt;span class=&quot;nav__menu-text&quot;&gt;Light, fast sites you own&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a class=&quot;nav__menu-link&quot; href=&quot;figma-to-nextjs&quot;&gt;&lt;span class=&quot;nav__menu-title&quot;&gt;Figma to Next.js&lt;/span&gt;&lt;span class=&quot;nav__menu-text&quot;&gt;Sites with logins or live data&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a class=&quot;nav__menu-link&quot; href=&quot;sanity-cms&quot;&gt;&lt;span class=&quot;nav__menu-title&quot;&gt;Sanity CMS&lt;/span&gt;&lt;span class=&quot;nav__menu-text&quot;&gt;Easy editing for custom sites&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a class=&quot;nav__menu-link&quot; href=&quot;./#services&quot;&gt;&lt;span class=&quot;nav__menu-title&quot;&gt;All services&lt;/span&gt;&lt;span class=&quot;nav__menu-text&quot;&gt;Everything we build&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+              &lt;/ul&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
           &lt;li&gt;&lt;a class=&quot;nav__link&quot; data-roll href=&quot;projects&quot;&gt;Projects&lt;/a&gt;&lt;/li&gt;
           &lt;li&gt;&lt;a class=&quot;nav__link&quot; data-roll href=&quot;reviews&quot;&gt;Reviews&lt;/a&gt;&lt;/li&gt;
           &lt;li class=&quot;nav__item--menu&quot;&gt;
@@ -250,7 +285,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.req-hero</code>
             <p class="cmp__text">Badge, title, intro and button at the top of inner pages.</p>
-            <p class="cmp__where"><strong>Used on 10 pages:</strong> <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="privacy-policy">Privacy</a>, <a href="terms-of-use">Terms</a>, <a href="cookie-policy">Cookies</a>, <a href="accessibility-statement">Accessibility</a></p>
+            <p class="cmp__where"><strong>Used on 14 pages:</strong> <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="privacy-policy">Privacy</a>, <a href="terms-of-use">Terms</a>, <a href="cookie-policy">Cookies</a>, <a href="accessibility-statement">Accessibility</a></p>
           </div>
           <div class="cmp__stage" data-kind="section" data-min="0">
             <iframe class="cmp__frame" title="Preview: Page header" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/figma-requirements.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/blog.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;page-req page-legal&quot;&gt;&lt;header class=&quot;req-hero post-hero projects-hero&quot;&gt;
@@ -272,7 +307,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.spotlight</code>
             <p class="cmp__text">One highlighted quote with corner handles, under the homepage hero.</p>
-            <p class="cmp__where"><strong>Used on 1 page:</strong> <a href="./">Homepage</a></p>
+            <p class="cmp__where"><strong>Used on 5 pages:</strong> <a href="./">Homepage</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a></p>
           </div>
           <div class="cmp__stage" data-kind="section" data-min="0">
             <iframe class="cmp__frame" title="Preview: Featured review" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div style=&quot;padding-top:64px&quot;&gt;&lt;div class=&quot;spotlight&quot;&gt;
@@ -327,7 +362,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.projects</code>
             <p class="cmp__text">Project cards with a screenshot, category and link.</p>
-            <p class="cmp__where"><strong>Used on 3 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a></p>
+            <p class="cmp__where"><strong>Used on 6 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a></p>
           </div>
           <div class="cmp__stage" data-kind="section" data-min="0">
             <iframe class="cmp__frame" title="Preview: Project grid" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;projects&quot; id=&quot;projects&quot; aria-labelledby=&quot;projects-title&quot;&gt;
@@ -635,24 +670,32 @@
             &lt;span class=&quot;stack-card__type&quot;&gt;Visual CMS&lt;/span&gt;
             &lt;h3 class=&quot;stack-card__title u-h4&quot;&gt;Webflow&lt;/h3&gt;
             &lt;p class=&quot;stack-card__text&quot;&gt;Marketing sites your team can edit visually, with no developer needed. Figma to Webflow, CMS setup and ongoing support.&lt;/p&gt;
+            &lt;a class=&quot;stack-card__link&quot; data-roll href=&quot;figma-to-webflow&quot;&gt;Figma to Webflow
+              &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14M13 6l6 6-6 6&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
           &lt;/article&gt;
           &lt;article class=&quot;stack-card&quot;&gt;
             &lt;img class=&quot;stack-card__logo&quot; src=&quot;assets/stack/astro.png&quot; alt=&quot;&quot; width=&quot;48&quot; height=&quot;48&quot;&gt;
             &lt;span class=&quot;stack-card__type&quot;&gt;Static framework&lt;/span&gt;
             &lt;h3 class=&quot;stack-card__title u-h4&quot;&gt;Astro&lt;/h3&gt;
             &lt;p class=&quot;stack-card__text&quot;&gt;Content-first sites that ship almost no JavaScript, for top Lighthouse scores, strong SEO and very low hosting costs.&lt;/p&gt;
+            &lt;a class=&quot;stack-card__link&quot; data-roll href=&quot;figma-to-astro&quot;&gt;Figma to Astro
+              &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14M13 6l6 6-6 6&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
           &lt;/article&gt;
           &lt;article class=&quot;stack-card&quot;&gt;
             &lt;img class=&quot;stack-card__logo&quot; src=&quot;assets/stack/next.png&quot; alt=&quot;&quot; width=&quot;48&quot; height=&quot;48&quot;&gt;
             &lt;span class=&quot;stack-card__type&quot;&gt;React framework&lt;/span&gt;
             &lt;h3 class=&quot;stack-card__title u-h4&quot;&gt;Next.js&lt;/h3&gt;
             &lt;p class=&quot;stack-card__text&quot;&gt;For sites that need more than pages: dynamic data, user accounts, integrations and app-like features.&lt;/p&gt;
+            &lt;a class=&quot;stack-card__link&quot; data-roll href=&quot;figma-to-nextjs&quot;&gt;Figma to Next.js
+              &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14M13 6l6 6-6 6&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
           &lt;/article&gt;
           &lt;article class=&quot;stack-card&quot;&gt;
             &lt;img class=&quot;stack-card__logo&quot; src=&quot;assets/stack/sanity.png&quot; alt=&quot;&quot; width=&quot;48&quot; height=&quot;48&quot;&gt;
             &lt;span class=&quot;stack-card__type&quot;&gt;Headless CMS&lt;/span&gt;
             &lt;h3 class=&quot;stack-card__title u-h4&quot;&gt;Sanity&lt;/h3&gt;
             &lt;p class=&quot;stack-card__text&quot;&gt;Structured content with live preview and custom editing workflows, paired with Astro or Next.js.&lt;/p&gt;
+            &lt;a class=&quot;stack-card__link&quot; data-roll href=&quot;sanity-cms&quot;&gt;Sanity CMS
+              &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14M13 6l6 6-6 6&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
           &lt;/article&gt;
         &lt;/div&gt;
       &lt;/div&gt;
@@ -665,7 +708,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.integrations--brand</code>
             <p class="cmp__text">Raised tool blocks with each logo in its own colour.</p>
-            <p class="cmp__where"><strong>Used on 1 page:</strong> <a href="./">Homepage</a></p>
+            <p class="cmp__where"><strong>Used on 4 pages:</strong> <a href="./">Homepage</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a></p>
           </div>
           <div class="cmp__stage" data-kind="section" data-min="0">
             <iframe class="cmp__frame" title="Preview: Integrations, brand colours" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;integrations integrations--brand&quot; aria-labelledby=&quot;integrations-title&quot;&gt;
@@ -859,7 +902,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.contact</code>
             <p class="cmp__text">Intro with three steps and the email card. The original closing block.</p>
-            <p class="cmp__where"><strong>Used on 3 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a></p>
+            <p class="cmp__where"><strong>Used on 7 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a></p>
           </div>
           <div class="cmp__stage" data-kind="section" data-min="0">
             <iframe class="cmp__frame" title="Preview: Contact section" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;contact&quot; id=&quot;contact&quot; aria-labelledby=&quot;contact-title&quot;&gt;
@@ -868,12 +911,6 @@
           &lt;span class=&quot;badge badge--tint&quot;&gt;Contact&lt;/span&gt;
           &lt;h2 class=&quot;contact__title u-h2&quot; id=&quot;contact-title&quot; data-reveal&gt;Let’s build your next website.&lt;/h2&gt;
           &lt;p class=&quot;contact__lead u-body-4&quot;&gt;Tell us a little about your project. We reply within &lt;br class=&quot;contact__break&quot;&gt;one business day.&lt;/p&gt;
-          &lt;!-- Earlier numbered version, hidden for now. Remove &quot;hidden&quot; to bring it back. --&gt;
-          &lt;ol class=&quot;contact__steps&quot; hidden&gt;
-            &lt;li&gt;We review your brief and designs&lt;/li&gt;
-            &lt;li&gt;A short call to agree scope and timeline&lt;/li&gt;
-            &lt;li&gt;You get a fixed quote, then we start building&lt;/li&gt;
-          &lt;/ol&gt;
           &lt;ol class=&quot;contact__steps contact__steps--squares&quot;&gt;
             &lt;li&gt;We review your brief and designs&lt;/li&gt;
             &lt;li&gt;A short call to agree scope and timeline&lt;/li&gt;
@@ -881,7 +918,7 @@
           &lt;/ol&gt;
         &lt;/div&gt;
 
-        &lt;!-- Highlighted email (shown while the form is switched off) --&gt;
+        &lt;!-- Highlighted email --&gt;
         &lt;div class=&quot;mail-card u-grid-bg&quot;&gt;
           &lt;span class=&quot;mail-card__label&quot;&gt;
             &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;5&quot; width=&quot;18&quot; height=&quot;14&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;/&gt;&lt;path d=&quot;M3.5 6.5l8.5 6.5 8.5-6.5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;/&gt;&lt;/svg&gt;
@@ -941,7 +978,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.home-faq</code>
             <p class="cmp__text">Intro on the left, questions on the right.</p>
-            <p class="cmp__where"><strong>Used on 2 pages:</strong> <a href="projects">Projects</a>, <a href="wordpress-to-webflow-migration">Migration guide</a></p>
+            <p class="cmp__where"><strong>Used on 6 pages:</strong> <a href="projects">Projects</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a>, <a href="wordpress-to-webflow-migration">Migration guide</a></p>
           </div>
           <div class="cmp__stage" data-kind="section" data-min="0">
             <iframe class="cmp__frame" title="Preview: FAQ, two columns" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/figma-requirements.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/blog.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;page-req page-legal&quot;&gt;&lt;section class=&quot;home-faq&quot; id=&quot;faq&quot; aria-labelledby=&quot;faq-title&quot;&gt;
@@ -1154,7 +1191,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.req-steps</code>
             <p class="cmp__text">Numbered steps in a row, at the end of the guides.</p>
-            <p class="cmp__where"><strong>Used on 4 pages:</strong> <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a></p>
+            <p class="cmp__where"><strong>Used on 8 pages:</strong> <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a></p>
           </div>
           <div class="cmp__stage" data-kind="section" data-min="0">
             <iframe class="cmp__frame" title="Preview: Process steps" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/figma-requirements.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/launch-checklist.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/launch-checklist.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/toc.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;page-req&quot;&gt;&lt;section class=&quot;req-steps&quot; aria-labelledby=&quot;timeline-title&quot;&gt;
@@ -1193,6 +1230,421 @@
           &lt;li class=&quot;req-step&quot;&gt;&lt;span class=&quot;req-step__num&quot;&gt;&lt;svg class=&quot;mark mark--yes&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 8.5l3 3 6-7&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;h3 class=&quot;req-step__title&quot;&gt;Your team can edit&lt;/h3&gt;&lt;p class=&quot;req-step__text&quot;&gt;Marketers update pages and publish posts visually, without a developer.&lt;/p&gt;&lt;/li&gt;
           &lt;li class=&quot;req-step&quot;&gt;&lt;span class=&quot;req-step__num&quot;&gt;&lt;svg class=&quot;mark mark--yes&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 8.5l3 3 6-7&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;h3 class=&quot;req-step__title&quot;&gt;Fast and secure hosting&lt;/h3&gt;&lt;p class=&quot;req-step__text&quot;&gt;Hosting, SSL, backups and a global CDN come built in.&lt;/p&gt;&lt;/li&gt;
           &lt;li class=&quot;req-step&quot;&gt;&lt;span class=&quot;req-step__num&quot;&gt;&lt;svg class=&quot;mark mark--yes&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 8.5l3 3 6-7&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;h3 class=&quot;req-step__title&quot;&gt;SEO stays in your hands&lt;/h3&gt;&lt;p class=&quot;req-step__text&quot;&gt;Clean code, editable meta data, redirects and sitemaps out of the box.&lt;/p&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+          </div>
+        </article>
+        <article class="cmp" id="service-page-header">
+          <div class="cmp__head">
+            <h3 class="cmp__name">Service page header</h3>
+            <span class="cmp__status cmp__status--used">In use</span>
+            <code class="cmp__class">.svc-hero</code>
+            <p class="cmp__text">Headline beside a Figma and Webflow picture you can drag to compare.</p>
+            <p class="cmp__where"><strong>Used on 4 pages:</strong> <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a></p>
+          </div>
+          <div class="cmp__stage" data-kind="section" data-min="0">
+            <iframe class="cmp__frame" title="Preview: Service page header" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/figma-requirements.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/service-page.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/handoff.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/handoff.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;page-req page-svc&quot;&gt;&lt;header class=&quot;req-hero svc-hero&quot;&gt;
+      &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;svc-hero__text&quot;&gt;
+          &lt;span class=&quot;badge badge--tint&quot;&gt;Webflow development&lt;/span&gt;
+          &lt;h1 class=&quot;svc-hero__title u-h1&quot; data-reveal&gt;Figma to Webflow development&lt;/h1&gt;
+          &lt;p class=&quot;req-hero__lead u-body-4&quot;&gt;Send us your Figma file. We build it as a fast Webflow website that matches your design and is easy for your team to edit.&lt;/p&gt;
+          &lt;div class=&quot;req-hero__actions&quot;&gt;
+            &lt;a class=&quot;btn btn--primary&quot; data-roll href=&quot;book-a-call&quot;&gt;Book a call
+              &lt;svg class=&quot;btn__icon&quot; viewBox=&quot;0 0 13 13&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+            &lt;a class=&quot;btn&quot; data-roll href=&quot;#work&quot;&gt;See our work&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;figure class=&quot;handoff&quot;&gt;
+          &lt;div class=&quot;handoff__stage&quot;&gt;
+            &lt;div class=&quot;handoff__side handoff__side--live&quot; aria-hidden=&quot;true&quot;&gt;
+              &lt;div class=&quot;handoff__bar&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;Live in Webflow&lt;/span&gt;&lt;/div&gt;
+              &lt;div class=&quot;handoff__page&quot;&gt;
+                &lt;p class=&quot;handoff__title&quot;&gt;Websites that don’t&lt;br&gt;just launch, they&lt;br&gt;perform.&lt;/p&gt;
+                &lt;span class=&quot;handoff__btn&quot;&gt;Book a call&lt;/span&gt;
+                &lt;div class=&quot;handoff__cards&quot;&gt;&lt;span class=&quot;handoff__card&quot;&gt;&lt;/span&gt;&lt;span class=&quot;handoff__card&quot;&gt;&lt;/span&gt;&lt;span class=&quot;handoff__card&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;handoff__side handoff__side--figma&quot; aria-hidden=&quot;true&quot;&gt;
+              &lt;div class=&quot;handoff__bar&quot;&gt;&lt;span&gt;Design in Figma&lt;/span&gt;&lt;/div&gt;
+              &lt;div class=&quot;handoff__page&quot;&gt;
+                &lt;span class=&quot;handoff__frame&quot;&gt;Homepage, 1440&lt;/span&gt;
+                &lt;p class=&quot;handoff__title&quot;&gt;Websites that don’t&lt;br&gt;just launch, they&lt;br&gt;perform.&lt;span class=&quot;handoff__select&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/p&gt;
+                &lt;span class=&quot;handoff__btn&quot;&gt;Book a call&lt;/span&gt;
+                &lt;div class=&quot;handoff__cards&quot;&gt;&lt;span class=&quot;handoff__card&quot;&gt;&lt;/span&gt;&lt;span class=&quot;handoff__card&quot;&gt;&lt;/span&gt;&lt;span class=&quot;handoff__card&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;input class=&quot;handoff__range&quot; type=&quot;range&quot; min=&quot;4&quot; max=&quot;96&quot; value=&quot;52&quot; aria-label=&quot;Compare the Figma design with the Webflow website&quot;&gt;
+            &lt;span class=&quot;handoff__line&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;handoff__handle&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M9 7l-5 5 5 5M15 7l5 5-5 5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;figcaption class=&quot;handoff__note&quot;&gt;A sample page. Drag to compare the design with the finished result.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+          </div>
+        </article>
+        <article class="cmp" id="cms-page-header">
+          <div class="cmp__head">
+            <h3 class="cmp__name">CMS page header</h3>
+            <span class="cmp__status cmp__status--used">In use</span>
+            <code class="cmp__class">.svc-hero</code>
+            <p class="cmp__text">Headline beside a small editor that updates the sample page as you type.</p>
+            <p class="cmp__where"><strong>Used on 4 pages:</strong> <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a></p>
+          </div>
+          <div class="cmp__stage" data-kind="section" data-min="0">
+            <iframe class="cmp__frame" title="Preview: CMS page header" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/figma-requirements.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/service-page.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/live-edit.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/live-edit.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;page-req page-svc&quot;&gt;&lt;header class=&quot;req-hero svc-hero&quot;&gt;
+      &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;svc-hero__text&quot;&gt;
+          &lt;span class=&quot;badge badge--tint&quot;&gt;CMS development&lt;/span&gt;
+          &lt;h1 class=&quot;svc-hero__title u-h1&quot; data-reveal&gt;Sanity CMS development&lt;/h1&gt;
+          &lt;p class=&quot;req-hero__lead u-body-4&quot;&gt;We set up Sanity so your team can edit content in a dashboard made for them, and connect it to your Astro or Next.js website.&lt;/p&gt;
+          &lt;div class=&quot;req-hero__actions&quot;&gt;
+            &lt;a class=&quot;btn btn--primary&quot; data-roll href=&quot;book-a-call&quot;&gt;Book a call
+              &lt;svg class=&quot;btn__icon&quot; viewBox=&quot;0 0 13 13&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+            &lt;a class=&quot;btn&quot; data-roll href=&quot;#compare&quot;&gt;Compare with Webflow&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;studio&quot; data-tag=&quot;guide&quot;&gt;
+          &lt;div class=&quot;studio__stage&quot;&gt;
+            &lt;div class=&quot;studio__editor&quot;&gt;
+              &lt;p class=&quot;studio__bar&quot;&gt;Edit in Sanity&lt;/p&gt;
+              &lt;div class=&quot;studio__form&quot;&gt;
+                &lt;label class=&quot;studio__label&quot; for=&quot;studio-headline&quot;&gt;Headline&lt;/label&gt;
+                &lt;textarea class=&quot;studio__input&quot; id=&quot;studio-headline&quot; rows=&quot;3&quot; maxlength=&quot;60&quot; spellcheck=&quot;false&quot; autocomplete=&quot;off&quot;&gt;How to plan a website launch&lt;/textarea&gt;
+                &lt;fieldset class=&quot;studio__group&quot;&gt;
+                  &lt;legend class=&quot;studio__label&quot;&gt;Category&lt;/legend&gt;
+                  &lt;label class=&quot;studio__option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;studio-tag&quot; value=&quot;Guide&quot; checked&gt;&lt;span&gt;Guide&lt;/span&gt;&lt;/label&gt;
+                  &lt;label class=&quot;studio__option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;studio-tag&quot; value=&quot;News&quot;&gt;&lt;span&gt;News&lt;/span&gt;&lt;/label&gt;
+                  &lt;label class=&quot;studio__option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;studio-tag&quot; value=&quot;Story&quot;&gt;&lt;span&gt;Story&lt;/span&gt;&lt;/label&gt;
+                &lt;/fieldset&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;studio__site&quot;&gt;
+              &lt;p class=&quot;studio__bar&quot;&gt;Live on your website&lt;/p&gt;
+              &lt;div class=&quot;studio__page&quot;&gt;
+                &lt;span class=&quot;studio__photo&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;studio__tag&quot;&gt;Guide&lt;/span&gt;
+                &lt;p class=&quot;studio__headline&quot;&gt;How to plan a website launch&lt;/p&gt;
+                &lt;span class=&quot;studio__lines&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;p class=&quot;studio__note&quot;&gt;Try it: change the headline or category and watch the page update.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+          </div>
+        </article>
+        <article class="cmp" id="figma-to-webflow-table">
+          <div class="cmp__head">
+            <h3 class="cmp__name">Figma to Webflow table</h3>
+            <span class="cmp__status cmp__status--used">In use</span>
+            <code class="cmp__class">.svc-map</code>
+            <p class="cmp__text">What each part of a design file becomes on the site.</p>
+            <p class="cmp__where"><strong>Used on 4 pages:</strong> <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a></p>
+          </div>
+          <div class="cmp__stage" data-kind="section" data-min="0">
+            <iframe class="cmp__frame" title="Preview: Figma to Webflow table" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/figma-requirements.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/service-page.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/handoff.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;page-req page-svc&quot;&gt;&lt;section class=&quot;svc-map u-grid-bg&quot; aria-labelledby=&quot;map-title&quot;&gt;
+      &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;section-head&quot;&gt;
+          &lt;div class=&quot;section-head__text&quot;&gt;
+            &lt;h2 class=&quot;section-head__title u-h2&quot; id=&quot;map-title&quot; data-reveal&gt;What your Figma file becomes.&lt;/h2&gt;
+            &lt;p class=&quot;section-head__lead u-body-4&quot;&gt;We rebuild the system behind your design, as well as how it looks.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;table class=&quot;svc-map__table&quot;&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;In your Figma file&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;On your Webflow site&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Desktop, tablet and mobile frames&lt;/th&gt;&lt;td&gt;Responsive pages, checked on every screen size&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Colour and text styles&lt;/th&gt;&lt;td&gt;Variables and shared classes you can change in one place&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Components and variants&lt;/th&gt;&lt;td&gt;Reusable Webflow components your team can drop into new pages&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Auto layout&lt;/th&gt;&lt;td&gt;Flexible layouts that still work when the text gets longer&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Repeated cards, articles and case studies&lt;/th&gt;&lt;td&gt;CMS collections your team fills in without touching the design&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Prototype notes&lt;/th&gt;&lt;td&gt;Animations and interactions built to match&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Images and icons&lt;/th&gt;&lt;td&gt;Compressed files with alt text&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+          </div>
+        </article>
+        <article class="cmp" id="platform-choice">
+          <div class="cmp__head">
+            <h3 class="cmp__name">Platform choice</h3>
+            <span class="cmp__status cmp__status--used">In use</span>
+            <code class="cmp__class">.svc-pick</code>
+            <p class="cmp__text">Two cards that help visitors pick between platforms.</p>
+            <p class="cmp__where"><strong>Used on 3 pages:</strong> <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a></p>
+          </div>
+          <div class="cmp__stage" data-kind="section" data-min="0">
+            <iframe class="cmp__frame" title="Preview: Platform choice" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/figma-requirements.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/service-page.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/handoff.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;page-req page-svc&quot;&gt;&lt;section class=&quot;svc-pick&quot; aria-labelledby=&quot;pick-title&quot;&gt;
+      &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;section-head&quot;&gt;
+          &lt;div class=&quot;section-head__text&quot;&gt;
+            &lt;h2 class=&quot;section-head__title u-h2&quot; id=&quot;pick-title&quot; data-reveal&gt;Astro or Webflow?&lt;/h2&gt;
+            &lt;p class=&quot;section-head__lead u-body-4&quot;&gt;We build in both, so we can recommend the one that fits your team.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;svc-pick__grid&quot;&gt;
+          &lt;div class=&quot;svc-pick__card svc-pick__card--main&quot;&gt;
+            &lt;h3 class=&quot;svc-pick__name u-h3&quot;&gt;Choose Astro if&lt;/h3&gt;
+            &lt;ul class=&quot;svc-pick__list&quot; role=&quot;list&quot;&gt;
+              &lt;li&gt;You publish a lot: blogs, docs or guides&lt;/li&gt;
+              &lt;li&gt;Page speed matters more than visual editing&lt;/li&gt;
+              &lt;li&gt;You want to own the code and choose the host&lt;/li&gt;
+              &lt;li&gt;You have a developer, or a partner like us, for layout changes&lt;/li&gt;
+            &lt;/ul&gt;
+            &lt;p class=&quot;svc-pick__more&quot;&gt;Need logins or live data? &lt;a href=&quot;figma-to-nextjs&quot;&gt;See Figma to Next.js&lt;/a&gt;&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;svc-pick__card&quot;&gt;
+            &lt;h3 class=&quot;svc-pick__name u-h3&quot;&gt;Choose Webflow if&lt;/h3&gt;
+            &lt;ul class=&quot;svc-pick__list&quot; role=&quot;list&quot;&gt;
+              &lt;li&gt;Marketers want to build new pages themselves&lt;/li&gt;
+              &lt;li&gt;Your team prefers editing on the page&lt;/li&gt;
+              &lt;li&gt;You want hosting and CMS in one place&lt;/li&gt;
+              &lt;li&gt;You don’t have a developer&lt;/li&gt;
+            &lt;/ul&gt;
+            &lt;p class=&quot;svc-pick__more&quot;&gt;&lt;a href=&quot;figma-to-webflow&quot;&gt;See Figma to Webflow development&lt;/a&gt;&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+          </div>
+        </article>
+        <article class="cmp" id="code-and-hosting">
+          <div class="cmp__head">
+            <h3 class="cmp__name">Code and hosting</h3>
+            <span class="cmp__status cmp__status--used">In use</span>
+            <code class="cmp__class">.svc-ship</code>
+            <p class="cmp__text">The path from GitHub to the live site, and the hosts to choose from.</p>
+            <p class="cmp__where"><strong>Used on 2 pages:</strong> <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a></p>
+          </div>
+          <div class="cmp__stage" data-kind="section" data-min="0">
+            <iframe class="cmp__frame" title="Preview: Code and hosting" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/figma-requirements.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/service-page.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/handoff.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;page-req page-svc&quot;&gt;&lt;section class=&quot;svc-ship u-grid-bg&quot; id=&quot;hosting&quot; aria-labelledby=&quot;ship-title&quot;&gt;
+      &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;section-head&quot;&gt;
+          &lt;div class=&quot;section-head__text&quot;&gt;
+            &lt;h2 class=&quot;section-head__title u-h2&quot; id=&quot;ship-title&quot; data-reveal&gt;From GitHub to your live site.&lt;/h2&gt;
+            &lt;p class=&quot;section-head__lead u-body-4&quot;&gt;Your Next.js site runs on tools developers know, in accounts you own.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;ol class=&quot;svc-ship__flow&quot; role=&quot;list&quot;&gt;
+          &lt;li class=&quot;svc-ship__step&quot;&gt;
+            &lt;span class=&quot;svc-ship__sign&quot;&gt;&lt;svg class=&quot;&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+            &lt;h3 class=&quot;svc-ship__title u-h4&quot;&gt;Code on GitHub&lt;/h3&gt;
+            &lt;p class=&quot;svc-ship__text&quot;&gt;Every change is saved with who made it and why, so anything can be checked or undone.&lt;/p&gt;
+          &lt;/li&gt;
+          &lt;li class=&quot;svc-ship__step&quot;&gt;
+            &lt;span class=&quot;svc-ship__sign&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 5h18v14H3zM3 9h18M6 7h.01M9 7h.01&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+            &lt;h3 class=&quot;svc-ship__title u-h4&quot;&gt;Preview link&lt;/h3&gt;
+            &lt;p class=&quot;svc-ship__text&quot;&gt;Each change gets its own test version of the site, so you can see it before visitors do.&lt;/p&gt;
+          &lt;/li&gt;
+          &lt;li class=&quot;svc-ship__step svc-ship__step--live&quot;&gt;
+            &lt;span class=&quot;svc-ship__sign&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12.5l4.5 4.5L19 7&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+            &lt;h3 class=&quot;svc-ship__title u-h4&quot;&gt;Live site&lt;/h3&gt;
+            &lt;p class=&quot;svc-ship__text&quot;&gt;Once you approve it, the site updates by itself. If something breaks, we can go back to the last version.&lt;/p&gt;
+          &lt;/li&gt;
+        &lt;/ol&gt;
+        &lt;div class=&quot;svc-ship__hosts&quot;&gt;
+          &lt;h3 class=&quot;svc-ship__label u-h4&quot;&gt;Where we host Next.js sites&lt;/h3&gt;
+          &lt;ul class=&quot;svc-ship__grid&quot; role=&quot;list&quot;&gt;
+            &lt;li class=&quot;svc-ship__host&quot;&gt;&lt;svg class=&quot;svc-ship__logo&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M24 22.525H0l12-21.05 12 21.05z&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt;&lt;h4 class=&quot;svc-ship__name&quot;&gt;Vercel&lt;/h4&gt;&lt;p class=&quot;svc-ship__text&quot;&gt;Made by the team behind Next.js, so it’s the simplest choice for most projects.&lt;/p&gt;&lt;/li&gt;
+            &lt;li class=&quot;svc-ship__host&quot;&gt;&lt;svg class=&quot;svc-ship__logo&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6.49 19.04h-.23L5.13 17.9v-.23l1.73-1.71h1.2l.15.15v1.2L6.5 19.04ZM5.13 6.31V6.1l1.13-1.13h.23L8.2 6.68v1.2l-.15.15h-1.2L5.13 6.31Zm9.96 9.09h-1.65l-.14-.13v-3.83c0-.68-.27-1.2-1.1-1.23-.42 0-.9 0-1.43.02l-.07.08v4.96l-.14.14H8.9l-.13-.14V8.73l.13-.14h3.7a2.6 2.6 0 0 1 2.61 2.6v4.08l-.13.14Zm-8.37-2.44H.14L0 12.82v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14Zm17.14 0h-6.58l-.14-.14v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14ZM11.05 6.55V1.64l.14-.14h1.65l.14.14v4.9l-.14.14h-1.65l-.14-.13Zm0 15.81v-4.9l.14-.14h1.65l.14.13v4.91l-.14.14h-1.65l-.14-.14Z&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt;&lt;h4 class=&quot;svc-ship__name&quot;&gt;Netlify&lt;/h4&gt;&lt;p class=&quot;svc-ship__text&quot;&gt;Supports Next.js, with a preview link for every change.&lt;/p&gt;&lt;/li&gt;
+            &lt;li class=&quot;svc-ship__host&quot;&gt;&lt;svg class=&quot;svc-ship__logo&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt;&lt;h4 class=&quot;svc-ship__name&quot;&gt;Cloudflare&lt;/h4&gt;&lt;p class=&quot;svc-ship__text&quot;&gt;Runs your site close to each visitor. We check that it supports your features first.&lt;/p&gt;&lt;/li&gt;
+            &lt;li class=&quot;svc-ship__host&quot;&gt;&lt;svg class=&quot;svc-ship__logo&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.383.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.695-2.994z&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt;&lt;h4 class=&quot;svc-ship__name&quot;&gt;AWS with CloudFront&lt;/h4&gt;&lt;p class=&quot;svc-ship__text&quot;&gt;For companies that keep everything in their own Amazon account.&lt;/p&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;svc-ship__note&quot;&gt;Already use &lt;svg class=&quot;svc-ship__mini&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt; GitLab or &lt;svg class=&quot;svc-ship__mini&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M.778 1.213a.768.768 0 00-.768.892l3.263 19.81c.084.5.515.868 1.022.873H19.95a.772.772 0 00.77-.646l3.27-20.03a.768.768 0 00-.768-.891zM14.52 15.53H9.522L8.17 8.466h7.561z&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt; Bitbucket? We can work there instead.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+          </div>
+        </article>
+        <article class="cmp" id="cms-comparison">
+          <div class="cmp__head">
+            <h3 class="cmp__name">CMS comparison</h3>
+            <span class="cmp__status cmp__status--used">In use</span>
+            <code class="cmp__class">.svc-vs</code>
+            <p class="cmp__text">Webflow CMS and Sanity side by side, with a short answer.</p>
+            <p class="cmp__where"><strong>Used on 2 pages:</strong> <a href="figma-to-webflow">Figma to Webflow</a>, <a href="sanity-cms">Sanity CMS</a></p>
+          </div>
+          <div class="cmp__stage" data-kind="section" data-min="0">
+            <iframe class="cmp__frame" title="Preview: CMS comparison" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/figma-requirements.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/service-page.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/live-edit.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;page-req page-svc&quot;&gt;&lt;section class=&quot;svc-vs&quot; id=&quot;compare&quot; aria-labelledby=&quot;vs-title&quot;&gt;
+      &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;section-head&quot;&gt;
+          &lt;div class=&quot;section-head__text&quot;&gt;
+            &lt;span class=&quot;badge badge--tint&quot;&gt;CMS comparison&lt;/span&gt;
+            &lt;h2 class=&quot;section-head__title u-h2&quot; id=&quot;vs-title&quot; data-reveal&gt;Webflow CMS or Sanity?&lt;/h2&gt;
+            &lt;p class=&quot;section-head__lead u-body-4&quot;&gt;Both let your team publish without code. The right one depends on where your content needs to go.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;table class=&quot;svc-vs__table&quot; role=&quot;table&quot;&gt;
+          &lt;thead role=&quot;rowgroup&quot;&gt;&lt;tr role=&quot;row&quot;&gt;
+            &lt;td role=&quot;cell&quot;&gt;&lt;/td&gt;
+            &lt;th scope=&quot;col&quot; role=&quot;columnheader&quot;&gt;&lt;span class=&quot;svc-vs__brand&quot;&gt;&lt;img src=&quot;assets/stack/webflow.png&quot; alt=&quot;&quot; width=&quot;32&quot; height=&quot;32&quot; loading=&quot;lazy&quot;&gt;Webflow CMS&lt;/span&gt;&lt;/th&gt;
+            &lt;th scope=&quot;col&quot; role=&quot;columnheader&quot; class=&quot;svc-vs__on&quot;&gt;&lt;span class=&quot;svc-vs__brand&quot;&gt;&lt;img src=&quot;assets/stack/sanity.png&quot; alt=&quot;&quot; width=&quot;32&quot; height=&quot;32&quot; loading=&quot;lazy&quot;&gt;Sanity&lt;/span&gt;&lt;/th&gt;
+          &lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody role=&quot;rowgroup&quot;&gt;
+            &lt;tr role=&quot;row&quot;&gt;&lt;th scope=&quot;row&quot; role=&quot;rowheader&quot;&gt;Best for&lt;/th&gt;&lt;td role=&quot;cell&quot;&gt;Marketing websites run by a small team&lt;/td&gt;&lt;td role=&quot;cell&quot; class=&quot;svc-vs__on&quot;&gt;Larger content libraries, or content used in several places&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr role=&quot;row&quot;&gt;&lt;th scope=&quot;row&quot; role=&quot;rowheader&quot;&gt;Where you edit&lt;/th&gt;&lt;td role=&quot;cell&quot;&gt;On the page itself, or in a simple list&lt;/td&gt;&lt;td role=&quot;cell&quot; class=&quot;svc-vs__on&quot;&gt;In an editing dashboard, with a live preview beside it&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr role=&quot;row&quot;&gt;&lt;th scope=&quot;row&quot; role=&quot;rowheader&quot;&gt;Website and hosting&lt;/th&gt;&lt;td role=&quot;cell&quot;&gt;Included, all in one place&lt;/td&gt;&lt;td role=&quot;cell&quot; class=&quot;svc-vs__on&quot;&gt;Built separately, for example in Astro or Next.js&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr role=&quot;row&quot;&gt;&lt;th scope=&quot;row&quot; role=&quot;rowheader&quot;&gt;Layout changes&lt;/th&gt;&lt;td role=&quot;cell&quot;&gt;Your team can make them visually&lt;/td&gt;&lt;td role=&quot;cell&quot; class=&quot;svc-vs__on&quot;&gt;Usually need a developer&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr role=&quot;row&quot;&gt;&lt;th scope=&quot;row&quot; role=&quot;rowheader&quot;&gt;Content structure&lt;/th&gt;&lt;td role=&quot;cell&quot;&gt;Ready-made field types, quick to set up&lt;/td&gt;&lt;td role=&quot;cell&quot; class=&quot;svc-vs__on&quot;&gt;Any structure you need, set up by a developer&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr role=&quot;row&quot;&gt;&lt;th scope=&quot;row&quot; role=&quot;rowheader&quot;&gt;Using content elsewhere&lt;/th&gt;&lt;td role=&quot;cell&quot;&gt;Possible through an API&lt;/td&gt;&lt;td role=&quot;cell&quot; class=&quot;svc-vs__on&quot;&gt;What it’s built for: one source for websites, apps and more&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr role=&quot;row&quot;&gt;&lt;th scope=&quot;row&quot; role=&quot;rowheader&quot;&gt;Running costs&lt;/th&gt;&lt;td role=&quot;cell&quot;&gt;Part of your Webflow plan&lt;/td&gt;&lt;td role=&quot;cell&quot; class=&quot;svc-vs__on&quot;&gt;A Sanity plan plus website hosting. Sanity has a free plan to start with&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;div class=&quot;svc-vs__answer&quot;&gt;
+          &lt;p&gt;&lt;strong&gt;Choose Webflow CMS&lt;/strong&gt; if your website is the only place your content appears and your team wants to change pages visually.&lt;/p&gt;
+          &lt;p&gt;&lt;strong&gt;Choose Sanity&lt;/strong&gt; if the same content feeds several sites or apps, or needs a structure of its own.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;svc-vs__more&quot;&gt;&lt;a href=&quot;figma-to-webflow&quot;&gt;See Figma to Webflow development&lt;/a&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+          </div>
+        </article>
+        <article class="cmp" id="client-story">
+          <div class="cmp__head">
+            <h3 class="cmp__name">Client story</h3>
+            <span class="cmp__status cmp__status--used">In use</span>
+            <code class="cmp__class">.svc-case</code>
+            <p class="cmp__text">A project screenshot beside the client&#x27;s review.</p>
+            <p class="cmp__where"><strong>Used on 1 page:</strong> <a href="figma-to-webflow">Figma to Webflow</a></p>
+          </div>
+          <div class="cmp__stage" data-kind="section" data-min="0">
+            <iframe class="cmp__frame" title="Preview: Client story" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/figma-requirements.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/service-page.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/handoff.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;page-req page-svc&quot;&gt;&lt;section class=&quot;svc-case&quot; aria-labelledby=&quot;case-title&quot;&gt;
+      &lt;div class=&quot;svc-case__inner container&quot;&gt;
+        &lt;div class=&quot;svc-case__shot&quot;&gt;
+          &lt;img src=&quot;assets/projects/garyvee-preview.avif&quot; alt=&quot;The GaryVee Stan Challenge landing page&quot; width=&quot;1022&quot; height=&quot;572&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
+        &lt;/div&gt;
+        &lt;figure class=&quot;svc-case__story&quot;&gt;
+          &lt;h2 class=&quot;svc-case__title u-h3&quot; id=&quot;case-title&quot; data-reveal&gt;Webflow landing pages for Stan.&lt;/h2&gt;
+          &lt;blockquote class=&quot;svc-case__quote&quot;&gt;&lt;p&gt;“I worked with Mosh at Stan when he built the Webflow landing pages for our Steven Bartlett, Gary Vee, and other brand campaigns. He was instrumental to all of it. Pages came back &lt;strong&gt;exactly how we needed them, on time, every time&lt;/strong&gt;, and his communication was honestly some of the best I’ve had with any partner.”&lt;/p&gt;&lt;/blockquote&gt;
+          &lt;figcaption class=&quot;svc-case__person&quot;&gt;
+            &lt;img src=&quot;assets/reviews/jj-bajko.png&quot; alt=&quot;&quot; width=&quot;48&quot; height=&quot;48&quot; loading=&quot;lazy&quot;&gt;
+            &lt;span&gt;&lt;strong&gt;JJ Bajko&lt;/strong&gt;Head of Growth at Stan&lt;/span&gt;
+          &lt;/figcaption&gt;
+          &lt;a class=&quot;project__link&quot; data-roll data-swap=&quot;diagonal&quot; href=&quot;https://garyvee.stan.store/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Visit the Gary Vee page
+            &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 17L17 7M9 7h8v8&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;
+            &lt;span class=&quot;u-sr&quot;&gt;(opens in a new tab)&lt;/span&gt;&lt;/a&gt;
+        &lt;/figure&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+          </div>
+        </article>
+        <article class="cmp" id="inside-the-build">
+          <div class="cmp__head">
+            <h3 class="cmp__name">Inside the build</h3>
+            <span class="cmp__status cmp__status--used">In use</span>
+            <code class="cmp__class">.svc-inside</code>
+            <p class="cmp__text">Pick a layer to see the matching part of a sample page.</p>
+            <p class="cmp__where"><strong>Used on 1 page:</strong> <a href="figma-to-webflow">Figma to Webflow</a></p>
+          </div>
+          <div class="cmp__stage" data-kind="section" data-min="0">
+            <iframe class="cmp__frame" title="Preview: Inside the build" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/figma-requirements.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/service-page.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/handoff.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;page-req page-svc&quot;&gt;&lt;section class=&quot;svc-inside&quot; aria-labelledby=&quot;inside-title&quot;&gt;
+      &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;section-head&quot;&gt;
+          &lt;div class=&quot;section-head__text&quot;&gt;
+            &lt;h2 class=&quot;section-head__title u-h2&quot; id=&quot;inside-title&quot; data-reveal&gt;Tidy on the inside too.&lt;/h2&gt;
+            &lt;p class=&quot;section-head__lead u-body-4&quot;&gt;Anyone who opens your site in Webflow should know what each part is and what happens when they change it. Pick a layer in this sample build to see how.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;build&quot;&gt;
+          &lt;div class=&quot;build__panel&quot;&gt;
+            &lt;fieldset class=&quot;build__tree&quot;&gt;
+              &lt;legend class=&quot;build__bar&quot;&gt;Layers&lt;/legend&gt;
+              &lt;label class=&quot;build__layer build__layer--nav&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;build-layer&quot; value=&quot;nav&quot; aria-describedby=&quot;build-nav&quot;&gt;&lt;span class=&quot;build__name&quot;&gt;section_header&lt;/span&gt;&lt;/label&gt;
+              &lt;label class=&quot;build__layer build__layer--title&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;build-layer&quot; value=&quot;title&quot; aria-describedby=&quot;build-title&quot; checked&gt;&lt;span class=&quot;build__name&quot;&gt;hero_title&lt;/span&gt;&lt;span class=&quot;build__kind&quot;&gt;Style: Heading 1&lt;/span&gt;&lt;/label&gt;
+              &lt;label class=&quot;build__layer build__layer--btn&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;build-layer&quot; value=&quot;btn&quot; aria-describedby=&quot;build-btn&quot;&gt;&lt;span class=&quot;build__name&quot;&gt;button&lt;/span&gt;&lt;span class=&quot;build__kind&quot;&gt;Component&lt;/span&gt;&lt;/label&gt;
+              &lt;label class=&quot;build__layer build__layer--cards&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;build-layer&quot; value=&quot;cards&quot; aria-describedby=&quot;build-cards&quot;&gt;&lt;span class=&quot;build__name&quot;&gt;work_list&lt;/span&gt;&lt;span class=&quot;build__kind&quot;&gt;CMS&lt;/span&gt;&lt;/label&gt;
+              &lt;label class=&quot;build__layer build__layer--foot&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;build-layer&quot; value=&quot;foot&quot; aria-describedby=&quot;build-foot&quot;&gt;&lt;span class=&quot;build__name&quot;&gt;section_footer&lt;/span&gt;&lt;span class=&quot;build__kind&quot;&gt;Component&lt;/span&gt;&lt;/label&gt;
+            &lt;/fieldset&gt;
+            &lt;div class=&quot;build__notes&quot;&gt;
+            &lt;p class=&quot;build__note build__note--nav&quot; id=&quot;build-nav&quot;&gt;The whole header is one section, named for what it is.&lt;/p&gt;
+            &lt;p class=&quot;build__note build__note--title&quot; id=&quot;build-title&quot;&gt;It uses the shared Heading 1 style. Change that once and every page follows.&lt;/p&gt;
+            &lt;p class=&quot;build__note build__note--btn&quot; id=&quot;build-btn&quot;&gt;Every button is the same component, so a new label or link takes seconds.&lt;/p&gt;
+            &lt;p class=&quot;build__note build__note--cards&quot; id=&quot;build-cards&quot;&gt;These cards come from the CMS. Add a case study and a new card appears.&lt;/p&gt;
+            &lt;p class=&quot;build__note build__note--foot&quot; id=&quot;build-foot&quot;&gt;One footer, used on every page. Edit it in one place.&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;build__canvas&quot; aria-hidden=&quot;true&quot;&gt;
+            &lt;div class=&quot;build__page&quot;&gt;
+              &lt;div class=&quot;build__part build__part--nav&quot;&gt;
+              &lt;div class=&quot;build__menu&quot;&gt;&lt;b&gt;&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+              &lt;div class=&quot;build__hero&quot;&gt;
+                &lt;div class=&quot;build__part build__part--title&quot;&gt;A headline your team can edit&lt;/div&gt;
+                &lt;div class=&quot;build__part build__part--btn&quot;&gt;Book a demo&lt;/div&gt;
+              &lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;build__part build__part--cards&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+              &lt;div class=&quot;build__part build__part--foot&quot;&gt;&lt;b&gt;&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+          </div>
+        </article>
+        <article class="cmp" id="what-the-quote-depends-on">
+          <div class="cmp__head">
+            <h3 class="cmp__name">What the quote depends on</h3>
+            <span class="cmp__status cmp__status--used">In use</span>
+            <code class="cmp__class">.svc-cost</code>
+            <p class="cmp__text">What changes the price, and what every quote includes.</p>
+            <p class="cmp__where"><strong>Used on 1 page:</strong> <a href="figma-to-webflow">Figma to Webflow</a></p>
+          </div>
+          <div class="cmp__stage" data-kind="section" data-min="0">
+            <iframe class="cmp__frame" title="Preview: What the quote depends on" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/figma-requirements.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/service-page.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/handoff.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;page-req page-svc&quot;&gt;&lt;section class=&quot;svc-care svc-care--light svc-cost&quot; id=&quot;cost&quot; aria-labelledby=&quot;cost-title&quot;&gt;
+      &lt;div class=&quot;svc-care__inner container&quot;&gt;
+        &lt;div class=&quot;svc-care__intro&quot;&gt;
+          &lt;h2 class=&quot;svc-care__title u-h2&quot; id=&quot;cost-title&quot; data-reveal&gt;What your quote depends on.&lt;/h2&gt;
+          &lt;p class=&quot;svc-care__lead u-body-4&quot;&gt;You agree a fixed price before we start building. These four things decide it.&lt;/p&gt;
+          &lt;div class=&quot;svc-cost__box&quot;&gt;
+            &lt;h3 class=&quot;svc-cost__label u-h4&quot;&gt;In every quote&lt;/h3&gt;
+            &lt;ul class=&quot;svc-pick__list&quot; role=&quot;list&quot;&gt;
+              &lt;li&gt;A build plan and a timeline&lt;/li&gt;
+              &lt;li&gt;Desktop, tablet and mobile layouts&lt;/li&gt;
+              &lt;li&gt;CMS setup for the content your team will edit&lt;/li&gt;
+              &lt;li&gt;A staging link to review before launch&lt;/li&gt;
+              &lt;li&gt;Our full &lt;a href=&quot;webflow-launch-checklist&quot;&gt;launch checklist&lt;/a&gt;&lt;/li&gt;
+              &lt;li&gt;Editor training and a handover guide&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+        &lt;ul class=&quot;svc-care__list&quot; role=&quot;list&quot;&gt;
+          &lt;li class=&quot;svc-care__item&quot;&gt;&lt;h3 class=&quot;svc-care__name u-h4&quot;&gt;How many different layouts&lt;/h3&gt;&lt;p class=&quot;svc-care__text&quot;&gt;Fifty blog posts that share one layout are one page to build. Five pages that all look different are five.&lt;/p&gt;&lt;/li&gt;
+          &lt;li class=&quot;svc-care__item&quot;&gt;&lt;h3 class=&quot;svc-care__name u-h4&quot;&gt;What your team will manage&lt;/h3&gt;&lt;p class=&quot;svc-care__text&quot;&gt;Each type of content, such as articles, case studies or jobs, needs its own setup in the CMS.&lt;/p&gt;&lt;/li&gt;
+          &lt;li class=&quot;svc-care__item&quot;&gt;&lt;h3 class=&quot;svc-care__name u-h4&quot;&gt;How much moves&lt;/h3&gt;&lt;p class=&quot;svc-care__text&quot;&gt;Hover effects and simple scroll reveals are quick. Custom animated sequences take longer.&lt;/p&gt;&lt;/li&gt;
+          &lt;li class=&quot;svc-care__item&quot;&gt;&lt;h3 class=&quot;svc-care__name u-h4&quot;&gt;How complete the file is&lt;/h3&gt;&lt;p class=&quot;svc-care__text&quot;&gt;Tablet and mobile designs, shared styles and final text all save time. Our &lt;a href=&quot;figma-design-requirements&quot;&gt;Figma design requirements&lt;/a&gt; show what to prepare.&lt;/p&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;a class=&quot;btn svc-cost__btn&quot; data-roll href=&quot;book-a-call&quot;&gt;Book a call
+          &lt;svg class=&quot;btn__icon&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 3l5 5-5 5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+          </div>
+        </article>
+        <article class="cmp" id="handover-list">
+          <div class="cmp__head">
+            <h3 class="cmp__name">Handover list</h3>
+            <span class="cmp__status cmp__status--used">In use</span>
+            <code class="cmp__class">.svc-care</code>
+            <p class="cmp__text">Heading on the left, what the team gets on the right.</p>
+            <p class="cmp__where"><strong>Used on 4 pages:</strong> <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a></p>
+          </div>
+          <div class="cmp__stage" data-kind="section" data-min="0">
+            <iframe class="cmp__frame" title="Preview: Handover list" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/figma-requirements.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/service-page.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/handoff.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;page-req page-svc&quot;&gt;&lt;section class=&quot;svc-care&quot; aria-labelledby=&quot;care-title&quot;&gt;
+      &lt;div class=&quot;svc-care__inner container&quot;&gt;
+        &lt;div class=&quot;svc-care__intro&quot;&gt;
+          &lt;span class=&quot;badge badge--tint&quot;&gt;Handover&lt;/span&gt;
+          &lt;h2 class=&quot;svc-care__title u-h2&quot; id=&quot;care-title&quot; data-reveal&gt;Built for your team to run.&lt;/h2&gt;
+          &lt;p class=&quot;svc-care__lead u-body-4&quot;&gt;After launch, your marketers can update the site themselves. We make sure they know how.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;ul class=&quot;svc-care__list&quot; role=&quot;list&quot;&gt;
+          &lt;li class=&quot;svc-care__item&quot;&gt;&lt;h3 class=&quot;svc-care__name u-h4&quot;&gt;Editor training&lt;/h3&gt;&lt;p class=&quot;svc-care__text&quot;&gt;Short videos show your team how to edit pages and publish posts on your own site.&lt;/p&gt;&lt;/li&gt;
+          &lt;li class=&quot;svc-care__item&quot;&gt;&lt;h3 class=&quot;svc-care__name u-h4&quot;&gt;Handover docs&lt;/h3&gt;&lt;p class=&quot;svc-care__text&quot;&gt;A written guide to the components, CMS collections and settings, so new people can pick it up.&lt;/p&gt;&lt;/li&gt;
+          &lt;li class=&quot;svc-care__item&quot;&gt;&lt;h3 class=&quot;svc-care__name u-h4&quot;&gt;Ongoing support&lt;/h3&gt;&lt;p class=&quot;svc-care__text&quot;&gt;Need new pages or changes later? We stay on hand through a monthly plan.&lt;/p&gt;&lt;/li&gt;
         &lt;/ul&gt;
       &lt;/div&gt;
     &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
@@ -1279,7 +1731,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.foot</code>
             <p class="cmp__text">Dark green, with a pixel edge and links in a framed grid.</p>
-            <p class="cmp__where"><strong>Used on 11 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="privacy-policy">Privacy</a>, <a href="terms-of-use">Terms</a>, <a href="cookie-policy">Cookies</a>, <a href="accessibility-statement">Accessibility</a></p>
+            <p class="cmp__where"><strong>Used on 15 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="privacy-policy">Privacy</a>, <a href="terms-of-use">Terms</a>, <a href="cookie-policy">Cookies</a>, <a href="accessibility-statement">Accessibility</a></p>
           </div>
           <div class="cmp__stage" data-kind="section" data-min="0">
             <iframe class="cmp__frame" title="Preview: Footer" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;footer class=&quot;foot&quot;&gt;
@@ -1374,7 +1826,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.btn--primary</code>
             <p class="cmp__text">Green fill. The main action on a page.</p>
-            <p class="cmp__where"><strong>Used on 8 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="404">404 page</a></p>
+            <p class="cmp__where"><strong>Used on 12 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="404">404 page</a></p>
           </div>
           <div class="cmp__stage" data-kind="element" data-min="0">
             <iframe class="cmp__frame" title="Preview: Button, primary" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div style=&quot;padding:32px;background:#fff&quot;&gt;&lt;div style=&quot;&quot;&gt;&lt;a class=&quot;btn btn--primary&quot; data-roll href=&quot;#contact&quot;&gt;Contact us
@@ -1387,7 +1839,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.btn</code>
             <p class="cmp__text">The default button, for second actions.</p>
-            <p class="cmp__where"><strong>Used on 7 pages:</strong> <a href="./">Homepage</a>, <a href="reviews">Reviews</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="404">404 page</a></p>
+            <p class="cmp__where"><strong>Used on 11 pages:</strong> <a href="./">Homepage</a>, <a href="reviews">Reviews</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="404">404 page</a></p>
           </div>
           <div class="cmp__stage" data-kind="element" data-min="0">
             <iframe class="cmp__frame" title="Preview: Button, outline" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div style=&quot;padding:32px;background:#fff&quot;&gt;&lt;div style=&quot;&quot;&gt;&lt;a class=&quot;btn&quot; data-roll href=&quot;#projects&quot;&gt;View projects
@@ -1400,7 +1852,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.btn--secondary</code>
             <p class="cmp__text">Stands out on dark green.</p>
-            <p class="cmp__where"><strong>Used on 11 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="privacy-policy">Privacy</a>, <a href="terms-of-use">Terms</a>, <a href="cookie-policy">Cookies</a>, <a href="accessibility-statement">Accessibility</a></p>
+            <p class="cmp__where"><strong>Used on 15 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="privacy-policy">Privacy</a>, <a href="terms-of-use">Terms</a>, <a href="cookie-policy">Cookies</a>, <a href="accessibility-statement">Accessibility</a></p>
           </div>
           <div class="cmp__stage" data-kind="element" data-min="0">
             <iframe class="cmp__frame" title="Preview: Button, lime" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div style=&quot;padding:32px;background:var(--color-dark-green)&quot;&gt;&lt;div style=&quot;&quot;&gt;&lt;a class=&quot;btn btn--secondary&quot; data-roll href=&quot;mailto:moshfequr@miniflow.agency?subject=New%20project%20enquiry&quot;&gt;Send an email
@@ -1413,7 +1865,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.btn--ghost-light</code>
             <p class="cmp__text">Second action on dark green.</p>
-            <p class="cmp__where"><strong>Used on 3 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a></p>
+            <p class="cmp__where"><strong>Used on 7 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a></p>
           </div>
           <div class="cmp__stage" data-kind="element" data-min="0">
             <iframe class="cmp__frame" title="Preview: Button, light outline" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div style=&quot;padding:32px;background:var(--color-dark-green)&quot;&gt;&lt;div style=&quot;&quot;&gt;&lt;button class=&quot;btn btn--ghost-light&quot; data-roll type=&quot;button&quot; id=&quot;copy-email&quot; data-email=&quot;moshfequr@miniflow.agency&quot;&gt;
@@ -1427,7 +1879,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.badge--tint</code>
             <p class="cmp__text">Small label above section titles.</p>
-            <p class="cmp__where"><strong>Used on 12 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="privacy-policy">Privacy</a>, <a href="terms-of-use">Terms</a>, <a href="cookie-policy">Cookies</a>, <a href="accessibility-statement">Accessibility</a>, <a href="404">404 page</a></p>
+            <p class="cmp__where"><strong>Used on 16 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="privacy-policy">Privacy</a>, <a href="terms-of-use">Terms</a>, <a href="cookie-policy">Cookies</a>, <a href="accessibility-statement">Accessibility</a>, <a href="404">404 page</a></p>
           </div>
           <div class="cmp__stage" data-kind="element" data-min="0">
             <iframe class="cmp__frame" title="Preview: Badge, tint" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div style=&quot;padding:32px;background:#fff&quot;&gt;&lt;div style=&quot;&quot;&gt;&lt;span class=&quot;badge badge--tint&quot;&gt;
@@ -1454,7 +1906,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.badge--light</code>
             <p class="cmp__text">Category tag on project cards.</p>
-            <p class="cmp__where"><strong>Used on 3 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a></p>
+            <p class="cmp__where"><strong>Used on 6 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a></p>
           </div>
           <div class="cmp__stage" data-kind="element" data-min="0">
             <iframe class="cmp__frame" title="Preview: Badge, light" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div style=&quot;padding:32px;background:#fff&quot;&gt;&lt;div style=&quot;&quot;&gt;&lt;span class=&quot;badge badge--light&quot;&gt;Podcast&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
@@ -1466,7 +1918,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.logo</code>
             <p class="cmp__text">Logo mark with the wordmark. Hover to see it move.</p>
-            <p class="cmp__where"><strong>Used on 13 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="book-a-call">Book a call</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="privacy-policy">Privacy</a>, <a href="terms-of-use">Terms</a>, <a href="cookie-policy">Cookies</a>, <a href="accessibility-statement">Accessibility</a>, <a href="404">404 page</a></p>
+            <p class="cmp__where"><strong>Used on 17 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="book-a-call">Book a call</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a>, <a href="webflow-launch-checklist">Launch checklist</a>, <a href="project-checklist">Project checklist</a>, <a href="figma-design-requirements">Figma requirements</a>, <a href="wordpress-to-webflow-migration">Migration guide</a>, <a href="privacy-policy">Privacy</a>, <a href="terms-of-use">Terms</a>, <a href="cookie-policy">Cookies</a>, <a href="accessibility-statement">Accessibility</a>, <a href="404">404 page</a></p>
           </div>
           <div class="cmp__stage" data-kind="element" data-min="0">
             <iframe class="cmp__frame" title="Preview: Logo" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div style=&quot;padding:32px;background:#fff&quot;&gt;&lt;div style=&quot;&quot;&gt;&lt;a class=&quot;logo&quot; data-roll href=&quot;./&quot; aria-label=&quot;Miniflow home&quot;&gt;
@@ -1481,7 +1933,7 @@
             <span class="cmp__status cmp__status--used">In use</span>
             <code class="cmp__class">.mail-card</code>
             <p class="cmp__text">Email address with send and copy buttons.</p>
-            <p class="cmp__where"><strong>Used on 3 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a></p>
+            <p class="cmp__where"><strong>Used on 7 pages:</strong> <a href="./">Homepage</a>, <a href="projects">Projects</a>, <a href="reviews">Reviews</a>, <a href="figma-to-webflow">Figma to Webflow</a>, <a href="figma-to-astro">Figma to Astro</a>, <a href="figma-to-nextjs">Figma to Next.js</a>, <a href="sanity-cms">Sanity CMS</a></p>
           </div>
           <div class="cmp__stage" data-kind="element" data-min="0">
             <iframe class="cmp__frame" title="Preview: Email card" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div style=&quot;padding:32px;background:#fff&quot;&gt;&lt;div style=&quot;&quot;&gt;&lt;div class=&quot;mail-card u-grid-bg&quot;&gt;
@@ -1578,9 +2030,9 @@
 
     <section class="cmp-part" id="not-in-use" aria-labelledby="not-in-use-title">
       <div class="cmp-wrap">
-        <h2 class="cmp-part__title u-h2" id="not-in-use-title">Not in use <span class="cmp-part__count">33</span></h2>
+        <h2 class="cmp-part__title u-h2" id="not-in-use-title">Not in use <span class="cmp-part__count">34</span></h2>
         <p class="cmp-part__text u-body-4">Built, but only on hidden pages, drafts or the style guide. Ready to use when you need them.</p>
-        <h3 class="cmp-part__sub">Sections (18)</h3>
+        <h3 class="cmp-part__sub">Sections (19)</h3>
         <ul class="cmp-index" role="list">
           <li><a href="#closing-banner">Closing banner</a></li>
           <li><a href="#footer-earlier-version">Footer, earlier version</a></li>
@@ -1600,6 +2052,7 @@
           <li><a href="#integrations-plain">Integrations, plain</a></li>
           <li><a href="#integrations-single-colour">Integrations, single colour</a></li>
           <li><a href="#first-homepage-design">First homepage design</a></li>
+          <li><a href="#contact-steps-numbered">Contact steps, numbered</a></li>
         </ul>
         <article class="cmp" id="closing-banner">
           <div class="cmp__head">
@@ -1640,10 +2093,10 @@
             <span class="cmp__status cmp__status--unused">Not in use</span>
             <code class="cmp__class">.footer</code>
             <p class="cmp__text">White, with link columns and an outlined wordmark.</p>
-            <p class="cmp__where"><strong>Found only on:</strong> <a href="./">Homepage</a> <span>(hidden, draft or switched off)</span></p>
+            <p class="cmp__where"><strong>Not on any page.</strong> <span>Removed from the site and kept here only</span></p>
           </div>
           <div class="cmp__stage" data-kind="section" data-min="0">
-            <iframe class="cmp__frame" title="Preview: Footer, earlier version" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;footer class=&quot;footer&quot;&gt;
+            <iframe class="cmp__frame" title="Preview: Footer, earlier version" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;footer class=&quot;footer&quot;&gt;
     &lt;div class=&quot;footer__inner container&quot;&gt;
       &lt;div class=&quot;footer__top&quot;&gt;
         &lt;div class=&quot;footer__brand&quot;&gt;
@@ -1723,10 +2176,10 @@
             <span class="cmp__status cmp__status--unused">Not in use</span>
             <code class="cmp__class">.reviews</code>
             <p class="cmp__text">The earlier reviews design, replaced by the one with a lime lead review.</p>
-            <p class="cmp__where"><strong>Found only on:</strong> <a href="./">Homepage</a> <span>(hidden, draft or switched off)</span></p>
+            <p class="cmp__where"><strong>Not on any page.</strong> <span>Removed from the site and kept here only</span></p>
           </div>
           <div class="cmp__stage" data-kind="section" data-min="0">
-            <iframe class="cmp__frame" title="Preview: Reviews: three equal cards" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-stairs.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;reviews&quot; id=&quot;reviews-old&quot; aria-labelledby=&quot;reviews-title&quot;&gt;
+            <iframe class="cmp__frame" title="Preview: Reviews: three equal cards" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;reviews&quot; id=&quot;reviews-old&quot; aria-labelledby=&quot;reviews-title&quot;&gt;
       &lt;div class=&quot;container&quot;&gt;
         &lt;div class=&quot;section-head&quot;&gt;
           &lt;div class=&quot;section-head__text&quot;&gt;
@@ -2158,11 +2611,11 @@
             <h3 class="cmp__name">Contact form</h3>
             <span class="cmp__status cmp__status--unused">Not in use</span>
             <code class="cmp__class">.form</code>
-            <p class="cmp__text">Project enquiry form. Switched off on the site; the email card shows instead.</p>
-            <p class="cmp__where"><strong>Found only on:</strong> <a href="home-new">Homepage draft (home-new)</a> <span>(hidden, draft or switched off)</span></p>
+            <p class="cmp__text">Project enquiry form. Not on any page; the email card is used instead.</p>
+            <p class="cmp__where"><strong>Not on any page.</strong> <span>Removed from the site and kept here only</span></p>
           </div>
           <div class="cmp__stage" data-kind="section" data-min="0">
-            <iframe class="cmp__frame" title="Preview: Contact form" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/foot-edge.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/defer-images.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/hero-grid.js&quot; defer&gt;&lt;/script&gt;&lt;script src=&quot;js/nav-menu.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;contact&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;form class=&quot;form&quot; id=&quot;contact-form&quot; novalidate&gt;
+            <iframe class="cmp__frame" title="Preview: Contact form" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home-update.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;contact&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;form class=&quot;form&quot; id=&quot;contact-form&quot; novalidate&gt;
           &lt;div class=&quot;form__group&quot;&gt;
             &lt;label class=&quot;form__label&quot; for=&quot;f-name&quot;&gt;Name&lt;/label&gt;
             &lt;input class=&quot;field&quot; id=&quot;f-name&quot; name=&quot;name&quot; type=&quot;text&quot; autocomplete=&quot;name&quot; placeholder=&quot;Your name&quot; required&gt;
@@ -2715,6 +3168,22 @@
   &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
           </div>
         </article>
+        <article class="cmp" id="contact-steps-numbered">
+          <div class="cmp__head">
+            <h3 class="cmp__name">Contact steps, numbered</h3>
+            <span class="cmp__status cmp__status--unused">Not in use</span>
+            <code class="cmp__class">.contact__steps</code>
+            <p class="cmp__text">The earlier steps list, replaced by the one with square bullets.</p>
+            <p class="cmp__where"><strong>Not on any page.</strong> <span>Removed from the site and kept here only</span></p>
+          </div>
+          <div class="cmp__stage" data-kind="section" data-min="0">
+            <iframe class="cmp__frame" title="Preview: Contact steps, numbered" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/home.css&quot;&gt;&lt;script src=&quot;js/roll.js&quot; defer&gt;&lt;/script&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;contact&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;ol class=&quot;contact__steps&quot;&gt;
+            &lt;li&gt;We review your brief and designs&lt;/li&gt;
+            &lt;li&gt;A short call to agree scope and timeline&lt;/li&gt;
+            &lt;li&gt;You get a fixed quote, then we start building&lt;/li&gt;
+          &lt;/ol&gt;&lt;/div&gt;&lt;/section&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+          </div>
+        </article>
         <h3 class="cmp-part__sub">Small elements (15)</h3>
         <ul class="cmp-index" role="list">
           <li><a href="#button-dark">Button, dark</a></li>
@@ -2866,7 +3335,7 @@
             <span class="cmp__status cmp__status--unused">Not in use</span>
             <code class="cmp__class">.field</code>
             <p class="cmp__text">Text input for forms.</p>
-            <p class="cmp__where"><strong>Found only on:</strong> <a href="home-new">Homepage draft (home-new)</a>, <a href="style-guide">Style guide</a> <span>(hidden, draft or switched off)</span></p>
+            <p class="cmp__where"><strong>Found only on:</strong> <a href="style-guide">Style guide</a>, <a href="archive/contact-form">Removed from the site</a> <span>(hidden, draft or switched off)</span></p>
           </div>
           <div class="cmp__stage" data-kind="element" data-min="0">
             <iframe class="cmp__frame" title="Preview: Form field" data-doc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style-guide.css&quot;&gt;&lt;style&gt;body{display:flow-root;margin:0;min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div style=&quot;padding:32px;background:#fff&quot;&gt;&lt;div style=&quot;max-width:380px&quot;&gt;&lt;input class=&quot;field&quot; id=&quot;sg-name&quot; type=&quot;text&quot; placeholder=&quot;Your name&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>

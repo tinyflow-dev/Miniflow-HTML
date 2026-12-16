@@ -14,6 +14,8 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
 # Pages visitors can reach from the menus and footer (plus the 404 page)
 LIVE = {'index': 'Homepage', 'projects': 'Projects', 'reviews': 'Reviews', 'book-a-call': 'Book a call',
+        'figma-to-webflow': 'Figma to Webflow', 'figma-to-astro': 'Figma to Astro', 'figma-to-nextjs': 'Figma to Next.js',
+        'sanity-cms': 'Sanity CMS',
         'webflow-launch-checklist': 'Launch checklist', 'project-checklist': 'Project checklist',
         'figma-design-requirements': 'Figma requirements', 'wordpress-to-webflow-migration': 'Migration guide',
         'privacy-policy': 'Privacy', 'terms-of-use': 'Terms', 'cookie-policy': 'Cookies',
@@ -27,7 +29,8 @@ DRAFT = {'about': 'About', 'blog': 'Blog', 'resources': 'Resources', 'pricing': 
          'blog/webflow-vs-wordpress-for-marketing-teams': 'Blog post: Webflow vs WordPress',
          'blog/wordpress-to-webflow-migration-checklist': 'Blog post: migration checklist'}
 # Sections taken off every page, kept only so the components page can show them
-ARCHIVE = {'archive/closing-banner': 'Removed from the site'}
+ARCHIVE = {'archive/closing-banner': 'Removed from the site', 'archive/homepage': 'Removed from the site',
+           'archive/contact-form': 'Removed from the site'}
 NAMES = {**LIVE, **DRAFT, **ARCHIVE}
 POST = 'blog/wordpress-to-webflow-migration-checklist'
 VOID = {'img', 'br', 'meta', 'link', 'input', 'hr', 'source', 'base', 'col', 'embed', 'wbr'}
@@ -125,7 +128,7 @@ FIRST_BTN = r'^<\w+[^>]*class="[^"]*btn--'
 
 C = [
     # Sections ---------------------------------------------------------------
-    S('Navigation bar', 'Logo, links, Resources dropdown and button. Hover or click Resources to open the menu.', 'nav', 'projects', has='nav__right', min=380),
+    S('Navigation bar', 'Logo, links, two dropdowns and a button. Hover or click Services or Resources to open its menu.', 'nav', 'projects', has='nav__right', min=380),
     S('Navigation bar, logo only', 'Simple header without links, for pages with one goal.', 'nav', 'book-a-call', no='nav__right'),
     S('Homepage hero', 'Headline and buttons over the moving wave, with the draggable project slider (desktop only).', 'hero', 'index', has='class="stairs"', js=['hero-wave']),
     S('Page header', 'Badge, title, intro and button at the top of inner pages.', 'req-hero', 'projects', no='post-crumbs'),
@@ -145,18 +148,28 @@ C = [
     S('Tickable launch checklist', 'Checklist visitors can tick off, with a progress bar. One group shown.', 'lc-progress', 'webflow-launch-checklist', wrap=CHECK, show='req-group'),
     S('Process steps', 'Numbered steps in a row, at the end of the guides.', 'req-steps', 'webflow-launch-checklist'),
     S('Why migrate', 'Reasons and requirements, at the top of the migration guide.', 'mig-why', 'wordpress-to-webflow-migration'),
+    S('Service page header', 'Headline beside a Figma and Webflow picture you can drag to compare.', 'svc-hero', 'figma-to-webflow', js=['handoff']),
+    S('CMS page header', 'Headline beside a small editor that updates the sample page as you type.', 'svc-hero', 'sanity-cms', js=['live-edit']),
+    S('Figma to Webflow table', 'What each part of a design file becomes on the site.', 'svc-map', 'figma-to-webflow'),
+    S('Platform choice', 'Two cards that help visitors pick between platforms.', 'svc-pick', 'figma-to-astro'),
+    S('Code and hosting', 'The path from GitHub to the live site, and the hosts to choose from.', 'svc-ship', 'figma-to-nextjs'),
+    S('CMS comparison', 'Webflow CMS and Sanity side by side, with a short answer.', 'svc-vs', 'sanity-cms'),
+    S('Client story', 'A project screenshot beside the client\'s review.', 'svc-case', 'figma-to-webflow'),
+    S('Inside the build', 'Pick a layer to see the matching part of a sample page.', 'svc-inside', 'figma-to-webflow'),
+    S('What the quote depends on', 'What changes the price, and what every quote includes.', 'svc-cost', 'figma-to-webflow'),
+    S('Handover list', 'Heading on the left, what the team gets on the right.', 'svc-care', 'figma-to-webflow'),
     S('Text page', 'Long text with a side menu, for legal pages and articles. One part shown.', 'legal-section', 'privacy-policy', wrap=LEGAL, no='post-check'),
     S('404 message', 'The page-not-found design.', 'nf', '404'),
-    S('Footer, earlier version', 'White, with link columns and an outlined wordmark.', 'footer', 'index'),
+    S('Footer, earlier version', 'White, with link columns and an outlined wordmark.', 'footer', 'archive/homepage'),
     S('Footer', 'Dark green, with a pixel edge and links in a framed grid.', 'foot', 'index'),
-    S('Reviews: three equal cards', 'The earlier reviews design, replaced by the one with a lime lead review.', 'reviews', 'index'),
+    S('Reviews: three equal cards', 'The earlier reviews design, replaced by the one with a lime lead review.', 'reviews', 'archive/homepage'),
     S('Homepage hero, earlier version', 'Squares light up on hover and click. No project slider.', 'hero', 'home-new', no='class="stairs"'),
     S('Brands and agencies', 'Two logo groups side by side: brands and partner agencies.', 'partners', 'home-new', pad=True),
     S('How we work', 'Process section with steps.', 'process', 'home-new', pad=True),
     S('Figma handoff banner', 'Dark banner that sits under the projects grid.', 'figma-cta', 'home-new', wrap='<section class="projects"><div class="container">{x}</div></section>'),
     S('Comparison table', 'Miniflow compared with the alternatives.', 'compare', 'home-new'),
     S('Pricing plans', 'Plan cards with features and prices.', 'pricing', 'pricing'),
-    S('Contact form', 'Project enquiry form. Switched off on the site; the email card shows instead.', 'form', 'home-new', wrap='<section class="contact"><div class="container">{x}</div></section>', off=True),
+    S('Contact form', 'Project enquiry form. Not on any page; the email card is used instead.', 'form', 'archive/contact-form', wrap='<section class="contact"><div class="container">{x}</div></section>'),
     S('Team section', 'Team member cards.', 'team', 'about'),
     S('Blog post list', 'Post cards with a cover, date and summary.', 'blog-list', 'blog', no='blog-list--guides', pad=True),
     S('Guide cards', 'Links to the guides and checklists.', 'blog-list.blog-list--guides', 'blog', pad=True),
@@ -165,6 +178,7 @@ C = [
     S('Integrations, plain', 'Tool blocks in brand palette colours.', 'integrations', 'integrations-options', no=r'^<\w+[^>]*integrations--'),
     S('Integrations, single colour', 'Tool blocks with one-colour logos.', 'integrations.integrations--mono', 'integrations-options'),
     S('First homepage design', 'The whole page from before the redesign, kept for reference.', 'mf-page', 'oldhome'),
+    S('Contact steps, numbered', 'The earlier steps list, replaced by the one with square bullets.', 'contact__steps', 'archive/homepage', no='steps--squares', wrap='<section class="contact"><div class="container">{x}</div></section>'),
     # Small elements ---------------------------------------------------------
     E('Button, primary', 'Green fill. The main action on a page.', 'btn.btn--primary', 'index', no='nav__cta'),
     E('Button, outline', 'The default button, for second actions.', 'btn', 'index', no=FIRST_BTN),
@@ -311,10 +325,13 @@ page = head + f'''  <link rel="stylesheet" href="css/components.css">
         <a href="#in-use">In use <span>{len(used)}</span></a>
         <a href="#not-in-use">Not in use <span>{len(unused)}</span></a>
       </nav>
+      <div class="cmp-bar__view">
+      <button type="button" class="cmp-bar__switch" data-device role="switch" aria-checked="false">Device mockup</button>
       <div class="cmp-bar__sizes" role="group" aria-label="Preview size">
         <button type="button" data-width="1440" aria-pressed="true">Desktop</button>
         <button type="button" data-width="768" aria-pressed="false">Tablet</button>
         <button type="button" data-width="375" aria-pressed="false">Phone</button>
+      </div>
       </div>
     </div>
   </div>

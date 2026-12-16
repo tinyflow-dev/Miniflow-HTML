@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    /* Clean URLs: show /projects instead of /projects.html in the address bar (live site only) */
+    (function (l) {
+      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) {
+        var s = document.createElement("script");
+        s.src = "js/local-links.js"; // local preview: link to the .html files
+        document.head.appendChild(s);
+        return;
+      }
+      var p = l.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+      if (p !== l.pathname) history.replaceState(null, "", p + l.search + l.hash);
+    })(location);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Figma to Astro development | Miniflow</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="We build your Figma design as a light, fast Astro website, with a CMS like Sanity if your team needs to edit it. You own the code. Fixed quote before we start.">
+  <meta name="theme-color" content="#3D8956">
+
+  <link rel="canonical" href="https://miniflow.agency/figma-to-astro">
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <!-- Web clip (iOS home screen) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Miniflow">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Social sharing (crawlers need absolute URLs) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Miniflow">
+  <meta property="og:url" content="https://miniflow.agency/figma-to-astro">
+  <meta property="og:title" content="Figma to Astro development | Miniflow">
+  <meta property="og:description" content="We build your Figma design as a light, fast Astro website, with a CMS like Sanity if your team needs to edit it. You own the code. Fixed quote before we start.">
+  <meta property="og:image" content="https://miniflow.agency/assets/og-image.jpg?v=3">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Figma to Astro development | Miniflow">
+  <meta name="twitter:description" content="We build your Figma design as a light, fast Astro website, with a CMS like Sanity if your team needs to edit it. You own the code. Fixed quote before we start.">
+  <meta name="twitter:image" content="https://miniflow.agency/assets/og-image.jpg?v=3">
+  <meta name="twitter:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams">
+
+  <!-- Fonts: self-hosted and preloaded so text renders in the right font straight away -->
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/P22MackinacPro-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/style-guide.css">
+  <link rel="stylesheet" href="css/home-update.css">
+  <link rel="stylesheet" href="css/figma-requirements.css">
+  <link rel="stylesheet" href="css/service-page.css">
+  <script src="js/roll.js" defer></script>
+  <script src="js/nav-menu.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/foot-edge.js" defer></script>
+  <script src="js/handoff.js" defer></script>
+  <script>
+    /* Title reveal: hide titles before first paint (unless reduced motion);
+       show them anyway if js/reveal.js hasn't run within 3s. */
+    (function (r) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      r.classList.add("reveal-ready");
+      setTimeout(function () { if (!window.mfReveal) r.classList.remove("reveal-ready"); }, 3000);
+    })(document.documentElement);
+  </script>
+
+  <!-- Google Tag Manager (GTM-T4N3ZJG5), loaded without slowing the page:
+       the dataLayer is ready immediately, but gtm.js is only fetched once the
+       page has fully loaded and the browser is idle, or on the first click,
+       tap or key press if that comes sooner. -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    (function (w, d) {
+      var done = false;
+      var events = ["pointerdown", "keydown", "touchstart"];
+      function load() {
+        if (done) return;
+        done = true;
+        events.forEach(function (e) { w.removeEventListener(e, load); });
+        var s = d.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-T4N3ZJG5";
+        d.head.appendChild(s);
+      }
+      function whenIdle() {
+        // after the next painted frame, then when the main thread is free
+        w.requestAnimationFrame(function () {
+          w.setTimeout(function () {
+            if ("requestIdleCallback" in w) w.requestIdleCallback(load, { timeout: 3000 });
+            else w.setTimeout(load, 1500);
+          }, 0);
+        });
+      }
+      if (d.readyState === "complete") whenIdle();
+      else w.addEventListener("load", whenIdle, { once: true });
+      events.forEach(function (e) { w.addEventListener(e, load, { once: true, passive: true }); });
+    })(window, document);
+  </script>
+  <!-- End Google Tag Manager -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Figma to Astro development",
+  "serviceType": "Astro development",
+  "url": "https://miniflow.agency/figma-to-astro",
+  "description": "We build your Figma design as a light, fast Astro website, with a CMS like Sanity if your team needs to edit it. You own the code. Fixed quote before we start.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Miniflow",
+    "url": "https://miniflow.agency/"
+  }
+}
+  </script>
+</head>
+<body class="page-req page-svc">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4N3ZJG5" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <!-- Navbar =============================================================== -->
+  <header class="nav">
+    <div class="nav__inner container">
+      <a class="logo" data-roll href="./" aria-label="Miniflow home">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="7"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+        <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+      </a>
+      <!-- Centre links: a visual copy shown once the page is scrolled.
+           Hidden from screen readers and skipped by Tab; the real links are
+           in <nav> below, so assistive tech only ever meets one set. -->
+      <ul class="nav__center" aria-hidden="true">
+        <li class="nav__item--menu">
+          <button class="nav__link nav__trigger" type="button" data-roll tabindex="-1"><span data-roll-label>Services</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <div class="nav__menu">
+            <ul role="list">
+              <li><a class="nav__menu-link" href="figma-to-webflow" tabindex="-1"><span class="nav__menu-title">Figma to Webflow</span><span class="nav__menu-text">Sites your team can edit visually</span></a></li>
+              <li><a class="nav__menu-link" href="figma-to-astro" tabindex="-1"><span class="nav__menu-title">Figma to Astro</span><span class="nav__menu-text">Light, fast sites you own</span></a></li>
+              <li><a class="nav__menu-link" href="figma-to-nextjs" tabindex="-1"><span class="nav__menu-title">Figma to Next.js</span><span class="nav__menu-text">Sites with logins or live data</span></a></li>
+              <li><a class="nav__menu-link" href="sanity-cms" tabindex="-1"><span class="nav__menu-title">Sanity CMS</span><span class="nav__menu-text">Easy editing for custom sites</span></a></li>
+              <li><a class="nav__menu-link" href="./#services" tabindex="-1"><span class="nav__menu-title">All services</span><span class="nav__menu-text">Everything we build</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a class="nav__link" data-roll href="projects" tabindex="-1">Projects</a></li>
+        <li><a class="nav__link" data-roll href="reviews" tabindex="-1">Reviews</a></li>
+        <li class="nav__item--menu">
+          <button class="nav__link nav__trigger" type="button" data-roll tabindex="-1"><span data-roll-label>Resources</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <div class="nav__menu">
+            <ul role="list">
+              <li><a class="nav__menu-link" href="webflow-launch-checklist" tabindex="-1"><span class="nav__menu-title">Webflow launch checklist</span><span class="nav__menu-text">83 checks before you go live</span></a></li>
+              <li><a class="nav__menu-link" href="project-checklist" tabindex="-1"><span class="nav__menu-title">Project checklist</span><span class="nav__menu-text">What we need before we start</span></a></li>
+              <li><a class="nav__menu-link" href="figma-design-requirements" tabindex="-1"><span class="nav__menu-title">Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li>
+              <li><a class="nav__menu-link" href="wordpress-to-webflow-migration" tabindex="-1"><span class="nav__menu-title">WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+      <nav class="nav__right" aria-label="Main">
+        <ul class="nav__links">
+          <li class="nav__item--menu">
+            <button class="nav__link nav__trigger" type="button" data-roll aria-expanded="false" aria-controls="services-menu"><span data-roll-label>Services</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <div class="nav__menu" id="services-menu">
+              <ul role="list">
+                <li><a class="nav__menu-link" href="figma-to-webflow"><span class="nav__menu-title">Figma to Webflow</span><span class="nav__menu-text">Sites your team can edit visually</span></a></li>
+                <li><a class="nav__menu-link" href="figma-to-astro"><span class="nav__menu-title">Figma to Astro</span><span class="nav__menu-text">Light, fast sites you own</span></a></li>
+                <li><a class="nav__menu-link" href="figma-to-nextjs"><span class="nav__menu-title">Figma to Next.js</span><span class="nav__menu-text">Sites with logins or live data</span></a></li>
+                <li><a class="nav__menu-link" href="sanity-cms"><span class="nav__menu-title">Sanity CMS</span><span class="nav__menu-text">Easy editing for custom sites</span></a></li>
+                <li><a class="nav__menu-link" href="./#services"><span class="nav__menu-title">All services</span><span class="nav__menu-text">Everything we build</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a class="nav__link" data-roll href="projects">Projects</a></li>
+          <li><a class="nav__link" data-roll href="reviews">Reviews</a></li>
+          <li class="nav__item--menu">
+            <button class="nav__link nav__trigger" type="button" data-roll aria-expanded="false" aria-controls="resources-menu"><span data-roll-label>Resources</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <div class="nav__menu" id="resources-menu">
+              <ul role="list">
+                <li><a class="nav__menu-link" href="webflow-launch-checklist"><span class="nav__menu-title">Webflow launch checklist</span><span class="nav__menu-text">83 checks before you go live</span></a></li>
+                <li><a class="nav__menu-link" href="project-checklist"><span class="nav__menu-title">Project checklist</span><span class="nav__menu-text">What we need before we start</span></a></li>
+                <li><a class="nav__menu-link" href="figma-design-requirements"><span class="nav__menu-title">Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li>
+                <li><a class="nav__menu-link" href="wordpress-to-webflow-migration"><span class="nav__menu-title">WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="btn btn--primary nav__cta" data-roll href="book-a-call">Book a call
+          <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- Header =========================================================== -->
+    <header class="req-hero svc-hero">
+      <div class="container">
+        <div class="svc-hero__text">
+          <span class="badge badge--tint">Astro development</span>
+          <h1 class="svc-hero__title u-h1" data-reveal>Figma to Astro development</h1>
+          <p class="req-hero__lead u-body-4">Send us your Figma file. We build it as an Astro website with very little JavaScript, so your pages stay light and load fast.</p>
+          <div class="req-hero__actions">
+            <a class="btn btn--primary" data-roll href="book-a-call">Book a call
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+            <a class="btn" data-roll href="#work">See our work</a>
+          </div>
+        </div>
+        <figure class="handoff">
+          <div class="handoff__stage">
+            <div class="handoff__side handoff__side--live" aria-hidden="true">
+              <div class="handoff__bar"><span></span><span>Live in Astro</span></div>
+              <div class="handoff__page">
+                <p class="handoff__title">A page that opens<br>before your reader<br>looks away.</p>
+                <div class="handoff__story"><span class="handoff__photo"></span><span class="handoff__lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+              </div>
+            </div>
+            <div class="handoff__side handoff__side--figma" aria-hidden="true">
+              <div class="handoff__bar"><span>Design in Figma</span></div>
+              <div class="handoff__page">
+                <span class="handoff__frame">Blog post, 1440</span>
+                <p class="handoff__title">A page that opens<br>before your reader<br>looks away.<span class="handoff__select"><i></i><i></i><i></i><i></i></span></p>
+                <div class="handoff__story"><span class="handoff__photo"></span><span class="handoff__lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+              </div>
+            </div>
+            <input class="handoff__range" type="range" min="4" max="96" value="52" aria-label="Compare the Figma design with the Astro website">
+            <span class="handoff__line" aria-hidden="true"><span class="handoff__handle"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+          </div>
+          <figcaption class="handoff__note">Drag to compare the design with the finished page.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <!-- Projects ========================================================= -->
+    <section class="projects" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge badge--tint">Selected projects</span>
+            <h2 class="section-head__title u-h2" id="work-title" data-reveal>The standard we build to.</h2>
+            <p class="section-head__lead u-body-4">These client sites are built in Webflow. Your Astro site gets the same care over design, speed and SEO.</p>
+          </div>
+          <a class="btn" data-roll href="projects">Browse more projects
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="projects__grid">
+          <article class="project">
+            <a class="project__media" href="https://riverside.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Riverside project">
+              <img src="assets/projects/riverside-preview.avif" alt="" width="1022" height="572" loading="lazy" decoding="async">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Riverside.fm</h3>
+                <span class="badge badge--light">Podcast</span>
+              </div>
+              <p class="project__text">An online podcast and video recording platform.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://riverside.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Riverside, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://www.workstreet.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Workstreet project">
+              <img src="assets/projects/workstreet-preview.avif" alt="" width="1022" height="574" loading="lazy" decoding="async">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Workstreet.com</h3>
+                <span class="badge badge--light">Cybersecurity</span>
+              </div>
+              <p class="project__text">Compliance and managed security services.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://www.workstreet.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Workstreet, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://fourthwall.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Fourthwall project">
+              <img src="assets/projects/fourthwall-preview.avif" alt="" width="1022" height="572" loading="lazy" loading="lazy" decoding="async">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Fourthwall.com</h3>
+                <span class="badge badge--light">SaaS</span>
+              </div>
+              <p class="project__text">Creator economy enablement.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://fourthwall.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Fourthwall, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://www.filllo.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Filllo project">
+              <img src="assets/projects/filllo-preview.avif" alt="" width="1022" height="572" loading="lazy" loading="lazy" decoding="async">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Filllo.com</h3>
+                <span class="badge badge--light">Agency</span>
+              </div>
+              <p class="project__text">A digital agency specialising in product design.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://www.filllo.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Filllo, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- From file to site ================================================ -->
+    <section class="svc-map u-grid-bg" aria-labelledby="map-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <h2 class="section-head__title u-h2" id="map-title" data-reveal>What your Figma file becomes.</h2>
+            <p class="section-head__lead u-body-4">We rebuild the system behind your design, as well as how it looks.</p>
+          </div>
+        </div>
+        <table class="svc-map__table">
+          <thead><tr><th scope="col">In your Figma file</th><th scope="col">On your Astro site</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Desktop, tablet and mobile frames</th><td>Responsive pages, checked on every screen size</td></tr>
+            <tr><th scope="row">Colour, text and spacing styles</th><td>Design tokens kept in one file, so a brand change is one edit</td></tr>
+            <tr><th scope="row">Components and variants</th><td>Reusable Astro components with clear options</td></tr>
+            <tr><th scope="row">Auto layout</th><td>Flexible layouts that still work when the text gets longer</td></tr>
+            <tr><th scope="row">Repeated cards, articles and case studies</th><td>Content collections, in Markdown or a CMS like Sanity</td></tr>
+            <tr><th scope="row">Prototype notes</th><td>Light animation, with JavaScript loaded only where it’s needed</td></tr>
+            <tr><th scope="row">Images and icons</th><td>Modern image formats, sized for each screen</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Astro or Webflow ================================================= -->
+    <section class="svc-pick" aria-labelledby="pick-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <h2 class="section-head__title u-h2" id="pick-title" data-reveal>Astro or Webflow?</h2>
+            <p class="section-head__lead u-body-4">We build in both, so we can recommend the one that fits your team.</p>
+          </div>
+        </div>
+        <div class="svc-pick__grid">
+          <div class="svc-pick__card svc-pick__card--main">
+            <h3 class="svc-pick__name u-h3">Choose Astro if</h3>
+            <ul class="svc-pick__list" role="list">
+              <li>You publish a lot: blogs, docs or guides</li>
+              <li>Page speed matters more than visual editing</li>
+              <li>You want to own the code and choose the host</li>
+              <li>You have a developer, or a partner like us, for layout changes</li>
+            </ul>
+            <p class="svc-pick__more">Need logins or live data? <a href="figma-to-nextjs">See Figma to Next.js</a></p>
+          </div>
+          <div class="svc-pick__card">
+            <h3 class="svc-pick__name u-h3">Choose Webflow if</h3>
+            <ul class="svc-pick__list" role="list">
+              <li>Marketers want to build new pages themselves</li>
+              <li>Your team prefers editing on the page</li>
+              <li>You want hosting and CMS in one place</li>
+              <li>You don’t have a developer</li>
+            </ul>
+            <p class="svc-pick__more"><a href="figma-to-webflow">See Figma to Webflow development</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process ========================================================== -->
+    <section class="req-steps svc-steps" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge badge--tint">How it works</span>
+            <h2 class="section-head__title u-h2" id="steps-title" data-reveal>From design file to live site.</h2>
+            <p class="section-head__lead u-body-4">You know the plan, the price and the next step the whole way through.</p>
+          </div>
+        </div>
+        <ol class="req-steps__list" role="list">
+          <li class="req-step"><span class="req-step__num">1</span><h3 class="req-step__title">Send your Figma file</h3><p class="req-step__text">We check it against our <a href="figma-design-requirements">Figma design requirements</a> and tell you if anything is missing.</p></li>
+          <li class="req-step"><span class="req-step__num">2</span><h3 class="req-step__title">Agree the scope</h3><p class="req-step__text">A short call to settle pages, CMS and hosting, then a timeline and a fixed quote.</p></li>
+          <li class="req-step"><span class="req-step__num">3</span><h3 class="req-step__title">Set up the foundations</h3><p class="req-step__text">We create the project, then add your colours, type, spacing and shared components.</p></li>
+          <li class="req-step"><span class="req-step__num">4</span><h3 class="req-step__title">Build the pages and content</h3><p class="req-step__text">We build each page for desktop, tablet and mobile, and connect your CMS if you need one.</p></li>
+          <li class="req-step"><span class="req-step__num">5</span><h3 class="req-step__title">Review on a preview link</h3><p class="req-step__text">You see the real site in your browser and leave feedback before anything goes live.</p></li>
+          <li class="req-step"><span class="req-step__num">6</span><h3 class="req-step__title">Launch</h3><p class="req-step__text">We test speed, forms, redirects and tracking, then connect your domain.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Client quote ===================================================== -->
+    <div class="spotlight">
+      <div class="container">
+        <figure class="spotlight__card">
+          <blockquote class="spotlight__quote">
+            <p>“Was a pleasure working with Miniflow on launching ExitStack. They understood the vision and worked efficiently, with great communications, to execute it. Looking forward to working with them again!”</p>
+          </blockquote>
+          <figcaption class="spotlight__client">
+            <span class="spotlight__person">
+              <img class="spotlight__avatar" src="assets/reviews/rahat-ahmed.png" alt="" width="56" height="56">
+              <span class="spotlight__meta">
+                <span class="spotlight__name">Rahat Ahmed</span>
+                <span class="spotlight__role">CEO, Anchorless Bangladesh</span>
+              </span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Code and hosting ================================================= -->
+    <section class="svc-ship u-grid-bg" id="hosting" aria-labelledby="ship-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <h2 class="section-head__title u-h2" id="ship-title" data-reveal>From GitHub to your live site.</h2>
+            <p class="section-head__lead u-body-4">Your Astro site runs on tools developers know, in accounts you own.</p>
+          </div>
+        </div>
+        <ol class="svc-ship__flow" role="list">
+          <li class="svc-ship__step">
+            <span class="svc-ship__sign"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="currentColor"/></svg></span>
+            <h3 class="svc-ship__title u-h4">Code on GitHub</h3>
+            <p class="svc-ship__text">Every change is saved with who made it and why, so anything can be checked or undone.</p>
+          </li>
+          <li class="svc-ship__step">
+            <span class="svc-ship__sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M6 7h.01M9 7h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+            <h3 class="svc-ship__title u-h4">Preview link</h3>
+            <p class="svc-ship__text">Each change gets its own test version of the site, so you can see it before visitors do.</p>
+          </li>
+          <li class="svc-ship__step svc-ship__step--live">
+            <span class="svc-ship__sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+            <h3 class="svc-ship__title u-h4">Live site</h3>
+            <p class="svc-ship__text">Once you approve it, the site updates by itself. If something breaks, we can go back to the last version.</p>
+          </li>
+        </ol>
+        <div class="svc-ship__hosts">
+          <h3 class="svc-ship__label u-h4">Where we host Astro sites</h3>
+          <ul class="svc-ship__grid" role="list">
+            <li class="svc-ship__host"><svg class="svc-ship__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727" fill="currentColor"/></svg><h4 class="svc-ship__name">Cloudflare</h4><p class="svc-ship__text">Serves your pages from a location close to each visitor. A great fit for content sites.</p></li>
+            <li class="svc-ship__host"><svg class="svc-ship__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.49 19.04h-.23L5.13 17.9v-.23l1.73-1.71h1.2l.15.15v1.2L6.5 19.04ZM5.13 6.31V6.1l1.13-1.13h.23L8.2 6.68v1.2l-.15.15h-1.2L5.13 6.31Zm9.96 9.09h-1.65l-.14-.13v-3.83c0-.68-.27-1.2-1.1-1.23-.42 0-.9 0-1.43.02l-.07.08v4.96l-.14.14H8.9l-.13-.14V8.73l.13-.14h3.7a2.6 2.6 0 0 1 2.61 2.6v4.08l-.13.14Zm-8.37-2.44H.14L0 12.82v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14Zm17.14 0h-6.58l-.14-.14v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14ZM11.05 6.55V1.64l.14-.14h1.65l.14.14v4.9l-.14.14h-1.65l-.14-.13Zm0 15.81v-4.9l.14-.14h1.65l.14.13v4.91l-.14.14h-1.65l-.14-.14Z" fill="currentColor"/></svg><h4 class="svc-ship__name">Netlify</h4><p class="svc-ship__text">Easy preview links, with simple form handling built in.</p></li>
+            <li class="svc-ship__host"><svg class="svc-ship__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 22.525H0l12-21.05 12 21.05z" fill="currentColor"/></svg><h4 class="svc-ship__name">Vercel</h4><p class="svc-ship__text">Quick to set up, and handy if your team already uses it for other projects.</p></li>
+            <li class="svc-ship__host"><svg class="svc-ship__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.383.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.695-2.994z" fill="currentColor"/></svg><h4 class="svc-ship__name">AWS with CloudFront</h4><p class="svc-ship__text">For companies that keep everything in their own Amazon account.</p></li>
+          </ul>
+        </div>
+        <p class="svc-ship__note">Already use <svg class="svc-ship__mini" viewBox="0 0 24 24" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z" fill="currentColor"/></svg> GitLab or <svg class="svc-ship__mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M.778 1.213a.768.768 0 00-.768.892l3.263 19.81c.084.5.515.868 1.022.873H19.95a.772.772 0 00.77-.646l3.27-20.03a.768.768 0 00-.768-.891zM14.52 15.53H9.522L8.17 8.466h7.561z" fill="currentColor"/></svg> Bitbucket? We can work there instead.</p>
+      </div>
+    </section>
+
+    <!-- Handover ========================================================= -->
+    <section class="svc-care" aria-labelledby="care-title">
+      <div class="svc-care__inner container">
+        <div class="svc-care__intro">
+          <span class="badge badge--tint">Handover</span>
+          <h2 class="svc-care__title u-h2" id="care-title" data-reveal>Yours to keep and run.</h2>
+          <p class="svc-care__lead u-body-4">You own the code and the content, and your team can publish without us.</p>
+        </div>
+        <ul class="svc-care__list" role="list">
+          <li class="svc-care__item"><h3 class="svc-care__name u-h4">The code is yours</h3><p class="svc-care__text">You get the full project in your own GitHub account, so any developer can pick it up.</p></li>
+          <li class="svc-care__item"><h3 class="svc-care__name u-h4">Editing without code</h3><p class="svc-care__text">With a CMS like <a href="sanity-cms">Sanity</a>, your team edits text, images and posts in a simple dashboard.</p></li>
+          <li class="svc-care__item"><h3 class="svc-care__name u-h4">Training and support</h3><p class="svc-care__text">We show your team how to publish, and stay on hand for new pages through a monthly plan.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Integrations ===================================================== -->
+    <section class="integrations integrations--brand" aria-labelledby="integrations-title">
+      <div class="container">
+        <div class="integrations__card">
+          <div class="integrations__head">
+            <div class="integrations__text">
+              <span class="badge badge--tint">Integrations</span>
+              <h2 class="integrations__title u-h2" id="integrations-title" data-reveal>We work with the tools your marketing team already relies on.</h2>
+            </div>
+            <div class="integrations__pattern" aria-hidden="true"></div>
+          </div>
+          <div class="integrations__tools">
+            <svg class="u-sr-sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="tool-googleanalytics" viewBox="0 0 24 24"><path d="M22.84 2.9982v17.9987c.0086 1.6473-1.3197 2.9897-2.967 2.9984a2.9808 2.9808 0 01-.3677-.0208c-1.528-.226-2.6477-1.5558-2.6105-3.1V3.1204c-.0369-1.5458 1.0856-2.8762 2.6157-3.1 1.6361-.1915 3.1178.9796 3.3093 2.6158.014.1201.0208.241.0202.3619zM4.1326 18.0548c-1.6417 0-2.9726 1.331-2.9726 2.9726C1.16 22.6691 2.4909 24 4.1326 24s2.9726-1.3309 2.9726-2.9726-1.331-2.9726-2.9726-2.9726zm7.8728-9.0098c-.0171 0-.0342 0-.0513.0003-1.6495.0904-2.9293 1.474-2.891 3.1256v7.9846c0 2.167.9535 3.4825 2.3505 3.763 1.6118.3266 3.1832-.7152 3.5098-2.327.04-.1974.06-.3983.0593-.5998v-8.9585c.003-1.6474-1.33-2.9852-2.9773-2.9882z"/></symbol><symbol id="tool-googletagmanager" viewBox="0 0 24 24"><path d="M12.003 0a3 3 0 0 0-2.121 5.121l6.865 6.865-4.446 4.541 1.745 1.836a3.432 3.432 0 0 1 .7.739l.012.011-.001.002a3.432 3.432 0 0 1 .609 1.953 3.432 3.432 0 0 1-.09.78l7.75-7.647c.031-.029.067-.05.098-.08.023-.023.038-.052.06-.076a2.994 2.994 0 0 0-.06-4.166l-9-9A2.99 2.99 0 0 0 12.003 0zM8.63 2.133L.88 9.809a2.998 2.998 0 0 0 0 4.238l7.7 7.75a3.432 3.432 0 0 1-.077-.729 3.432 3.432 0 0 1 3.431-3.431 3.432 3.432 0 0 1 .826.101l-5.523-5.81 4.371-4.373-2.08-2.08c-.903-.904-1.193-2.183-.898-3.342zm3.304 16.004a2.932 2.932 0 0 0-2.931 2.931A2.932 2.932 0 0 0 11.934 24a2.932 2.932 0 0 0 2.932-2.932 2.932 2.932 0 0 0-2.932-2.931z"/></symbol><symbol id="tool-googlesearchconsole" viewBox="0 0 24 24"><path d="M8.548 1.156L6.832 2.872v1.682h1.716zm0 3.398v.035H6.832v-.035H3.386L0 7.844v3.577h2.826V8.94c0-.525.429-.954.954-.954h16.476c.525 0 .954.43.954.954v2.48h2.754V7.844l-3.386-3.29H17.3v.035h-1.717v-.035zm7.035 0H17.3V2.872l-1.717-1.716zM8.679 1.188V2.84h6.773V1.188zm11.471 7.07a.834.834 0 00-.132.01l-.543.002c-5.216.014-10.432-.008-15.648.01-.435-.063-.794.436-.716.883v2.264h17.812c-.016-.888.045-1.782-.034-2.666-.104-.342-.427-.502-.739-.502zm-15.422.634a.689.698 0 01.689.698.689.698 0 01-.689.697.689.698 0 01-.688-.697.689.698 0 01.688-.698zm2.134 0a.689.698 0 01.689.698.689.698 0 01-.689.697.689.698 0 01-.688-.697.689.698 0 01.688-.698zM.036 11.645v9.156c0 1.05.858 1.908 1.907 1.908h.883V11.645zm21.174 0v11.064h.882c1.05 0 1.908-.858 1.908-1.908v-9.156zM4.057 13.133v6.85h6.137v-6.85zm13.243.021v3.777l-1.708.977-1.708-.977v-3.758a4.006 4.006 0 000 7.23v2.441h3.457v-2.442a4.006 4.006 0 00-.041-7.248zm-13.243 8.26v1.43h7.925v-1.43z"/></symbol><symbol id="tool-hubspot" viewBox="0 0 24 24"><path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></symbol><symbol id="tool-zapier" viewBox="0 0 24 24"><path d="M4.157 0A4.151 4.151 0 0 0 0 4.161v15.678A4.151 4.151 0 0 0 4.157 24h15.682A4.152 4.152 0 0 0 24 19.839V4.161A4.152 4.152 0 0 0 19.839 0H4.157Zm10.61 8.761h.03a.577.577 0 0 1 .23.038.585.585 0 0 1 .201.124.63.63 0 0 1 .162.431.612.612 0 0 1-.162.435.58.58 0 0 1-.201.128.58.58 0 0 1-.23.042.529.529 0 0 1-.235-.042.585.585 0 0 1-.332-.328.559.559 0 0 1-.038-.235.613.613 0 0 1 .17-.431.59.59 0 0 1 .405-.162Zm2.853 1.572c.03.004.061.004.095.004.325-.011.646.064.937.219.238.144.431.355.552.609.128.279.189.582.185.888v.193a2 2 0 0 1 0 .219h-2.498c.003.227.075.45.204.642a.78.78 0 0 0 .646.265.714.714 0 0 0 .484-.136.642.642 0 0 0 .23-.318l.915.257a1.398 1.398 0 0 1-.28.537c-.14.159-.321.284-.521.355a2.234 2.234 0 0 1-.836.136 1.923 1.923 0 0 1-1.001-.245 1.618 1.618 0 0 1-.665-.703 2.221 2.221 0 0 1-.227-1.036 1.95 1.95 0 0 1 .48-1.398 1.9 1.9 0 0 1 1.3-.488Zm-9.607.023c.162.004.325.026.48.079.207.065.4.174.563.314.26.302.393.692.366 1.088v2.276H8.53l-.109-.711h-.065c-.064.163-.155.31-.272.439a1.122 1.122 0 0 1-.374.264 1.023 1.023 0 0 1-.453.083 1.334 1.334 0 0 1-.866-.264.965.965 0 0 1-.329-.801.993.993 0 0 1 .076-.431 1.02 1.02 0 0 1 .242-.363 1.478 1.478 0 0 1 1.043-.303h.952v-.181a.696.696 0 0 0-.136-.454.553.553 0 0 0-.438-.154.695.695 0 0 0-.378.086.48.48 0 0 0-.193.254l-.99-.144a1.26 1.26 0 0 1 .257-.563c.14-.174.321-.302.533-.378.261-.091.54-.136.82-.129.053-.003.106-.007.163-.007Zm4.384.007c.174 0 .347.038.506.114.182.083.34.211.458.374.257.423.377.911.351 1.406a2.53 2.53 0 0 1-.355 1.448 1.148 1.148 0 0 1-1.009.517c-.204 0-.401-.045-.582-.136a1.052 1.052 0 0 1-.48-.457 1.298 1.298 0 0 1-.114-.234h-.045l.004 1.784h-1.059v-4.713h.904l.117.805h.057c.068-.208.177-.401.328-.56a1.129 1.129 0 0 1 .843-.344h.076v-.004Zm7.559.084h.903l.113.805h.053a1.37 1.37 0 0 1 .235-.484.813.813 0 0 1 .313-.242.82.82 0 0 1 .39-.076h.234v1.051h-.401a.662.662 0 0 0-.313.008.623.623 0 0 0-.272.155.663.663 0 0 0-.174.26.683.683 0 0 0-.027.314v1.875h-1.054v-3.666Zm-17.515.003h3.262v.896L3.73 13.104l.034.113h1.973l.042.9H2.4v-.9l1.931-1.754-.045-.117H2.441v-.896Zm11.815 0h1.055v3.659h-1.055V10.45Zm3.443.684.019.016a.69.69 0 0 0-.351.045.756.756 0 0 0-.287.204c-.11.155-.174.336-.189.522h1.545c-.034-.526-.257-.787-.74-.787h.003Zm-5.718.163c-.026 0-.057 0-.083.004a.78.78 0 0 0-.31.053.746.746 0 0 0-.257.189 1.016 1.016 0 0 0-.204.695v.064c-.015.257.057.507.204.711a.634.634 0 0 0 .253.196.638.638 0 0 0 .314.061.644.644 0 0 0 .578-.265c.14-.223.204-.48.189-.74a1.216 1.216 0 0 0-.181-.711.677.677 0 0 0-.503-.257Zm-4.509 1.266a.464.464 0 0 0-.268.102.373.373 0 0 0-.114.276c0 .053.008.106.027.155a.375.375 0 0 0 .087.132.576.576 0 0 0 .397.11v.004a.863.863 0 0 0 .563-.182.573.573 0 0 0 .211-.457v-.14h-.903Z"/></symbol><symbol id="tool-mailchimp" viewBox="0 0 24 24"><path d="M11.267 0C6.791-.015-1.82 10.246 1.397 12.964l.79.669a3.88 3.88 0 0 0-.22 1.792c.084.84.518 1.644 1.22 2.266.666.59 1.542.964 2.392.964 1.406 3.24 4.62 5.228 8.386 5.34 4.04.12 7.433-1.776 8.854-5.182.093-.24.488-1.316.488-2.267 0-.956-.54-1.352-.885-1.352-.01-.037-.078-.286-.172-.586-.093-.3-.19-.51-.19-.51.375-.563.382-1.065.332-1.35-.053-.353-.2-.653-.496-.964-.296-.311-.902-.63-1.753-.868l-.446-.124c-.002-.019-.024-1.053-.043-1.497-.014-.32-.042-.822-.197-1.315-.186-.668-.508-1.253-.911-1.627 1.112-1.152 1.806-2.422 1.804-3.511-.003-2.095-2.576-2.729-5.746-1.416l-.672.285A678.22 678.22 0 0 0 12.7.504C12.304.159 11.817.002 11.267 0zm.073.873c.166 0 .322.019.465.058.297.084 1.28 1.224 1.28 1.224s-1.826 1.013-3.52 2.426c-2.28 1.757-4.005 4.311-5.037 7.082-.811.158-1.526.618-1.963 1.253-.261-.218-.748-.64-.834-.804-.698-1.326.761-3.902 1.781-5.357C5.834 3.44 9.37.867 11.34.873zm3.286 3.273c.04-.002.06.05.028.074-.143.11-.299.26-.413.414a.04.04 0 0 0 .031.064c.659.004 1.587.235 2.192.574.041.023.012.103-.034.092-.915-.21-2.414-.369-3.97.01-1.39.34-2.45.863-3.224 1.426-.04.028-.086-.023-.055-.06.896-1.035 1.999-1.935 2.987-2.44.034-.018.07.019.052.052-.079.143-.23.447-.278.678-.007.035.032.063.062.042.615-.42 1.684-.868 2.622-.926zm3.023 3.205l.056.001a.896.896 0 0 1 .456.146c.534.355.61 1.216.638 1.845.015.36.059 1.229.074 1.478.034.571.184.651.487.751.17.057.33.098.563.164.706.198 1.125.4 1.39.658.157.162.23.333.253.497.083.608-.472 1.36-1.942 2.041-1.607.746-3.557.935-4.904.785l-.471-.053c-1.078-.145-1.693 1.247-1.046 2.201.417.615 1.552 1.015 2.688 1.015 2.604 0 4.605-1.111 5.35-2.072a.987.987 0 0 0 .06-.085c.036-.055.006-.085-.04-.054-.608.416-3.31 2.069-6.2 1.571 0 0-.351-.057-.672-.182-.255-.1-.788-.344-.853-.891 2.333.72 3.801.039 3.801.039a.072.072 0 0 0 .042-.072.067.067 0 0 0-.074-.06s-1.911.283-3.718-.378c.197-.64.72-.408 1.51-.345a11.045 11.045 0 0 0 3.647-.394c.818-.234 1.892-.697 2.727-1.356.281.618.38 1.299.38 1.299s.219-.04.4.073c.173.106.299.326.213.895-.176 1.063-.628 1.926-1.387 2.72a5.714 5.714 0 0 1-1.666 1.244c-.34.18-.704.334-1.087.46-2.863.935-5.794-.093-6.739-2.3a3.545 3.545 0 0 1-.189-.522c-.403-1.455-.06-3.2 1.008-4.299.065-.07.132-.153.132-.256 0-.087-.055-.179-.102-.243-.374-.543-1.669-1.466-1.409-3.254.187-1.284 1.31-2.189 2.357-2.135.089.004.177.01.266.015.453.027.85.085 1.223.1.625.028 1.187-.063 1.853-.618.225-.187.405-.35.71-.401.028-.005.092-.028.215-.028zm.022 2.18a.42.42 0 0 0-.06.005c-.335.054-.347.468-.228 1.04.068.32.187.595.32.765.175-.02.343-.022.498 0 .089-.205.104-.557.024-.942-.112-.535-.261-.872-.554-.868zm-3.66 1.546a1.724 1.724 0 0 0-1.016.326c-.16.117-.311.28-.29.378.008.032.031.056.088.063.131.015.592-.217 1.122-.25.374-.023.684.094.923.2.239.104.386.173.443.113.037-.038.026-.11-.031-.204-.118-.192-.36-.387-.618-.497a1.601 1.601 0 0 0-.621-.129zm4.082.81c-.171-.003-.313.186-.317.42-.004.236.131.43.303.432.172.003.314-.185.318-.42.004-.236-.132-.429-.304-.432zm-3.58.172c-.05 0-.102.002-.155.008-.311.05-.483.152-.593.247-.094.082-.152.173-.152.237a.075.075 0 0 0 .075.076c.07 0 .228-.063.228-.063a1.98 1.98 0 0 1 1.001-.104c.157.018.23.027.265-.026.01-.016.022-.049-.01-.1-.063-.103-.311-.269-.66-.275zm2.26.4c-.127 0-.235.051-.283.148-.075.154.035.363.246.466.21.104.443.063.52-.09.075-.155-.035-.364-.246-.467a.542.542 0 0 0-.237-.058zm-11.635.024c.048 0 .098 0 .149.003.73.04 1.806.6 2.052 2.19.217 1.41-.128 2.843-1.449 3.069-.123.02-.248.029-.374.026-1.22-.033-2.539-1.132-2.67-2.435-.145-1.44.591-2.548 1.894-2.811.117-.024.252-.04.398-.042zm-.07.927a1.144 1.144 0 0 0-.847.364c-.38.418-.439.988-.366 1.19.027.073.07.094.1.098.064.008.16-.039.22-.2a1.2 1.2 0 0 0 .017-.052 1.58 1.58 0 0 1 .157-.37.689.689 0 0 1 .955-.199c.266.174.369.5.255.81-.058.161-.154.469-.133.721.043.511.357.717.64.738.274.01.466-.143.515-.256.029-.067.005-.107-.011-.125-.043-.053-.113-.037-.18-.021a.638.638 0 0 1-.16.022.347.347 0 0 1-.294-.148c-.078-.12-.073-.3.013-.504.011-.028.025-.058.04-.092.138-.308.368-.825.11-1.317-.195-.37-.513-.602-.894-.65a1.135 1.135 0 0 0-.138-.01z"/></symbol><symbol id="tool-semrush" viewBox="0 0 24 24"><path d="M20.698 11.911c0 .444-.226.516-.79.516-.596 0-.706-.1-.77-.554-.118-1.152-.896-2.13-2.201-2.24-.418-.034-.518-.19-.518-.706 0-.48.074-.708.446-.708 2.265.01 3.833 1.832 3.833 3.69v.002zm3.3 0c0-3.456-2.338-7.11-7.74-7.11H5.52c-.218 0-.354.11-.354.31 0 .109.082.209.156.26.388.31.97.654 1.73 1.036.743.372 1.323.616 1.903.852.246.1.336.208.336.344 0 .19-.136.308-.4.308H.372c-.254 0-.372.164-.372.326 0 .136.044.254.162.372.69.726 1.796 1.596 3.4 2.604 1.466.91 2.98 1.74 4.533 2.492.236.11.308.236.308.372-.008.154-.126.28-.4.28H4.1c-.216 0-.344.12-.344.3 0 .1.08.226.19.326.888.808 2.311 1.688 4.207 2.494 2.53 1.08 5.094 1.721 7.98 1.721 5.465 0 7.867-4.087 7.867-7.289l-.002.002zm-7.133 5.104c-2.794 0-5.132-2.276-5.132-5.114 0-2.794 2.33-5.04 5.132-5.04 2.863 0 5.111 2.24 5.111 5.04a5.086 5.086 0 0 1-5.111 5.114z"/></symbol><symbol id="tool-hotjar" viewBox="0 0 24 24"><path d="M10.119 9.814C12.899 8.27 16.704 6.155 16.704 0h-4.609c0 3.444-1.676 4.375-4.214 5.786C5.1 7.33 1.295 9.444 1.295 15.6h4.61c0-3.444 1.676-4.376 4.214-5.786zM18.096 8.4c0 3.444-1.677 4.376-4.215 5.785-2.778 1.544-6.585 3.66-6.585 9.815h4.609c0-3.444 1.676-4.376 4.214-5.786 2.78-1.544 6.586-3.658 6.586-9.814h-4.609z"/></symbol></svg>
+            <ul class="tools" role="list" aria-label="Tools we integrate">
+            <li class="tool tool--googleanalytics">
+              <a class="tool__block" href="https://marketingplatform.google.com/about/analytics/" target="_blank" rel="noopener">
+                <svg class="tool__logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#tool-googleanalytics"/></svg>
+                <span class="tool__name">Google Analytics</span>
+                <svg class="tool__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="tool__note">GA4 events and conversion goals</span><span class="u-sr"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li class="tool tool--googletagmanager">
+              <a class="tool__block" href="https://marketingplatform.google.com/about/tag-manager/" target="_blank" rel="noopener">
+                <svg class="tool__logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#tool-googletagmanager"/></svg>
+                <span class="tool__name">Google Tag Manager</span>
+                <svg class="tool__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="tool__note">Clean tags, no hard-coded scripts</span><span class="u-sr"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li class="tool tool--googlesearchconsole">
+              <a class="tool__block" href="https://search.google.com/search-console/about" target="_blank" rel="noopener">
+                <svg class="tool__logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#tool-googlesearchconsole"/></svg>
+                <span class="tool__name">Search Console</span>
+                <svg class="tool__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="tool__note">Sitemaps submitted, indexing watched</span><span class="u-sr"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li class="tool tool--hubspot">
+              <a class="tool__block" href="https://www.hubspot.com/" target="_blank" rel="noopener">
+                <svg class="tool__logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#tool-hubspot"/></svg>
+                <span class="tool__name">HubSpot</span>
+                <svg class="tool__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="tool__note">Forms, CRM sync and lead routing</span><span class="u-sr"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li class="tool tool--zapier">
+              <a class="tool__block" href="https://zapier.com/" target="_blank" rel="noopener">
+                <svg class="tool__logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#tool-zapier"/></svg>
+                <span class="tool__name">Zapier</span>
+                <svg class="tool__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="tool__note">Automations from form to inbox</span><span class="u-sr"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li class="tool tool--mailchimp">
+              <a class="tool__block" href="https://mailchimp.com/" target="_blank" rel="noopener">
+                <svg class="tool__logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#tool-mailchimp"/></svg>
+                <span class="tool__name">Mailchimp</span>
+                <svg class="tool__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="tool__note">Newsletter sign-ups that sync</span><span class="u-sr"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li class="tool tool--semrush">
+              <a class="tool__block" href="https://www.semrush.com/" target="_blank" rel="noopener">
+                <svg class="tool__logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#tool-semrush"/></svg>
+                <span class="tool__name">Semrush</span>
+                <svg class="tool__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="tool__note">Keyword and site-audit tracking</span><span class="u-sr"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li class="tool tool--hotjar">
+              <a class="tool__block" href="https://www.hotjar.com/" target="_blank" rel="noopener">
+                <svg class="tool__logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#tool-hotjar"/></svg>
+                <span class="tool__name">Hotjar</span>
+                <svg class="tool__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="tool__note">Heatmaps and session recordings</span><span class="u-sr"> (opens in a new tab)</span>
+              </a>
+            </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ============================================================== -->
+    <section class="home-faq" id="faq" aria-labelledby="faq-title">
+      <div class="home-faq__inner container">
+        <div class="home-faq__intro">
+          <span class="badge badge--tint">FAQ</span>
+          <h2 class="home-faq__title u-h2" id="faq-title" data-reveal>Figma to Astro questions.</h2>
+          <p class="home-faq__lead u-body-4">Not sure if Astro is right for you? Ask us on a call.</p>
+          <a class="btn btn--primary" data-roll href="book-a-call">Book a call
+            <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+        </div>
+        <div class="home-faq__list">
+          <details class="home-faq__item" name="home-faq" open>
+            <summary class="home-faq__q"><span>What is Astro?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>Astro is a framework for building websites. It turns your pages into plain HTML and only sends JavaScript for the parts that need it, which keeps pages light.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>Can our team edit the site without a developer?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>Yes, if we connect a CMS. Your team can then edit text, images and posts in a dashboard such as Sanity. Changes to the layout itself still need a developer.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>Will an Astro site be faster than our current one?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>Often, because there is less code to load. The result also depends on your images, fonts, hosting and tracking scripts, so we measure your current site before we promise anything.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>Where will the site be hosted?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>On the host that suits your team, such as Netlify, Vercel or Cloudflare. We set it up in your own account.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>How much does it cost, and how long does it take?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>It depends on the number of pages, the CMS and the interactions. Send us your design and we’ll reply with a build plan, a timeline and a fixed quote.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>What do you need from us to get started?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>Ideally a Figma file with desktop, tablet and mobile designs. Our <a class="process-step__link" href="figma-design-requirements">Figma design requirements</a> list what helps most, and the <a class="process-step__link" href="project-checklist">project checklist</a> covers everything beyond the design.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact ========================================================== -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__inner container">
+        <div class="contact__intro">
+          <span class="badge badge--tint">Contact</span>
+          <h2 class="contact__title u-h2" id="contact-title" data-reveal>Let’s build your next website.</h2>
+          <p class="contact__lead u-body-4">Tell us a little about your project. We reply within <br class="contact__break">one business day.</p>
+          <ol class="contact__steps contact__steps--squares">
+            <li>We review your brief and designs</li>
+            <li>A short call to agree scope and timeline</li>
+            <li>You get a fixed quote, then we start building</li>
+          </ol>
+        </div>
+
+        <!-- Highlighted email (shown while the form is switched off) -->
+        <div class="mail-card u-grid-bg">
+          <span class="mail-card__label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Email us directly
+          </span>
+          <a class="mail-card__email" href="mailto:moshfequr@miniflow.agency?subject=New%20project%20enquiry">moshfequr@miniflow.agency</a>
+          <p class="mail-card__text">Share your designs, timeline and budget. A real person replies within one business day.</p>
+          <div class="mail-card__actions">
+            <a class="btn btn--secondary" data-roll href="mailto:moshfequr@miniflow.agency?subject=New%20project%20enquiry">Send an email
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+            <button class="btn btn--ghost-light" data-roll type="button" id="copy-email" data-email="moshfequr@miniflow.agency">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V4H4v12h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span data-roll-label>Copy email</span></button>
+            <span class="u-sr" id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Footer ============================================================= -->
+  <footer class="foot">
+    <div class="foot__edge" aria-hidden="true"></div>
+    <div class="foot__body u-grid-bg">
+      <div class="container">
+        <div class="foot__top">
+          <div class="foot__brand">
+            <a class="logo" data-roll href="./" aria-label="Miniflow home">
+              <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="7"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+              <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+            </a>
+            <p class="foot__line">Webflow, Astro and Next.js websites for marketing teams and agencies.</p>
+          </div>
+          <a class="btn btn--secondary" data-roll href="book-a-call">Book a call
+            <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+        </div>
+
+        <nav class="foot__grid" aria-label="Footer">
+          <div class="foot__cell">
+            <h2 class="foot__heading">Explore</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="./#services" data-roll>Services</a></li>
+              <li><a href="projects" data-roll>Projects</a></li>
+              <li><a href="reviews" data-roll>Reviews</a></li>
+            </ul>
+          </div>
+          <div class="foot__cell">
+            <h2 class="foot__heading">What we build</h2>
+            <ul class="foot__list foot__list--plain" role="list">
+              <li>Webflow websites</li>
+              <li>Astro websites</li>
+              <li>Next.js websites</li>
+              <li>Sanity CMS setups</li>
+              <li>Marketing integrations</li>
+            </ul>
+          </div>
+          <div class="foot__cell">
+            <h2 class="foot__heading">Resources</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="webflow-launch-checklist" data-roll>Launch checklist</a></li>
+              <li><a href="wordpress-to-webflow-migration" data-roll>Migration guide</a></li>
+              <li><a href="figma-design-requirements" data-roll>Figma requirements</a></li>
+              <li><a href="project-checklist" data-roll>Project checklist</a></li>
+            </ul>
+          </div>
+          <div class="foot__cell">
+            <h2 class="foot__heading">Get in touch</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="mailto:moshfequr@miniflow.agency" data-roll>Email us</a></li>
+              <li><a href="./#contact" data-roll>Send a brief</a></li>
+              <li><a href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" data-roll>LinkedIn<span class="u-sr"> (opens in a new tab)</span><span class="foot__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" fill="currentColor"/></svg></span></a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="foot__bottom">
+          <p class="foot__copy">© 2026 Miniflow. All rights reserved.</p>
+          <nav aria-label="Legal">
+            <ul class="foot__legal" role="list">
+              <li><a href="privacy-policy" data-roll>Privacy</a></li>
+              <li><a href="terms-of-use" data-roll>Terms</a></li>
+              <li><a href="cookie-policy" data-roll>Cookies</a></li>
+              <li><a href="accessibility-statement" data-roll>Accessibility</a></li>
+            </ul>
+          </nav>
+          <a class="foot__totop" data-roll data-swap="up" href="#main">Back to top
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Copy the email address to the clipboard
+    (function () {
+      var btn = document.getElementById('copy-email');
+      if (!btn || !navigator.clipboard) return;
+      var label = btn.querySelector('[data-roll-label]');
+      var status = document.getElementById('copy-status');
+      function setLabel(text) {
+        if (window.mfRoll) window.mfRoll.setText(label, text);
+        else label.textContent = text;
+      }
+      btn.addEventListener('click', function () {
+        navigator.clipboard.writeText(btn.dataset.email).then(function () {
+          // keep the button exactly as wide as "Copy email" while it says "Copied!"
+          if (!btn.style.width) btn.style.width = btn.getBoundingClientRect().width + 'px';
+          setLabel('Copied!');
+          status.textContent = 'Email address copied to clipboard';
+          // restart the thumbs-up blink-and-fly-away animation
+          btn.classList.remove('is-copied');
+          void btn.offsetWidth;
+          btn.classList.add('is-copied');
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            setLabel('Copy email');
+            status.textContent = '';
+            btn.classList.remove('is-copied');
+            btn.style.width = '';
+          }, 1600);
+        });
+      });
+    })();
+
+  </script>
+</body>
+</html>

@@ -198,8 +198,8 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 .nav__links > li:nth-child(4),
 .nav__center > li:nth-child(4) { --i: 3; }
 
-/* Resources dropdown -------------------------------------------------------
-   "Resources" is a button that only opens the menu: on hover (mouse), or on
+/* Services and Resources dropdowns -------------------------------------------------------
+   Both are buttons that only open their menu: on hover (mouse), or on
    click, tap or Enter, handled by js/nav-menu.js. */
 .nav__item--menu {
   position: relative;
@@ -235,7 +235,7 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 
 .nav__menu-btn:is(:hover, :focus-visible) { color: var(--color-ink); }
 
-/* "Resources" button: looks like the links beside it */
+/* The button looks like the links beside it */
 .nav__item--menu > .nav__trigger {
   gap: 6px;
   padding-right: 3.5px;
@@ -293,6 +293,8 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 /* The right-hand copy sits at the edge of the screen: align its menu right */
 .nav__links .nav__menu { left: auto; right: 0; transform: translateY(6px); }
 .nav__links .nav__item--menu.is-open > .nav__menu { transform: none; }
+/* Services is the first link, so its menu opens to the right instead */
+.nav__links > li:first-child .nav__menu { left: 0; right: auto; }
 
 .nav__item--menu.is-open :is(.nav__menu-btn, .nav__chevron) svg { transform: rotate(180deg); }
 
@@ -373,6 +375,7 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 /* Very small phones: Reviews is one scroll away, so it gives up its place */
 @media (max-width: 359px) {
   .nav__links:has(> li:nth-child(4)) > li:nth-child(3) { display: none; }
+  .nav__links > li:first-child .nav__menu { left: -31px; } /* keeps the menu on the screen */
 }
 
 /* Title reveal (js/reveal.js) ---------------------------------------------- */
@@ -1019,6 +1022,7 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 }
 
 .stack-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -1054,6 +1058,54 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   margin: 0;
   color: var(--color-gray-300);
   font-size: var(--text-body-2);
+}
+
+/* The link's ::after covers the card, so the whole card opens the service page. */
+.stack-card__link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  color: var(--color-secondary);
+  font-size: var(--text-body-2);
+  font-weight: 600;
+}
+
+.stack-card__link .roll { --roll-copy: var(--color-white); } /* the letters that roll in */
+
+
+.stack-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.stack-card__link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.stack-card__link:focus-visible { outline: none; }
+
+.stack-card:has(.stack-card__link:focus-visible) {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+/* Hovering anywhere on the card plays the link animation. */
+@media (prefers-reduced-motion: no-preference) {
+  .stack-card:hover .stack-card__link .roll__char {
+    transform: translateY(-100%);
+    transition-delay: calc(var(--i) * 25ms);
+  }
+
+  .stack-card:hover .stack-card__link .swap__icon {
+    transform: translateX(100%);
+    transition-delay: 50ms;
+  }
 }
 
 @media (max-width: 991px) {

@@ -46,6 +46,24 @@
   color: var(--color-white);
 }
 
+.cmp-bar__view { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-7); }
+
+/* On/off switch: the track and knob are drawn with ::before and ::after */
+.cmp-bar .cmp-bar__switch {
+  position: relative;
+  padding: var(--space-2) 0 var(--space-2) 44px;
+  border-color: transparent;
+  background: none;
+  font-weight: 600;
+}
+
+.cmp-bar__switch::before,
+.cmp-bar__switch::after { content: ""; position: absolute; top: 50%; left: 0; border-radius: var(--radius-button); transition: background-color var(--duration-fast), transform var(--duration-fast); }
+.cmp-bar__switch::before { width: 36px; height: 20px; margin-top: -10px; background: var(--color-gray-500); }
+.cmp-bar__switch::after { width: 14px; height: 14px; margin: -7px 0 0 3px; background: var(--color-white); }
+.cmp-bar__switch[aria-checked="true"]::before { background: var(--color-primary-strong); }
+.cmp-bar__switch[aria-checked="true"]::after { transform: translateX(16px); }
+
 /* The two lists */
 .cmp-part { padding: var(--space-12) var(--section-inline); scroll-margin-top: 40px; }
 .cmp-part + .cmp-part { border-top: 1px solid var(--color-border); background: var(--color-surface-gray); }
@@ -113,3 +131,64 @@
   border: 0;
   transform-origin: 0 0;
 }
+
+/* Device mockup: the device is drawn over the frame, at real size, and scaled
+   together with it (js/components.js sets sizes, position and the bar colour).
+   Its bezel covers the frame's edges; clicks and scrolling pass through. */
+.cmp__stage--device { background: radial-gradient(80% 90% at 50% 40%, #FBFCFA, #DDE2DC); }
+.cmp__stage--device .cmp__frame { background: var(--color-light); }
+.cmp__stage--device:has(.cmp__device--phone) .cmp__frame { border-radius: 0 0 46px 46px; }
+.cmp__stage--device:has(.cmp__device--tablet) .cmp__frame { border-radius: 0 0 20px 20px; }
+.cmp__device { display: none; }
+
+.cmp__stage--device .cmp__device {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  border: solid #060708;
+  pointer-events: none;
+  transform-origin: 0 0;
+  /* dark seam, metal edge, outer line, then the shadow on the background */
+  box-shadow: 0 0 0 1px #2A2D2F, 0 0 0 4px #A9AEB0, 0 0 0 5px #7B8183, 0 12px 24px rgb(12 24 16 / 0.14), 0 48px 80px -12px rgb(12 24 16 / 0.34);
+}
+
+.cmp__stage--device .cmp__device--phone { border-radius: 62px; }
+.cmp__stage--device .cmp__device--tablet { border-radius: 44px; }
+.cmp__stage--device .cmp__device--laptop { border-radius: 30px 30px 0 0; box-shadow: 0 0 0 1px #2A2D2F, 0 0 0 3px #A9AEB0, 0 12px 24px rgb(12 24 16 / 0.12), 0 48px 80px -12px rgb(12 24 16 / 0.3); }
+
+/* Status bar */
+.device__bar { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; background: var(--color-light); color: #111; font-size: 15px; font-weight: 600; line-height: 1; }
+.device__bar svg { width: 66px; height: 14px; }
+.cmp__device--phone .device__bar { padding: 6px 26px 0 38px; border-radius: 51px 51px 0 0; font-size: 16px; }
+.cmp__device--tablet .device__bar { border-radius: 22px 22px 0 0; }
+.cmp__device--laptop .device__bar { border-radius: 16px 16px 0 0; }
+.cmp__device--laptop .device__bar :is(span, svg) { display: none; }
+
+/* Camera: an island on the phone, a notch on the laptop */
+.device__camera { display: none; position: absolute; top: 12px; left: 50%; width: 112px; height: 32px; border-radius: 16px; background: #060708; transform: translateX(-50%); }
+.device__camera::after { content: ""; position: absolute; top: 50%; right: 11px; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #33406B, #10131C 65%); }
+:is(.cmp__device--phone, .cmp__device--laptop) .device__camera { display: block; }
+.cmp__device--laptop .device__camera { top: -1px; width: 168px; height: 27px; border-radius: 0 0 11px 11px; }
+.cmp__device--laptop .device__camera::after { right: 50%; width: 8px; height: 8px; margin: -5px -4px 0 0; }
+
+/* Home bar: a mid grey that shows on light and dark components */
+.device__home { display: none; position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; border-radius: 3px; background: #8C9092; transform: translateX(-50%); }
+:is(.cmp__device--phone, .cmp__device--tablet) .device__home { display: block; }
+.cmp__device--tablet .device__home { width: 240px; }
+
+/* Side buttons */
+.device__key { display: none; position: absolute; width: 3px; background: linear-gradient(90deg, #6E7476, #B4B9BB); }
+.cmp__device--phone .device__key { display: block; left: -19px; border-radius: 2px 0 0 2px; }
+.cmp__device--phone .device__key:nth-of-type(2) { top: 128px; height: 30px; }
+.cmp__device--phone .device__key:nth-of-type(3) { top: 184px; height: 58px; }
+.cmp__device--phone .device__key:nth-of-type(4) { top: 256px; height: 58px; }
+.cmp__device--phone .device__key:nth-of-type(5) { top: 206px; left: auto; right: -19px; height: 92px; border-radius: 0 2px 2px 0; }
+
+/* Laptop base: a thin metal slab with the lip you open it by */
+.device__base { display: none; position: absolute; top: calc(100% + 14px); left: -118px; right: -118px; height: 24px; border-radius: 3px 3px 26px 26px; background: linear-gradient(#F4F6F6, #C9CED0 30%, #A4AAAD 78%, #7F8688); box-shadow: 0 22px 36px -10px rgb(12 24 16 / 0.4); }
+.device__base::after { content: ""; position: absolute; top: 0; left: 50%; width: 220px; height: 11px; border-radius: 0 0 11px 11px; background: linear-gradient(#8E9598, #B9BEC1); transform: translateX(-50%); }
+.cmp__device--laptop .device__base { display: block; }
+
+/* Device name and screen size, in one line above the device */
+.cmp__size { display: none; }
+.cmp__stage--device .cmp__size { position: absolute; top: 24px; right: 0; left: 0; display: flex; justify-content: center; align-items: baseline; gap: var(--space-3); margin: 0; color: var(--color-dark-green); font-size: var(--text-body-2); line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }

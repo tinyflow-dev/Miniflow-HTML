@@ -263,7 +263,7 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   top: 100%;
   left: 50%;
   z-index: 10;
-  width: min(268px, calc(100vw - 2rem));
+  width: min(292px, calc(100vw - 2rem));
   padding-top: 11.4px; /* bridge so hover doesn't drop in the gap */
   opacity: 0;
   visibility: hidden;
@@ -324,6 +324,32 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 .nav__menu-title { font-size: var(--text-body-2); font-weight: 600; }
 .nav__menu-text { color: var(--color-gray-500); font-size: var(--text-body-1); }
 
+/* Each menu item has a small square bullet (as in the contact steps). On hover
+   or keyboard focus it grows down to the bottom of the subtext, then shrinks back. */
+.nav__menu-link {
+  grid-template-columns: 8px minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: start;
+}
+.nav__menu-link::before {
+  content: "";
+  grid-row: 1 / span 2;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.42em; /* level with the title text */
+  background: var(--color-primary);
+  transition: height var(--duration-base) ease;
+}
+.nav__menu-link:is(:hover, :focus-visible)::before {
+  height: calc(100% - 0.42em - 0.3em);
+}
+.nav__menu-title,
+.nav__menu-text { grid-column: 2; }
+@media (prefers-reduced-motion: reduce) {
+  .nav__menu-link::before { transition: none; }
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   .nav__menu,
   .nav__item--menu:hover > .nav__menu,
@@ -375,7 +401,7 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 /* Very small phones: Reviews is one scroll away, so it gives up its place */
 @media (max-width: 359px) {
   .nav__links:has(> li:nth-child(4)) > li:nth-child(3) { display: none; }
-  .nav__links > li:first-child .nav__menu { left: -31px; } /* keeps the menu on the screen */
+  .nav__links > li:first-child .nav__menu { left: -55px; } /* keeps the menu on the screen */
 }
 
 /* Title reveal (js/reveal.js) ---------------------------------------------- */
@@ -2280,4 +2306,49 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 
 @media (max-width: 359px) {
   .foot__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Integrations: link to the full list, under the title */
+.integrations__more { margin: 0; max-width: 34ch; color: var(--color-gray-500); line-height: 1.55; }
+.integrations__link { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); color: var(--color-primary-strong); font-weight: 600; }
+.integrations__link svg { width: 16px; height: 16px; }
+.integrations__link .roll { --roll-copy: var(--color-dark-green); }
+
+/* Integrations, option B: a logo wall with a "+ more" tile ------------------ */
+
+.intwall {
+  --grid-line: rgb(198 246 214 / 0.06);
+  padding: var(--section-block) var(--section-inline);
+  background-color: var(--color-dark-green);
+  color: var(--color-white);
+}
+
+.intwall__inner { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-10) var(--space-12); align-items: center; }
+.intwall__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+.intwall__title { margin: 0; max-width: 14ch; color: var(--color-white); text-wrap: balance; }
+.intwall__lead { margin: 0 0 var(--space-3); max-width: 40ch; color: var(--color-mint); }
+
+.intwall__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.intwall__tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); aspect-ratio: 1; padding: var(--space-4); border-radius: var(--radius-button); background: var(--color-white); color: var(--color-dark-green); font-size: var(--text-body-1); font-weight: 600; text-align: center; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.intwall__tile svg { width: 32px; height: 32px; fill: currentColor; }
+.intwall__tile:hover { transform: translateY(-4px); }
+
+.intwall__tile--more { padding: 0; background: var(--color-secondary); }
+.intwall__tile--more a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); width: 100%; height: 100%; color: var(--color-dark-green); }
+.intwall__tile--more strong { font-family: var(--font-serif); font-size: var(--text-h3); font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
+.intwall__tile--more a:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intwall__tile { transition: none; }
+  .intwall__tile:hover { transform: none; }
+}
+
+@media (max-width: 991px) {
+  .intwall__inner { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 479px) {
+  .intwall__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .intwall__tile { font-size: var(--text-body-5); }
+  .intwall__tile svg { width: 26px; height: 26px; }
 }

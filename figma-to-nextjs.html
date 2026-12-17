@@ -62,7 +62,6 @@
   <script src="js/nav-menu.js" defer></script>
   <script src="js/reveal.js" defer></script>
   <script src="js/foot-edge.js" defer></script>
-  <script src="js/handoff.js" defer></script>
   <script>
     /* Title reveal: hide titles before first paint (unless reduced motion);
        show them anyway if js/reveal.js hasn't run within 3s. */
@@ -151,6 +150,7 @@
               <li><a class="nav__menu-link" href="figma-to-astro" tabindex="-1"><span class="nav__menu-title">Figma to Astro</span><span class="nav__menu-text">Light, fast sites you own</span></a></li>
               <li><a class="nav__menu-link" href="figma-to-nextjs" tabindex="-1"><span class="nav__menu-title">Figma to Next.js</span><span class="nav__menu-text">Sites with logins or live data</span></a></li>
               <li><a class="nav__menu-link" href="sanity-cms" tabindex="-1"><span class="nav__menu-title">Sanity CMS</span><span class="nav__menu-text">Easy editing for custom sites</span></a></li>
+              <li><a class="nav__menu-link" href="integrations" tabindex="-1"><span class="nav__menu-title">Integrations</span><span class="nav__menu-text">Analytics, CRM, email and more</span></a></li>
               <li><a class="nav__menu-link" href="./#services" tabindex="-1"><span class="nav__menu-title">All services</span><span class="nav__menu-text">Everything we build</span></a></li>
             </ul>
           </div>
@@ -179,6 +179,7 @@
                 <li><a class="nav__menu-link" href="figma-to-astro"><span class="nav__menu-title">Figma to Astro</span><span class="nav__menu-text">Light, fast sites you own</span></a></li>
                 <li><a class="nav__menu-link" href="figma-to-nextjs"><span class="nav__menu-title">Figma to Next.js</span><span class="nav__menu-text">Sites with logins or live data</span></a></li>
                 <li><a class="nav__menu-link" href="sanity-cms"><span class="nav__menu-title">Sanity CMS</span><span class="nav__menu-text">Easy editing for custom sites</span></a></li>
+                <li><a class="nav__menu-link" href="integrations"><span class="nav__menu-title">Integrations</span><span class="nav__menu-text">Analytics, CRM, email and more</span></a></li>
                 <li><a class="nav__menu-link" href="./#services"><span class="nav__menu-title">All services</span><span class="nav__menu-text">Everything we build</span></a></li>
               </ul>
             </div>
@@ -218,27 +219,37 @@
             <a class="btn" data-roll href="#work">See our work</a>
           </div>
         </div>
-        <figure class="handoff">
-          <div class="handoff__stage">
-            <div class="handoff__side handoff__side--live" aria-hidden="true">
-              <div class="handoff__bar"><span></span><span>Live in Next.js</span></div>
-              <div class="handoff__page">
-                <p class="handoff__title">Good morning, Maya.<br>Here’s how this<br>week is going.</p>
-                <div class="handoff__app"><span class="handoff__chart"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="handoff__stats"><i></i><i></i><i></i></span></div>
+        <figure class="f2w" role="img" aria-label="A Figma design turned into Next.js code, then running as a live web app">
+          <div class="f2w__stage" aria-hidden="true">
+            <div class="f2w__card f2w__card--figma">
+              <span class="f2w__badge"><svg viewBox="0 0 38 57" aria-hidden="true"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1ABCFE"/><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0ACF83"/><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#FF7262"/><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#F24E1E"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#A259FF"/></svg></span>
+              <p class="f2w__bar"><span>Design</span><span class="f2w__file">Dashboard.fig</span></p>
+              <div class="f2w__canvas">
+                <span class="f2w__frame">Dashboard, 1440</span>
+                <div class="f2w__page">
+                  <p class="f2w__title">Good morning, Maya.<span class="f2w__select"><i></i><i></i><i></i><i></i></span></p>
+                  <div class="f2w__app"><span class="f2w__chart"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="f2w__stats"><i></i><i></i><i></i></span></div>
+                </div>
               </div>
             </div>
-            <div class="handoff__side handoff__side--figma" aria-hidden="true">
-              <div class="handoff__bar"><span>Design in Figma</span></div>
-              <div class="handoff__page">
-                <span class="handoff__frame">Dashboard, 1440</span>
-                <p class="handoff__title">Good morning, Maya.<br>Here’s how this<br>week is going.<span class="handoff__select"><i></i><i></i><i></i><i></i></span></p>
-                <div class="handoff__app"><span class="handoff__chart"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="handoff__stats"><i></i><i></i><i></i></span></div>
+            <div class="f2w__card f2w__card--live">
+              <span class="f2w__badge"><img src="assets/stack/next.png" alt="" width="48" height="48"></span>
+              <p class="f2w__bar"><span>Live</span><span class="f2w__url"><i></i>yoursite.com</span></p>
+              <div class="f2w__canvas">
+                <div class="f2w__page">
+                  <p class="f2w__title">Good morning, Maya.</p>
+                  <div class="f2w__app"><span class="f2w__chart"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="f2w__stats"><i></i><i></i><i></i></span></div>
+                </div>
               </div>
             </div>
-            <input class="handoff__range" type="range" min="4" max="96" value="52" aria-label="Compare the Figma design with the Next.js website">
-            <span class="handoff__line" aria-hidden="true"><span class="handoff__handle"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+            <span class="f2w__link f2w__link--down"></span>
+            <span class="f2w__link f2w__link--up"></span>
+            <div class="f2w__code">
+              <span class="f2w__badge f2w__badge--code"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <p class="f2w__bar"><span>Code</span><span class="f2w__file">page.tsx</span></p>
+              <ol class="f2w__lines"><li style="--n:0"><span class="f2w__in" style="--d:0"><span class="f2w__key">export default async function</span> Page() {</span></li><li style="--n:1"><span class="f2w__in" style="--d:1"><span class="f2w__key">const</span> week = <span class="f2w__key">await</span> getStats();</span></li><li style="--n:2"><span class="f2w__in" style="--d:1"><span class="f2w__key">return</span> <span class="f2w__tag">&lt;Dashboard</span> <span class="f2w__attr">data</span>={week} <span class="f2w__tag">/&gt;</span>;</span></li><li style="--n:3"><span class="f2w__in" style="--d:0">}<b class="f2w__caret"></b></span></li></ol>
+            </div>
           </div>
-          <figcaption class="handoff__note">Drag to compare the design with the finished page.</figcaption>
         </figure>
       </div>
     </header>

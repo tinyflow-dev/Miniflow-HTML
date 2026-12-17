@@ -15,7 +15,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 # Pages visitors can reach from the menus and footer (plus the 404 page)
 LIVE = {'index': 'Homepage', 'projects': 'Projects', 'reviews': 'Reviews', 'book-a-call': 'Book a call',
         'figma-to-webflow': 'Figma to Webflow', 'figma-to-astro': 'Figma to Astro', 'figma-to-nextjs': 'Figma to Next.js',
-        'sanity-cms': 'Sanity CMS',
+        'sanity-cms': 'Sanity CMS', 'integrations': 'Integrations',
         'webflow-launch-checklist': 'Launch checklist', 'project-checklist': 'Project checklist',
         'figma-design-requirements': 'Figma requirements', 'wordpress-to-webflow-migration': 'Migration guide',
         'privacy-policy': 'Privacy', 'terms-of-use': 'Terms', 'cookie-policy': 'Cookies',
@@ -30,7 +30,7 @@ DRAFT = {'about': 'About', 'blog': 'Blog', 'resources': 'Resources', 'pricing': 
          'blog/wordpress-to-webflow-migration-checklist': 'Blog post: migration checklist'}
 # Sections taken off every page, kept only so the components page can show them
 ARCHIVE = {'archive/closing-banner': 'Removed from the site', 'archive/homepage': 'Removed from the site',
-           'archive/contact-form': 'Removed from the site'}
+           'archive/contact-form': 'Removed from the site', 'archive/service-headers': 'Removed from the site'}
 NAMES = {**LIVE, **DRAFT, **ARCHIVE}
 POST = 'blog/wordpress-to-webflow-migration-checklist'
 VOID = {'img', 'br', 'meta', 'link', 'input', 'hr', 'source', 'base', 'col', 'embed', 'wbr'}
@@ -138,7 +138,9 @@ C = [
     S('Reviews: one large, two small', 'The current reviews section, with a lime lead review.', 'voices', 'index'),
     S('Reviews: full-width rows', 'One review per row, with a coloured client panel.', 'stories', 'reviews', pad=True),
     S('Tech stack cards', 'Dark section listing the platforms you build on.', 'stack', 'index'),
-    S('Integrations, brand colours', 'Raised tool blocks with each logo in its own colour.', 'integrations.integrations--brand', 'index'),
+    S('Integrations, brand colours', 'Raised tool blocks with each logo in its own colour.', 'integrations.integrations--brand', 'archive/homepage'),
+    S('Integrations, logo wall', 'Logo tiles with a +more tile that links to the Integrations page.', 'intwall', 'index'),
+    S('Integrations list', 'One row per type of tool, with a title on the left and tool blocks on the right.', 'integ-group', 'integrations', wrap='<div class="integ integrations--brand"><div class="container">{x}</div></div>'),
     S("What's included", 'Two rows of moving labels with a pause button.', 'coverage', 'index', inline='coverage__toggle'),
     S('Contact section', 'Intro with three steps and the email card. The original closing block.', 'contact', 'index', inline='copy-email'),
     S('Closing banner', 'Dark banner with a Book a call button. Removed from every page, kept here only.', 'cta', 'archive/closing-banner'),
@@ -148,8 +150,12 @@ C = [
     S('Tickable launch checklist', 'Checklist visitors can tick off, with a progress bar. One group shown.', 'lc-progress', 'webflow-launch-checklist', wrap=CHECK, show='req-group'),
     S('Process steps', 'Numbered steps in a row, at the end of the guides.', 'req-steps', 'webflow-launch-checklist'),
     S('Why migrate', 'Reasons and requirements, at the top of the migration guide.', 'mig-why', 'wordpress-to-webflow-migration'),
-    S('Service page header', 'Headline beside a Figma and Webflow picture you can drag to compare.', 'svc-hero', 'figma-to-webflow', js=['handoff']),
-    S('CMS page header', 'Headline beside a small editor that updates the sample page as you type.', 'svc-hero', 'sanity-cms', js=['live-edit']),
+    S('Service page header', 'Headline beside a design and live picture you can drag to compare.', 'svc-hero', 'archive/service-headers', has='handoff', js=['handoff']),
+    S('Figma to Astro header', 'Headline beside a picture of a Figma design turning into an Astro component, then a live site.', 'svc-hero', 'figma-to-astro', has='assets/stack/astro.png'),
+    S('Figma to Next.js header', 'Headline beside a picture of a Figma design turning into Next.js code, then a live web app.', 'svc-hero', 'figma-to-nextjs', has='assets/stack/next.png'),
+    S('Sanity CMS header', 'Headline beside a picture of content in Sanity Studio, the code that fetches it and the live site.', 'svc-hero', 'sanity-cms', has='assets/stack/sanity.png'),
+    S('Figma to Webflow header', 'Headline beside a picture of a Figma design turning into code, then a live Webflow site.', 'svc-hero', 'figma-to-webflow', has='assets/stack/webflow.png'),
+    S('CMS page header', 'Headline beside a small editor that updates the sample page as you type.', 'svc-hero', 'archive/service-headers', has='class="studio"', js=['live-edit']),
     S('Figma to Webflow table', 'What each part of a design file becomes on the site.', 'svc-map', 'figma-to-webflow'),
     S('Platform choice', 'Two cards that help visitors pick between platforms.', 'svc-pick', 'figma-to-astro'),
     S('Code and hosting', 'The path from GitHub to the live site, and the hosts to choose from.', 'svc-ship', 'figma-to-nextjs'),
@@ -251,7 +257,7 @@ for c in C:
     (used if c['live'] else unused).append(c)
 
 # Tell the person running this about sections nobody has listed yet
-covered |= {'mf-hero', 'mf-columns', 'skip-link', 'req', 'container', 'options-intro'}
+covered |= {'mf-hero', 'mf-columns', 'skip-link', 'req', 'container', 'options-intro', 'integ'}
 for key, t in PAGES.items():
     for n in t.nodes:
         if n.top and key != 'style-guide' and n.cls and n.cls[0] not in covered and not set(n.cls) & covered and n.tag not in ('script', 'noscript', 'svg'):

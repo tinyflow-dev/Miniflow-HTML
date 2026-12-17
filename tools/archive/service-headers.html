@@ -1,0 +1,91 @@
+<!-- Not a page on the site. Removed sections kept for the components page
+     (tools/build-components.py reads this file). -->
+<link rel="stylesheet" href="css/style-guide.css">
+<link rel="stylesheet" href="css/home-update.css">
+<link rel="stylesheet" href="css/figma-requirements.css">
+<link rel="stylesheet" href="css/service-page.css">
+<script src="js/roll.js" defer></script>
+<script src="js/handoff.js" defer></script>
+<script src="js/live-edit.js" defer></script>
+<body>
+  <main>
+    <header class="req-hero svc-hero">
+      <div class="container">
+        <div class="svc-hero__text">
+          <span class="badge badge--tint">Next.js development</span>
+          <h1 class="svc-hero__title u-h1" data-reveal>Figma to Next.js development</h1>
+          <p class="req-hero__lead u-body-4">Send us your Figma file. We build it in Next.js, for websites that need logins, live data or other features beyond standard pages.</p>
+          <div class="req-hero__actions">
+            <a class="btn btn--primary" data-roll href="book-a-call">Book a call
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+            <a class="btn" data-roll href="#work">See our work</a>
+          </div>
+        </div>
+        <figure class="handoff">
+          <div class="handoff__stage">
+            <div class="handoff__side handoff__side--live" aria-hidden="true">
+              <div class="handoff__bar"><span></span><span>Live in Next.js</span></div>
+              <div class="handoff__page">
+                <p class="handoff__title">Good morning, Maya.<br>Here’s how this<br>week is going.</p>
+                <div class="handoff__app"><span class="handoff__chart"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="handoff__stats"><i></i><i></i><i></i></span></div>
+              </div>
+            </div>
+            <div class="handoff__side handoff__side--figma" aria-hidden="true">
+              <div class="handoff__bar"><span>Design in Figma</span></div>
+              <div class="handoff__page">
+                <span class="handoff__frame">Dashboard, 1440</span>
+                <p class="handoff__title">Good morning, Maya.<br>Here’s how this<br>week is going.<span class="handoff__select"><i></i><i></i><i></i><i></i></span></p>
+                <div class="handoff__app"><span class="handoff__chart"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="handoff__stats"><i></i><i></i><i></i></span></div>
+              </div>
+            </div>
+            <input class="handoff__range" type="range" min="4" max="96" value="52" aria-label="Compare the Figma design with the Next.js website">
+            <span class="handoff__line" aria-hidden="true"><span class="handoff__handle"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+          </div>
+          <figcaption class="handoff__note">Drag to compare the design with the finished page.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <header class="req-hero svc-hero">
+      <div class="container">
+        <div class="svc-hero__text">
+          <span class="badge badge--tint">CMS development</span>
+          <h1 class="svc-hero__title u-h1" data-reveal>Sanity CMS development</h1>
+          <p class="req-hero__lead u-body-4">We set up Sanity so your team can edit content in a dashboard made for them, and connect it to your Astro or Next.js website.</p>
+          <div class="req-hero__actions">
+            <a class="btn btn--primary" data-roll href="book-a-call">Book a call
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+            <a class="btn" data-roll href="#compare">Compare with Webflow</a>
+          </div>
+        </div>
+        <div class="studio" data-tag="guide">
+          <div class="studio__stage">
+            <div class="studio__editor">
+              <p class="studio__bar">Edit in Sanity</p>
+              <div class="studio__form">
+                <label class="studio__label" for="studio-headline">Headline</label>
+                <textarea class="studio__input" id="studio-headline" rows="3" maxlength="60" spellcheck="false" autocomplete="off">How to plan a website launch</textarea>
+                <fieldset class="studio__group">
+                  <legend class="studio__label">Category</legend>
+                  <label class="studio__option"><input type="radio" name="studio-tag" value="Guide" checked><span>Guide</span></label>
+                  <label class="studio__option"><input type="radio" name="studio-tag" value="News"><span>News</span></label>
+                  <label class="studio__option"><input type="radio" name="studio-tag" value="Story"><span>Story</span></label>
+                </fieldset>
+              </div>
+            </div>
+            <div class="studio__site">
+              <p class="studio__bar">Live on your website</p>
+              <div class="studio__page">
+                <span class="studio__photo" aria-hidden="true"></span>
+                <span class="studio__tag">Guide</span>
+                <p class="studio__headline">How to plan a website launch</p>
+                <span class="studio__lines" aria-hidden="true"><i></i><i></i><i></i></span>
+              </div>
+            </div>
+          </div>
+          <p class="studio__note">Try it: change the headline or category and watch the page update.</p>
+        </div>
+      </div>
+    </header>
+  </main>
+</body>

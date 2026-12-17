@@ -255,7 +255,7 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   top: 100%;
   left: 50%;
   z-index: 10;
-  width: min(268px, calc(100vw - 2rem));
+  width: min(292px, calc(100vw - 2rem));
   padding-top: 11.4px; /* bridge so hover doesn't drop in the gap */
   opacity: 0;
   visibility: hidden;
@@ -316,6 +316,31 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 .nav__menu-title { font-size: var(--text-body-2); font-weight: 600; }
 .nav__menu-text { color: var(--color-gray-500); font-size: var(--text-body-1); }
 
+/* Each menu item has a small square bullet (as in the contact steps). On hover
+   or keyboard focus it grows down to the bottom of the subtext, then shrinks back. */
+.nav__menu-link {
+  grid-template-columns: 8px minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: start;
+}
+.nav__menu-link::before {
+  content: "";
+  grid-row: 1 / span 2;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.42em; /* level with the title text */
+  background: var(--color-primary);
+  transition: height var(--duration-base) ease;
+}
+.nav__menu-link:is(:hover, :focus-visible)::before {
+  height: calc(100% - 0.42em - 0.3em);
+}
+.nav__menu-title,
+.nav__menu-text { grid-column: 2; }
+@media (prefers-reduced-motion: reduce) {
+  .nav__menu-link::before { transition: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nav__menu,
   .nav__item--menu:hover > .nav__menu,
@@ -367,7 +392,7 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 /* Very small phones: Reviews is one scroll away, so it gives up its place */
 @media (max-width: 359px) {
   .nav__links:has(> li:nth-child(4)) > li:nth-child(3) { display: none; }
-  .nav__links > li:first-child .nav__menu { left: -31px; } /* keeps the menu on the screen */
+  .nav__links > li:first-child .nav__menu { left: -55px; } /* keeps the menu on the screen */
 }
 
 /* Title reveal (js/reveal.js) ---------------------------------------------- */

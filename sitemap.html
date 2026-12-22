@@ -56,7 +56,7 @@
   <link rel="stylesheet" href="css/style-guide.css">
   <link rel="stylesheet" href="css/home-update.css">
   <link rel="stylesheet" href="css/figma-requirements.css">
-  <link rel="stylesheet" href="css/sitemap.css?v=4">
+  <link rel="stylesheet" href="css/sitemap.css?v=5">
   <script src="js/roll.js" defer></script>
   <script src="js/nav-menu.js" defer></script>
   <script src="js/reveal.js" defer></script>
@@ -200,7 +200,7 @@
       <div class="container">
         <span class="badge badge--tint">Sitemap</span>
         <h1 class="req-hero__title u-h2" data-reveal>Every page on the site</h1>
-        <p class="req-hero__lead u-body-4">All <strong class="smap-total">21</strong> pages of the Miniflow website, grouped by what they are for.</p>
+        <p class="req-hero__lead u-body-4">All <strong class="smap-total">22</strong> pages of the Miniflow website, grouped by what they are for.</p>
       </div>
     </header>
 
@@ -211,8 +211,9 @@
         <ul role="list">
           <li><a href="#main-pages" data-roll>Main pages <span>4</span></a></li>
           <li><a href="#services" data-roll>Services <span>5</span></a></li>
-          <li><a href="#resources" data-roll>Resources <span>8</span></a></li>
-          <li><a href="#legal" data-roll>Legal <span>4</span></a></li>
+          <li><a href="#resources" data-roll>Resources <span>6</span></a></li>
+          <li><a href="#blog-posts" data-roll>Blog posts <span>2</span></a></li>
+          <li><a href="#legal" data-roll>Legal <span>5</span></a></li>
         </ul>
       </nav>
       <section class="smap-group" id="main-pages" aria-labelledby="main-pages-title">
@@ -296,7 +297,7 @@
       </section>
       <section class="smap-group" id="resources" aria-labelledby="resources-title">
         <div class="smap-group__head">
-          <h2 class="smap-group__title u-h3" id="resources-title">Resources <span class="smap-group__count">(8)</span></h2>
+          <h2 class="smap-group__title u-h3" id="resources-title">Resources <span class="smap-group__count">(6)</span></h2>
           <p class="smap-group__intro">Guides, checklists and articles you can use on your own project.</p>
         </div>
         <ul class="smap-grid" role="list">
@@ -312,20 +313,6 @@
               <span class="smap-card__top"><span class="smap-card__title">Blog</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
               <span class="smap-card__text" id="smap-blog">Practical guides and checklists from Miniflow for marketing teams and agencies planning, building and launching websites on Webflow.</span>
               <span class="smap-card__path" aria-hidden="true">/blog</span>
-            </a>
-          </li>
-          <li>
-            <a class="smap-card" href="blog/wordpress-to-webflow-migration-checklist" aria-label="WordPress to Webflow migration checklist page" aria-describedby="smap-blog-wordpress-to-webflow-migration-checklist">
-              <span class="smap-card__top"><span class="smap-card__title">WordPress to Webflow migration checklist</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
-              <span class="smap-card__text" id="smap-blog-wordpress-to-webflow-migration-checklist">Moving from WordPress to Webflow? The 12 things to check so you keep your rankings, leads and data: redirects, SEO, CMS, media, forms, tracking and launch.</span>
-              <span class="smap-card__path" aria-hidden="true">/blog/wordpress-to-webflow-migration-checklist</span>
-            </a>
-          </li>
-          <li>
-            <a class="smap-card" href="blog/webflow-vs-wordpress-for-marketing-teams" aria-label="Webflow vs WordPress page" aria-describedby="smap-blog-webflow-vs-wordpress-for-marketing-teams">
-              <span class="smap-card__top"><span class="smap-card__title">Webflow vs WordPress</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
-              <span class="smap-card__text" id="smap-blog-webflow-vs-wordpress-for-marketing-teams">Webflow vs WordPress for marketing teams: how they compare on editing, design, plugins, speed, SEO, security, CMS and cost, and when each is the right choice.</span>
-              <span class="smap-card__path" aria-hidden="true">/blog/webflow-vs-wordpress-for-marketing-teams</span>
             </a>
           </li>
           <li>
@@ -358,9 +345,31 @@
           </li>
         </ul>
       </section>
+      <section class="smap-group" id="blog-posts" aria-labelledby="blog-posts-title">
+        <div class="smap-group__head">
+          <h2 class="smap-group__title u-h3" id="blog-posts-title">Blog posts <span class="smap-group__count">(2)</span></h2>
+          <p class="smap-group__intro">Articles for marketing teams on Webflow, WordPress and moving between them.</p>
+        </div>
+        <ul class="smap-grid" role="list">
+          <li>
+            <a class="smap-card" href="blog/wordpress-to-webflow-migration-checklist" aria-label="WordPress to Webflow migration checklist page" aria-describedby="smap-blog-wordpress-to-webflow-migration-checklist">
+              <span class="smap-card__top"><span class="smap-card__title">WordPress to Webflow migration checklist</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-blog-wordpress-to-webflow-migration-checklist">Moving from WordPress to Webflow? The 12 things to check so you keep your rankings, leads and data: redirects, SEO, CMS, media, forms, tracking and launch.</span>
+              <span class="smap-card__path" aria-hidden="true">/blog/wordpress-to-webflow-migration-checklist</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="blog/webflow-vs-wordpress-for-marketing-teams" aria-label="Webflow vs WordPress page" aria-describedby="smap-blog-webflow-vs-wordpress-for-marketing-teams">
+              <span class="smap-card__top"><span class="smap-card__title">Webflow vs WordPress</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-blog-webflow-vs-wordpress-for-marketing-teams">Webflow vs WordPress for marketing teams: how they compare on editing, design, plugins, speed, SEO, security, CMS and cost, and when each is the right choice.</span>
+              <span class="smap-card__path" aria-hidden="true">/blog/webflow-vs-wordpress-for-marketing-teams</span>
+            </a>
+          </li>
+        </ul>
+      </section>
       <section class="smap-group" id="legal" aria-labelledby="legal-title">
         <div class="smap-group__head">
-          <h2 class="smap-group__title u-h3" id="legal-title">Legal <span class="smap-group__count">(4)</span></h2>
+          <h2 class="smap-group__title u-h3" id="legal-title">Legal <span class="smap-group__count">(5)</span></h2>
           <p class="smap-group__intro">How we handle your data and what you can expect from this site.</p>
         </div>
         <ul class="smap-grid" role="list">
@@ -390,6 +399,13 @@
               <span class="smap-card__top"><span class="smap-card__title">Accessibility statement</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
               <span class="smap-card__text" id="smap-accessibility-statement">Miniflow’s commitment to an accessible website: the standard we aim for, what we do, known limitations and how to report a problem.</span>
               <span class="smap-card__path" aria-hidden="true">/accessibility-statement</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="sitemap" aria-label="Sitemap page" aria-describedby="smap-sitemap">
+              <span class="smap-card__top"><span class="smap-card__title">Sitemap</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-sitemap">Every page on the Miniflow website in one place: services, projects, reviews, resources and legal pages.</span>
+              <span class="smap-card__path" aria-hidden="true">/sitemap</span>
             </a>
           </li>
         </ul>

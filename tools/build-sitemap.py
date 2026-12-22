@@ -44,7 +44,6 @@ PAGES = [
         ('terms-of-use', 'Terms of use'),
         ('cookie-policy', 'Cookie policy'),
         ('accessibility-statement', 'Accessibility statement'),
-        ('sitemap', 'Sitemap'),
     ]),
 ]
 

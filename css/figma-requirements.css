@@ -407,3 +407,7 @@
 @media (prefers-reduced-motion: reduce) {
   .req__toc-chevron { transition: none; }
 }
+
+/* Links inside intro text */
+.req-hero__lead a,
+.section-head__lead a { color: var(--color-primary-strong); text-decoration: underline; text-underline-offset: 3px; }

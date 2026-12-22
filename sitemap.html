@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    /* Clean URLs: show /projects instead of /projects.html in the address bar (live site only) */
+    (function (l) {
+      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) {
+        var s = document.createElement("script");
+        s.src = "js/local-links.js"; // local preview: link to the .html files
+        document.head.appendChild(s);
+        return;
+      }
+      var p = l.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+      if (p !== l.pathname) history.replaceState(null, "", p + l.search + l.hash);
+    })(location);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sitemap | Miniflow</title>
+  <meta name="description" content="Every page on the Miniflow website in one place: services, projects, reviews, resources and legal pages.">
+  <meta name="theme-color" content="#3D8956">
+
+  <link rel="canonical" href="https://miniflow.agency/sitemap">
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <!-- Web clip (iOS home screen) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Miniflow">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Social sharing (crawlers need absolute URLs) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Miniflow">
+  <meta property="og:url" content="https://miniflow.agency/sitemap">
+  <meta property="og:title" content="Sitemap | Miniflow">
+  <meta property="og:description" content="Every page on the Miniflow website in one place: services, projects, reviews, resources and legal pages.">
+  <meta property="og:image" content="https://miniflow.agency/assets/og-image.jpg?v=3">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams, with previews of the Riverside, Workstreet, Fourthwall and Filllo websites">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sitemap | Miniflow">
+  <meta name="twitter:description" content="Every page on the Miniflow website in one place: services, projects, reviews, resources and legal pages.">
+  <meta name="twitter:image" content="https://miniflow.agency/assets/og-image.jpg?v=3">
+  <meta name="twitter:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams">
+
+  <!-- Fonts: self-hosted and preloaded so text renders in the right font straight away -->
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/P22MackinacPro-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/style-guide.css">
+  <link rel="stylesheet" href="css/home-update.css">
+  <link rel="stylesheet" href="css/figma-requirements.css">
+  <link rel="stylesheet" href="css/sitemap.css?v=4">
+  <script src="js/roll.js" defer></script>
+  <script src="js/nav-menu.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/foot-edge.js" defer></script>
+  <script>
+    /* Title reveal: hide titles before first paint (unless reduced motion);
+       show them anyway if js/reveal.js hasn't run within 3s. */
+    (function (r) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      r.classList.add("reveal-ready");
+      setTimeout(function () { if (!window.mfReveal) r.classList.remove("reveal-ready"); }, 3000);
+    })(document.documentElement);
+  </script>
+
+  <!-- Google Tag Manager (GTM-T4N3ZJG5), loaded without slowing the page:
+       the dataLayer is ready immediately, but gtm.js is only fetched once the
+       page has fully loaded and the browser is idle, or on the first click,
+       tap or key press if that comes sooner. -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    (function (w, d) {
+      var done = false;
+      var events = ["pointerdown", "keydown", "touchstart"];
+      function load() {
+        if (done) return;
+        done = true;
+        events.forEach(function (e) { w.removeEventListener(e, load); });
+        var s = d.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-T4N3ZJG5";
+        d.head.appendChild(s);
+      }
+      function whenIdle() {
+        // after the next painted frame, then when the main thread is free
+        w.requestAnimationFrame(function () {
+          w.setTimeout(function () {
+            if ("requestIdleCallback" in w) w.requestIdleCallback(load, { timeout: 3000 });
+            else w.setTimeout(load, 1500);
+          }, 0);
+        });
+      }
+      if (d.readyState === "complete") whenIdle();
+      else w.addEventListener("load", whenIdle, { once: true });
+      events.forEach(function (e) { w.addEventListener(e, load, { once: true, passive: true }); });
+    })(window, document);
+  </script>
+  <!-- End Google Tag Manager -->
+</head>
+<body class="page-req page-legal">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4N3ZJG5" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <!-- Navbar =============================================================== -->
+  <header class="nav">
+    <div class="nav__inner container">
+      <a class="logo" data-roll href="./" aria-label="Miniflow home">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="7"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+        <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+      </a>
+      <!-- Centre links: a visual copy shown once the page is scrolled.
+           Hidden from screen readers and skipped by Tab; the real links are
+           in <nav> below, so assistive tech only ever meets one set. -->
+      <ul class="nav__center" aria-hidden="true">
+        <li class="nav__item--menu">
+          <button class="nav__link nav__trigger" type="button" data-roll tabindex="-1"><span data-roll-label>Services</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <div class="nav__menu">
+            <ul role="list">
+              <li><a class="nav__menu-link" href="figma-to-webflow" tabindex="-1"><span class="nav__menu-title">Figma to Webflow</span><span class="nav__menu-text">Sites your team can edit visually</span></a></li>
+              <li><a class="nav__menu-link" href="figma-to-astro" tabindex="-1"><span class="nav__menu-title">Figma to Astro</span><span class="nav__menu-text">Light, fast sites you own</span></a></li>
+              <li><a class="nav__menu-link" href="figma-to-nextjs" tabindex="-1"><span class="nav__menu-title">Figma to Next.js</span><span class="nav__menu-text">Sites with logins or live data</span></a></li>
+              <li><a class="nav__menu-link" href="sanity-cms" tabindex="-1"><span class="nav__menu-title">Sanity CMS</span><span class="nav__menu-text">Easy editing for custom sites</span></a></li>
+              <li><a class="nav__menu-link" href="integrations" tabindex="-1"><span class="nav__menu-title">Integrations</span><span class="nav__menu-text">Analytics, CRM, email and more</span></a></li>
+              <li><a class="nav__menu-link" href="./#services" tabindex="-1"><span class="nav__menu-title">All services</span><span class="nav__menu-text">Everything we build</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a class="nav__link" data-roll href="projects" tabindex="-1">Projects</a></li>
+        <li><a class="nav__link" data-roll href="reviews" tabindex="-1">Reviews</a></li>
+        <li class="nav__item--menu">
+          <button class="nav__link nav__trigger" type="button" data-roll tabindex="-1"><span data-roll-label>Resources</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <div class="nav__menu">
+            <ul role="list">
+              <li><a class="nav__menu-link" href="webflow-launch-checklist" tabindex="-1"><span class="nav__menu-title">Webflow launch checklist</span><span class="nav__menu-text">83 checks before you go live</span></a></li>
+              <li><a class="nav__menu-link" href="project-checklist" tabindex="-1"><span class="nav__menu-title">Project checklist</span><span class="nav__menu-text">What we need before we start</span></a></li>
+              <li><a class="nav__menu-link" href="figma-design-requirements" tabindex="-1"><span class="nav__menu-title">Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li>
+              <li><a class="nav__menu-link" href="wordpress-to-webflow-migration" tabindex="-1"><span class="nav__menu-title">WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+      <nav class="nav__right" aria-label="Main">
+        <ul class="nav__links">
+          <li class="nav__item--menu">
+            <button class="nav__link nav__trigger" type="button" data-roll aria-expanded="false" aria-controls="services-menu"><span data-roll-label>Services</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <div class="nav__menu" id="services-menu">
+              <ul role="list">
+                <li><a class="nav__menu-link" href="figma-to-webflow"><span class="nav__menu-title">Figma to Webflow</span><span class="nav__menu-text">Sites your team can edit visually</span></a></li>
+                <li><a class="nav__menu-link" href="figma-to-astro"><span class="nav__menu-title">Figma to Astro</span><span class="nav__menu-text">Light, fast sites you own</span></a></li>
+                <li><a class="nav__menu-link" href="figma-to-nextjs"><span class="nav__menu-title">Figma to Next.js</span><span class="nav__menu-text">Sites with logins or live data</span></a></li>
+                <li><a class="nav__menu-link" href="sanity-cms"><span class="nav__menu-title">Sanity CMS</span><span class="nav__menu-text">Easy editing for custom sites</span></a></li>
+                <li><a class="nav__menu-link" href="integrations"><span class="nav__menu-title">Integrations</span><span class="nav__menu-text">Analytics, CRM, email and more</span></a></li>
+                <li><a class="nav__menu-link" href="./#services"><span class="nav__menu-title">All services</span><span class="nav__menu-text">Everything we build</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a class="nav__link" data-roll href="projects">Projects</a></li>
+          <li><a class="nav__link" data-roll href="reviews">Reviews</a></li>
+          <li class="nav__item--menu">
+            <button class="nav__link nav__trigger" type="button" data-roll aria-expanded="false" aria-controls="resources-menu"><span data-roll-label>Resources</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <div class="nav__menu" id="resources-menu">
+              <ul role="list">
+                <li><a class="nav__menu-link" href="webflow-launch-checklist"><span class="nav__menu-title">Webflow launch checklist</span><span class="nav__menu-text">83 checks before you go live</span></a></li>
+                <li><a class="nav__menu-link" href="project-checklist"><span class="nav__menu-title">Project checklist</span><span class="nav__menu-text">What we need before we start</span></a></li>
+                <li><a class="nav__menu-link" href="figma-design-requirements"><span class="nav__menu-title">Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li>
+                <li><a class="nav__menu-link" href="wordpress-to-webflow-migration"><span class="nav__menu-title">WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="btn btn--primary nav__cta" data-roll href="book-a-call">Book a call
+          <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Made by tools/build-sitemap.py. Don't edit by hand: run the script again instead. -->
+
+    <!-- Page header ====================================================== -->
+    <header class="req-hero">
+      <div class="container">
+        <span class="badge badge--tint">Sitemap</span>
+        <h1 class="req-hero__title u-h2" data-reveal>Every page on the site</h1>
+        <p class="req-hero__lead u-body-4">All <strong class="smap-total">21</strong> pages of the Miniflow website, grouped by what they are for.</p>
+      </div>
+    </header>
+
+    <!-- Pages ============================================================ -->
+    <div class="smap">
+      <div class="smap__inner container">
+      <nav class="smap-jump" aria-label="Categories">
+        <ul role="list">
+          <li><a href="#main-pages" data-roll>Main pages <span>4</span></a></li>
+          <li><a href="#services" data-roll>Services <span>5</span></a></li>
+          <li><a href="#resources" data-roll>Resources <span>8</span></a></li>
+          <li><a href="#legal" data-roll>Legal <span>4</span></a></li>
+        </ul>
+      </nav>
+      <section class="smap-group" id="main-pages" aria-labelledby="main-pages-title">
+        <div class="smap-group__head">
+          <h2 class="smap-group__title u-h3" id="main-pages-title">Main pages <span class="smap-group__count">(4)</span></h2>
+          <p class="smap-group__intro">Who we are, our work and how to reach us.</p>
+        </div>
+        <ul class="smap-grid" role="list">
+          <li>
+            <a class="smap-card" href="./" aria-label="Home page" aria-describedby="smap-index">
+              <span class="smap-card__top"><span class="smap-card__title">Home</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-index">Miniflow turns your designs into fast, CMS-ready websites on Webflow, Astro and Next.js, for agency and marketing teams.</span>
+              <span class="smap-card__path" aria-hidden="true">/</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="projects" aria-label="Projects page" aria-describedby="smap-projects">
+              <span class="smap-card__top"><span class="smap-card__title">Projects</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-projects">Selected Webflow websites built by Miniflow for marketing teams and agencies, including Riverside, Workstreet, Fourthwall and Filllo.</span>
+              <span class="smap-card__path" aria-hidden="true">/projects</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="reviews" aria-label="Reviews page" aria-describedby="smap-reviews">
+              <span class="smap-card__top"><span class="smap-card__title">Reviews</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-reviews">Read what clients say about Miniflow’s web development: reviews from Stan, Bricks, ExitStack, ReviewXpo and OrixCreative on design, communication and SEO.</span>
+              <span class="smap-card__path" aria-hidden="true">/reviews</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="book-a-call" aria-label="Book a call page" aria-describedby="smap-book-a-call">
+              <span class="smap-card__top"><span class="smap-card__title">Book a call</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-book-a-call">Book a 30-minute call with Miniflow to talk through your website project, the next steps and how we can move it forward.</span>
+              <span class="smap-card__path" aria-hidden="true">/book-a-call</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="smap-group" id="services" aria-labelledby="services-title">
+        <div class="smap-group__head">
+          <h2 class="smap-group__title u-h3" id="services-title">Services <span class="smap-group__count">(5)</span></h2>
+          <p class="smap-group__intro">What we build and the platforms we build on.</p>
+        </div>
+        <ul class="smap-grid" role="list">
+          <li>
+            <a class="smap-card" href="figma-to-webflow" aria-label="Figma to Webflow page" aria-describedby="smap-figma-to-webflow">
+              <span class="smap-card__top"><span class="smap-card__title">Figma to Webflow</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-figma-to-webflow">Convert your Figma design into a fast, responsive Webflow website that matches the file and is easy for your team to edit. Fixed quote before we start.</span>
+              <span class="smap-card__path" aria-hidden="true">/figma-to-webflow</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="figma-to-astro" aria-label="Figma to Astro page" aria-describedby="smap-figma-to-astro">
+              <span class="smap-card__top"><span class="smap-card__title">Figma to Astro</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-figma-to-astro">Convert your Figma design into a fast, lightweight Astro website, with a CMS like Sanity if needed. You own the code. Fixed quote before we start.</span>
+              <span class="smap-card__path" aria-hidden="true">/figma-to-astro</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="figma-to-nextjs" aria-label="Figma to Next.js page" aria-describedby="smap-figma-to-nextjs">
+              <span class="smap-card__top"><span class="smap-card__title">Figma to Next.js</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-figma-to-nextjs">Convert your Figma design into a Next.js website with logins, live data or app features, connected to your CMS and tools. Fixed quote before we start.</span>
+              <span class="smap-card__path" aria-hidden="true">/figma-to-nextjs</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="sanity-cms" aria-label="Sanity CMS page" aria-describedby="smap-sanity-cms">
+              <span class="smap-card__top"><span class="smap-card__title">Sanity CMS</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-sanity-cms">Sanity CMS setup for Astro and Next.js websites, with a dashboard your team can use to edit content without a developer. Fixed quote before we start.</span>
+              <span class="smap-card__path" aria-hidden="true">/sanity-cms</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="integrations" aria-label="Integrations page" aria-describedby="smap-integrations">
+              <span class="smap-card__top"><span class="smap-card__title">Integrations</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-integrations">The 23 tools we connect to marketing websites: analytics, ads, CRM, email, automation, forms, payments and video, set up cleanly and tested before launch.</span>
+              <span class="smap-card__path" aria-hidden="true">/integrations</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="smap-group" id="resources" aria-labelledby="resources-title">
+        <div class="smap-group__head">
+          <h2 class="smap-group__title u-h3" id="resources-title">Resources <span class="smap-group__count">(8)</span></h2>
+          <p class="smap-group__intro">Guides, checklists and articles you can use on your own project.</p>
+        </div>
+        <ul class="smap-grid" role="list">
+          <li>
+            <a class="smap-card" href="resources" aria-label="Resources page" aria-describedby="smap-resources">
+              <span class="smap-card__top"><span class="smap-card__title">Resources</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-resources">Free Webflow resources from Miniflow: blog posts, launch and project checklists, migration and Figma guides for marketing teams and agencies.</span>
+              <span class="smap-card__path" aria-hidden="true">/resources</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="blog" aria-label="Blog page" aria-describedby="smap-blog">
+              <span class="smap-card__top"><span class="smap-card__title">Blog</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-blog">Practical guides and checklists from Miniflow for marketing teams and agencies planning, building and launching websites on Webflow.</span>
+              <span class="smap-card__path" aria-hidden="true">/blog</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="blog/wordpress-to-webflow-migration-checklist" aria-label="WordPress to Webflow migration checklist page" aria-describedby="smap-blog-wordpress-to-webflow-migration-checklist">
+              <span class="smap-card__top"><span class="smap-card__title">WordPress to Webflow migration checklist</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-blog-wordpress-to-webflow-migration-checklist">Moving from WordPress to Webflow? The 12 things to check so you keep your rankings, leads and data: redirects, SEO, CMS, media, forms, tracking and launch.</span>
+              <span class="smap-card__path" aria-hidden="true">/blog/wordpress-to-webflow-migration-checklist</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="blog/webflow-vs-wordpress-for-marketing-teams" aria-label="Webflow vs WordPress page" aria-describedby="smap-blog-webflow-vs-wordpress-for-marketing-teams">
+              <span class="smap-card__top"><span class="smap-card__title">Webflow vs WordPress</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-blog-webflow-vs-wordpress-for-marketing-teams">Webflow vs WordPress for marketing teams: how they compare on editing, design, plugins, speed, SEO, security, CMS and cost, and when each is the right choice.</span>
+              <span class="smap-card__path" aria-hidden="true">/blog/webflow-vs-wordpress-for-marketing-teams</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="figma-design-requirements" aria-label="Figma design requirements page" aria-describedby="smap-figma-design-requirements">
+              <span class="smap-card__top"><span class="smap-card__title">Figma design requirements</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-figma-design-requirements">The checklist for a smooth Figma to Webflow handoff: layouts for every screen size, a style guide, component states, real content, assets, SEO and access.</span>
+              <span class="smap-card__path" aria-hidden="true">/figma-design-requirements</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="project-checklist" aria-label="Project checklist page" aria-describedby="smap-project-checklist">
+              <span class="smap-card__top"><span class="smap-card__title">Project checklist</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-project-checklist">Everything Miniflow needs beyond the Figma design: domain and DNS, Webflow account, brand files, analytics, forms and CRM, tools, legal pages and contacts.</span>
+              <span class="smap-card__path" aria-hidden="true">/project-checklist</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="webflow-launch-checklist" aria-label="Webflow launch checklist page" aria-describedby="smap-webflow-launch-checklist">
+              <span class="smap-card__top"><span class="smap-card__title">Webflow launch checklist</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-webflow-launch-checklist">An 83-point Webflow launch checklist: content, design, build quality, CMS, SEO, speed, accessibility, conversion, forms, site settings, domain and after launch.</span>
+              <span class="smap-card__path" aria-hidden="true">/webflow-launch-checklist</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="wordpress-to-webflow-migration" aria-label="WordPress to Webflow migration page" aria-describedby="smap-wordpress-to-webflow-migration">
+              <span class="smap-card__top"><span class="smap-card__title">WordPress to Webflow migration</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-wordpress-to-webflow-migration">How Miniflow moves your website from WordPress to Webflow, from audit to launch: content, CMS, SEO, redirects, integrations and testing, step by step.</span>
+              <span class="smap-card__path" aria-hidden="true">/wordpress-to-webflow-migration</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="smap-group" id="legal" aria-labelledby="legal-title">
+        <div class="smap-group__head">
+          <h2 class="smap-group__title u-h3" id="legal-title">Legal <span class="smap-group__count">(4)</span></h2>
+          <p class="smap-group__intro">How we handle your data and what you can expect from this site.</p>
+        </div>
+        <ul class="smap-grid" role="list">
+          <li>
+            <a class="smap-card" href="privacy-policy" aria-label="Privacy policy page" aria-describedby="smap-privacy-policy">
+              <span class="smap-card__top"><span class="smap-card__title">Privacy policy</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-privacy-policy">How Miniflow collects, uses and protects personal information when you visit miniflow.agency, contact us or book a call.</span>
+              <span class="smap-card__path" aria-hidden="true">/privacy-policy</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="terms-of-use" aria-label="Terms of use page" aria-describedby="smap-terms-of-use">
+              <span class="smap-card__top"><span class="smap-card__title">Terms of use</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-terms-of-use">The terms that apply when you use the Miniflow website, miniflow.agency, including our content, checklists and resources.</span>
+              <span class="smap-card__path" aria-hidden="true">/terms-of-use</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="cookie-policy" aria-label="Cookie policy page" aria-describedby="smap-cookie-policy">
+              <span class="smap-card__top"><span class="smap-card__title">Cookie policy</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-cookie-policy">Which cookies and similar technologies the Miniflow website uses, why we use them and how you can control them.</span>
+              <span class="smap-card__path" aria-hidden="true">/cookie-policy</span>
+            </a>
+          </li>
+          <li>
+            <a class="smap-card" href="accessibility-statement" aria-label="Accessibility statement page" aria-describedby="smap-accessibility-statement">
+              <span class="smap-card__top"><span class="smap-card__title">Accessibility statement</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-accessibility-statement">Miniflow’s commitment to an accessible website: the standard we aim for, what we do, known limitations and how to report a problem.</span>
+              <span class="smap-card__path" aria-hidden="true">/accessibility-statement</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- Footer ============================================================= -->
+  <footer class="foot">
+    <div class="foot__edge" aria-hidden="true"></div>
+    <div class="foot__body u-grid-bg">
+      <div class="container">
+        <div class="foot__top">
+          <div class="foot__brand">
+            <a class="logo" data-roll href="./" aria-label="Miniflow home">
+              <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="7"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+              <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+            </a>
+            <p class="foot__line">Webflow, Astro and Next.js websites for marketing teams and agencies.</p>
+          </div>
+          <a class="btn btn--secondary" data-roll href="book-a-call">Book a call
+            <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+        </div>
+
+        <nav class="foot__grid" aria-label="Footer">
+          <div class="foot__cell">
+            <h2 class="foot__heading">Explore</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="./#services" data-roll>Services</a></li>
+              <li><a href="projects" data-roll>Projects</a></li>
+              <li><a href="reviews" data-roll>Reviews</a></li>
+            </ul>
+          </div>
+          <div class="foot__cell">
+            <h2 class="foot__heading">What we build</h2>
+            <ul class="foot__list foot__list--plain" role="list">
+              <li>Webflow websites</li>
+              <li>Astro websites</li>
+              <li>Next.js websites</li>
+              <li>Sanity CMS setups</li>
+              <li>Marketing integrations</li>
+            </ul>
+          </div>
+          <div class="foot__cell">
+            <h2 class="foot__heading">Resources</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="webflow-launch-checklist" data-roll>Launch checklist</a></li>
+              <li><a href="wordpress-to-webflow-migration" data-roll>Migration guide</a></li>
+              <li><a href="figma-design-requirements" data-roll>Figma requirements</a></li>
+              <li><a href="project-checklist" data-roll>Project checklist</a></li>
+            </ul>
+          </div>
+          <div class="foot__cell">
+            <h2 class="foot__heading">Get in touch</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="mailto:moshfequr@miniflow.agency" data-roll>Email us</a></li>
+              <li><a href="./#contact" data-roll>Send a brief</a></li>
+              <li><a href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" data-roll>LinkedIn<span class="u-sr"> (opens in a new tab)</span><span class="foot__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" fill="currentColor"/></svg></span></a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="foot__bottom">
+          <p class="foot__copy">© 2026 Miniflow. All rights reserved.</p>
+          <nav aria-label="Legal">
+            <ul class="foot__legal" role="list">
+              <li><a href="privacy-policy" data-roll>Privacy</a></li>
+              <li><a href="terms-of-use" data-roll>Terms</a></li>
+              <li><a href="cookie-policy" data-roll>Cookies</a></li>
+              <li><a href="accessibility-statement" data-roll>Accessibility</a></li>
+              <li><a href="sitemap" data-roll>Sitemap</a></li>
+            </ul>
+          </nav>
+          <a class="foot__totop" data-roll data-swap="up" href="#main">Back to top
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

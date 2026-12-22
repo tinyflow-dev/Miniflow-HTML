@@ -496,6 +496,19 @@
 
 .svc-cost__box { justify-self: stretch; margin-top: var(--space-5); padding: var(--space-7); background: var(--color-secondary); color: var(--color-dark-green); }
 .svc-cost__label { margin: 0 0 var(--space-5); }
+
+/* Links in the lime box: same colour as the text, marked by the underline */
+.svc-cost__box a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.svc-cost__box a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+@media (hover: hover) {
+  .svc-cost__box a:hover { text-decoration-thickness: 2px; }
+}
 .svc-cost__btn { margin-top: var(--space-8); }
 
 @media (max-width: 991px) {
@@ -693,3 +706,100 @@
   .integ-more { grid-template-columns: minmax(0, 1fr); padding: var(--space-8) var(--space-7); }
   .integ-more .btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: var(--space-4); }
 }
+
+/* ==========================================================================
+   Figma to Webflow page, sections added from the page brief (Dec 2026)
+   ========================================================================== */
+
+/* Why Miniflow: four reasons in a 2 x 2 grid ------------------------------- */
+.svc-why { padding: var(--section-block) var(--section-inline); background: var(--color-white); }
+.svc-why__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 1px;
+  background: var(--color-border);
+  list-style: none;
+}
+.svc-why__item { padding: var(--space-8); background: var(--color-white); }
+.svc-why__name { display: flex; gap: var(--space-4); align-items: baseline; margin: 0 0 var(--space-3); }
+.svc-why__name::before { content: ""; flex-shrink: 0; width: 8px; height: 8px; background: var(--color-primary); }
+.svc-why__text { margin: 0; padding-left: calc(8px + var(--space-4)); color: var(--color-gray-500); line-height: 1.6; }
+
+/* Case studies: screenshot beside the facts --------------------------------- */
+.svc-studies { padding: var(--section-block) var(--section-inline) var(--space-12); background: var(--color-light); }
+.svc-studies__list { display: grid; gap: var(--space-9); }
+.study {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--space-9);
+  align-items: center;
+  padding: var(--space-7);
+  border: 1px solid var(--color-surface-gray);
+  background: var(--color-white);
+}
+.study__shot { display: block; border: 1px solid var(--color-border); overflow: hidden; }
+.study__shot img { display: block; width: 100%; height: auto; }
+.study__body { display: grid; justify-items: start; gap: var(--space-5); }
+.study__title { margin: 0; }
+.study__about { margin: 0; color: var(--color-gray-500); line-height: 1.6; }
+.study__facts { display: grid; gap: 0; width: 100%; margin: 0; border-top: 1px solid var(--color-border); }
+.study__facts > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-5); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); }
+.study__facts dt { color: var(--color-gray-500); font-size: var(--text-body-2); }
+.study__facts dd { margin: 0; font-size: var(--text-body-2); font-weight: 500; }
+/* The Stan story follows on the same background */
+.svc-studies + .svc-case { padding-top: 0; }
+
+/* Deliverables: included vs added ------------------------------------------- */
+.svc-deliver { padding: var(--section-block) var(--section-inline); background: var(--color-white); }
+.svc-deliver__groups { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-7); }
+.svc-deliver__group { padding: var(--space-8); border: 1px solid var(--color-surface-gray); }
+.svc-deliver__group--add { background: var(--color-light); }
+.svc-deliver__label { margin: 0 0 var(--space-7); }
+.svc-deliver__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7) var(--space-8); margin: 0; padding: 0; list-style: none; }
+.svc-deliver__group--add .svc-deliver__list { grid-template-columns: minmax(0, 1fr); }
+.svc-deliver__name { position: relative; margin: 0 0 var(--space-2); padding-left: 20px; font-size: var(--text-body-3); font-weight: 600; }
+.svc-deliver__name::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 8px; height: 8px; background: var(--color-primary); }
+.svc-deliver__text { margin: 0; padding-left: 20px; color: var(--color-gray-500); font-size: var(--text-body-2); line-height: 1.55; }
+
+/* White-label for design agencies: dark band --------------------------------- */
+.svc-agency {
+  --grid-line: rgb(198 246 214 / 0.06);
+  padding: var(--section-block) var(--section-inline);
+  background-color: var(--color-dark-green);
+  color: var(--color-white);
+}
+.svc-agency__inner { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--space-9) var(--space-12); align-items: start; }
+.svc-agency__intro { display: grid; justify-items: start; gap: var(--space-5); }
+.svc-agency__title { margin: 0; color: var(--color-white); text-wrap: balance; }
+.svc-agency__lead { margin: 0 0 var(--space-3); max-width: 420px; color: var(--color-mint); }
+.svc-agency__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgb(198 246 214 / 0.2); }
+.svc-agency__item { padding: var(--space-7) 0; border-bottom: 1px solid rgb(198 246 214 / 0.2); }
+.svc-agency__name { margin: 0 0 var(--space-3); font-size: var(--text-body-4); font-weight: 600; }
+.svc-agency__text { margin: 0; max-width: 58ch; color: var(--color-mint); line-height: 1.6; }
+
+.svc-cost__more { margin: var(--space-3) 0 0; max-width: 420px; color: var(--color-gray-500); }
+
+/* Placeholder text still to be confirmed. Remove the span once the real value is in. */
+.u-todo { padding: 0 4px; outline: 1px dashed var(--color-orange); background: rgb(237 90 56 / 0.12); }
+
+@media (max-width: 991px) {
+  .study,
+  .svc-deliver__groups,
+  .svc-agency__inner { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .svc-why__grid,
+  .svc-deliver__list { grid-template-columns: minmax(0, 1fr); }
+  .study { padding: var(--space-5); }
+  .svc-why__item,
+  .svc-deliver__group { padding: var(--space-7) var(--space-6); }
+  .study__facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+}
+
+/* TEMPORARY review outline: marks what changed from the brief.
+   Remove this rule and every data-changed attribute before going live. */
+[data-changed] { outline: 2px solid var(--color-orange); outline-offset: 4px; }
+section[data-changed] { outline-offset: -8px; }

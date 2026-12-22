@@ -721,6 +721,168 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
   .stairs__item:is(.is-leaving, .is-returning) { animation: none; }
 }
 
+/* Hero option B: vertical project slider (removed; kept in tools/archive/homepage.html for the components page, js/hero-vslide.js) ---------
+   Text on the left, projects on the right in a vertical loop. The middle card
+   is active; the cards above and below are scaled to 80% at 70% opacity. */
+.hero--vs { border-bottom: 1px solid var(--color-border); }
+
+.hero--vs .hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-7);
+}
+
+.vslide {
+  --_card: 264px;                                 /* active card width */
+  --_h: calc(var(--_card) * 572 / 1022 + 34px);   /* card height: screenshot + title bar */
+  --_gap: 18px;
+  --_step: calc(var(--_h) * 0.9 + var(--_gap));   /* half the active card + gap + half a small card */
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.vslide__list {
+  position: relative;
+  width: var(--_card);
+  height: calc(var(--_h) * 2.3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* the cards above and below fade out towards the edges */
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+
+.vslide__item {
+  --_o: 0;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  opacity: 0.7;
+  transform: translateY(-50%) translateY(calc(var(--_o) * var(--_step))) scale(0.8);
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.vslide__item[data-state="active"] { z-index: 1; opacity: 1; transform: translateY(-50%) scale(1); }
+.vslide__item[data-state="far"] { opacity: 0; pointer-events: none; }
+.vslide__item.is-snap { transition: none; }
+
+.vslide__card {
+  display: block;
+  border: 1px solid var(--color-light-green);
+  background: var(--color-white);
+  box-shadow: var(--shadow-soft);
+  color: var(--color-ink);
+}
+
+.vslide__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  font-size: var(--text-body-5);
+  font-weight: 600;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.vslide__arrow {
+  display: grid;
+  place-items: center;
+  color: var(--color-primary-strong);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.vslide__arrow svg { width: 16px; height: 16px; }
+
+.vslide__shot {
+  display: grid;
+  aspect-ratio: 1022 / 572;
+  overflow: hidden;
+  border-top: 1px solid var(--color-surface-gray);
+}
+
+.vslide__shot img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.vslide__shot > noscript { display: block; grid-area: 1 / 1; }
+
+.vslide__item[data-state="active"] .vslide__card:focus-visible .vslide__bar { background: var(--color-secondary); }
+.vslide__item[data-state="active"] .vslide__card:focus-visible .vslide__arrow { opacity: 1; transform: none; }
+
+@media (hover: hover) {
+  .vslide__item[data-state="active"] .vslide__card:hover .vslide__bar { background: var(--color-secondary); }
+  .vslide__item[data-state="active"] .vslide__card:hover .vslide__arrow { opacity: 1; transform: none; }
+  .vslide__item[data-state="near"] .vslide__card:hover { cursor: pointer; }
+  .vslide__item[data-state="near"]:hover { opacity: 0.85; }
+}
+
+/* Up and down buttons with the project number between them */
+.vslide__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.vslide__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.vslide__btn svg { width: 16px; height: 16px; }
+.vslide__btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+@media (hover: hover) {
+  .vslide__btn:hover { border-color: var(--color-primary); background: var(--color-secondary); }
+}
+
+.vslide__count {
+  color: var(--color-gray-500);
+  font-size: var(--text-body-5);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small laptops: narrower text and cards */
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .vslide { --_card: 216px; }
+}
+
+/* Tablets and phones: the slider goes under the text */
+@media (max-width: 1023px) {
+  .hero--vs .hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .vslide { --_card: min(264px, calc(100vw - 2 * var(--section-inline) - 60px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vslide__item, .vslide__arrow { transition: none; }
+}
+
 /* Featured review (between hero and brands) --------------------------------- */
 
 .spotlight {
@@ -945,6 +1107,78 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 @keyframes project-img-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .project__media img.is-loaded { animation: none; }
+}
+
+/* Figma handoff CTA (under the projects grid) ----------------------------- */
+
+.figma-cta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-6) var(--space-8);
+  margin-top: var(--space-8);
+  padding: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+  border-radius: var(--radius-button);
+  background-color: var(--color-dark-green);
+  color: var(--color-white);
+}
+
+.figma-cta__icon {
+  width: 56px;
+  height: 84px;
+  padding: 14px 18px;
+  box-sizing: content-box;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: var(--radius-button);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.figma-cta__text { display: grid; gap: var(--space-3); }
+
+.figma-cta__eyebrow {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: var(--text-body-2);
+  font-weight: 500;
+}
+
+.figma-cta__title {
+  margin: 0;
+  max-width: 26ch;
+  font-family: var(--font-serif);
+  font-size: var(--text-h4);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.figma-cta__lead {
+  margin: 0;
+  max-width: 52ch;
+  color: rgb(255 255 255 / 0.72);
+  font-size: var(--text-body-2);
+  line-height: 1.55;
+}
+
+.figma-cta__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.figma-cta__actions .btn { justify-content: space-between; }
+
+@media (max-width: 991px) {
+  .figma-cta { grid-template-columns: auto minmax(0, 1fr); }
+  .figma-cta__actions { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+}
+
+@media (max-width: 599px) {
+  .figma-cta { grid-template-columns: minmax(0, 1fr); }
+  .figma-cta__icon { width: 32px; height: 48px; padding: 10px 14px; }
+  .figma-cta__actions { flex-direction: column; }
+  .figma-cta__actions .btn { justify-content: center; }
 }
 
 .project__body {

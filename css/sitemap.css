@@ -1,0 +1,129 @@
+/* Miniflow: sitemap page (sitemap.html, made by tools/build-sitemap.py)
+   Category links at the top, then one group per category with a card for
+   each page: name, short description and address. */
+
+/* Page count in the intro line */
+.smap-total { color: var(--color-primary-strong); font-weight: 600; }
+
+.smap { padding: var(--space-10) var(--section-inline) var(--section-block); }
+
+.smap__inner { display: grid; gap: var(--space-12); }
+
+/* Category links with page counts, like the components page bar */
+.smap-jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.smap-jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-size: var(--text-body-2);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.smap-jump a span { color: var(--color-gray-500); font-variant-numeric: tabular-nums; }
+
+.smap-group { display: grid; gap: var(--space-6); scroll-margin-top: 96px; }
+
+.smap-group__head { display: grid; gap: var(--space-2); }
+
+.smap-group__title { margin: 0; }
+
+.smap-group__count {
+  color: var(--color-primary-strong);
+  font-family: var(--font-sans, inherit);
+  font-size: 0.6em;
+  letter-spacing: 0;
+}
+
+.smap-group__intro { margin: 0; color: var(--color-gray-700); font-size: var(--text-body-3); }
+
+.smap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.smap-grid > li { display: flex; }
+
+.smap-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-6);
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.smap-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+
+.smap-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-h4);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.smap-card__arrow {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-button);
+  background: var(--color-surface-gray);
+  color: var(--color-primary-strong);
+  transition: background-color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-out);
+}
+
+.smap-card__arrow svg { width: 14px; height: 14px; }
+
+.smap-card__text {
+  flex-grow: 1;
+  color: var(--color-gray-500);
+  font-size: var(--text-body-2);
+  line-height: 1.55;
+}
+
+.smap-card__path {
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-border);
+  color: var(--color-primary-strong);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--text-body-5);
+}
+
+.smap-jump a:focus-visible,
+.smap-card:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+@media (hover: hover) {
+  .smap-jump a:hover { border-color: var(--color-primary); background: var(--color-secondary); }
+  .smap-card:hover { border-color: var(--color-light-green); box-shadow: var(--shadow-soft); }
+  .smap-card:hover .smap-card__arrow { background: var(--color-secondary); transform: translateX(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smap-jump a, .smap-card, .smap-card__arrow { transition: none; }
+}

@@ -1,0 +1,71 @@
+/* Webflow pricing page (webflow-pricing.html).
+   Plan cards, FAQ, reviews and contact come from home-update.css and
+   service-page.css. This file adds the projects / monthly switch. */
+
+.wprice { padding-top: var(--space-10); }
+
+.plan__from { margin-right: 6px; color: var(--color-gray-500); font-family: var(--font-sans); font-size: var(--text-body-2); font-weight: 400; }
+.plan--popular .plan__from { color: var(--color-mint); }
+
+/* Switch: two radio buttons styled as one segmented control.
+   No JavaScript: the checked radio decides which panel shows. */
+.wprice__switch {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  margin: 0 auto var(--space-9);
+  padding: 4px;
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+}
+
+.wprice__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.wprice__option {
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-button);
+  color: var(--color-gray-500);
+  font-size: var(--text-body-2);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.wprice__option:hover { color: var(--color-ink); }
+
+.wprice__radio:checked + .wprice__option {
+  background: var(--color-dark-green);
+  color: var(--color-white);
+}
+
+.wprice__radio:focus-visible + .wprice__option {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.wprice:has(#wprice-projects:checked) .wprice__panel--monthly,
+.wprice:has(#wprice-monthly:checked) .wprice__panel--projects { display: none; }
+
+.wprice__note {
+  max-width: 60ch;
+  margin: var(--space-7) auto 0;
+  color: var(--color-gray-500);
+  font-size: var(--text-body-2);
+  text-align: center;
+}
+
+@media (max-width: 479px) {
+  .wprice__switch { width: 100%; }
+  .wprice__option { flex: 1; padding-inline: var(--space-3); text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wprice__option { transition: none; }
+}

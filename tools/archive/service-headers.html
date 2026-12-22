@@ -9,6 +9,50 @@
 <script src="js/live-edit.js" defer></script>
 <body>
   <main>
+    <!-- Inside the build (removed from figma-to-webflow) ================================================= -->
+    <section class="svc-inside" aria-labelledby="inside-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <h2 class="section-head__title u-h2" id="inside-title" data-reveal>Tidy on the inside too.</h2>
+            <p class="section-head__lead u-body-4">Anyone who opens your site in Webflow should know what each part is and what happens when they change it. Pick a layer in this sample build to see how.</p>
+          </div>
+        </div>
+        <div class="build">
+          <div class="build__panel">
+            <fieldset class="build__tree">
+              <legend class="build__bar">Layers</legend>
+              <label class="build__layer build__layer--nav"><input type="radio" name="build-layer" value="nav" aria-describedby="build-nav"><span class="build__name">section_header</span></label>
+              <label class="build__layer build__layer--title"><input type="radio" name="build-layer" value="title" aria-describedby="build-title" checked><span class="build__name">hero_title</span><span class="build__kind">Style: Heading 1</span></label>
+              <label class="build__layer build__layer--btn"><input type="radio" name="build-layer" value="btn" aria-describedby="build-btn"><span class="build__name">button</span><span class="build__kind">Component</span></label>
+              <label class="build__layer build__layer--cards"><input type="radio" name="build-layer" value="cards" aria-describedby="build-cards"><span class="build__name">work_list</span><span class="build__kind">CMS</span></label>
+              <label class="build__layer build__layer--foot"><input type="radio" name="build-layer" value="foot" aria-describedby="build-foot"><span class="build__name">section_footer</span><span class="build__kind">Component</span></label>
+            </fieldset>
+            <div class="build__notes">
+            <p class="build__note build__note--nav" id="build-nav">The whole header is one section, named for what it is.</p>
+            <p class="build__note build__note--title" id="build-title">It uses the shared Heading 1 style. Change that once and every page follows.</p>
+            <p class="build__note build__note--btn" id="build-btn">Every button is the same component, so a new label or link takes seconds.</p>
+            <p class="build__note build__note--cards" id="build-cards">These cards come from the CMS. Add a case study and a new card appears.</p>
+            <p class="build__note build__note--foot" id="build-foot">One footer, used on every page. Edit it in one place.</p>
+            </div>
+          </div>
+          <div class="build__canvas" aria-hidden="true">
+            <div class="build__page">
+              <div class="build__part build__part--nav">
+              <div class="build__menu"><b></b><i></i><i></i><i></i></div>
+              <div class="build__hero">
+                <div class="build__part build__part--title">A headline your team can edit</div>
+                <div class="build__part build__part--btn">Book a demo</div>
+              </div>
+              </div>
+              <div class="build__part build__part--cards"><i></i><i></i><i></i></div>
+              <div class="build__part build__part--foot"><b></b><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <header class="req-hero svc-hero">
       <div class="container">
         <div class="svc-hero__text">

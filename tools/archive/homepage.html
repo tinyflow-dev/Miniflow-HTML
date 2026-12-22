@@ -3,8 +3,181 @@
 <link rel="stylesheet" href="css/style-guide.css">
 <link rel="stylesheet" href="css/home.css">
 <script src="js/roll.js" defer></script>
+<script src="js/defer-images.js" defer></script>
+<script src="js/hero-vslide.js" defer></script>
 <body>
   <main>
+    <!-- Projects, placeholders only: the homepage project grid as it looks
+         before the screenshots load (no real images). -->
+    <section class="projects" id="projects-placeholder" aria-labelledby="projects-placeholder-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge badge--tint">Selected projects</span>
+            <h2 class="section-head__title u-h2" id="projects-placeholder-title" data-reveal>Websites that don’t just launch, they perform.</h2>
+            <p class="section-head__lead u-body-4">Every build is made for the marketing team that runs it: faster experiments, cleaner SEO and pages that convert.</p>
+          </div>
+          <a class="btn" data-roll href="projects">Browse more projects
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+        </div>
+
+        <div class="projects__grid">
+          <article class="project">
+            <a class="project__media" href="https://riverside.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Riverside project">
+              <img src="assets/projects/placeholder.svg" alt="" width="1022" height="572">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Riverside.fm</h3>
+                <span class="badge badge--light">Podcast</span>
+              </div>
+              <p class="project__text">An online podcast and video recording platform.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://riverside.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Riverside, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://www.workstreet.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Workstreet project">
+              <img src="assets/projects/placeholder.svg" alt="" width="1022" height="574">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Workstreet.com</h3>
+                <span class="badge badge--light">Cybersecurity</span>
+              </div>
+              <p class="project__text">Compliance and managed security services.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://www.workstreet.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Workstreet, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://fourthwall.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Fourthwall project">
+              <img src="assets/projects/placeholder.svg" alt="" width="1022" height="572">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Fourthwall.com</h3>
+                <span class="badge badge--light">SaaS</span>
+              </div>
+              <p class="project__text">Creator economy enablement.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://fourthwall.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Fourthwall, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://www.filllo.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Filllo project">
+              <img src="assets/projects/placeholder.svg" alt="" width="1022" height="572">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Filllo.com</h3>
+                <span class="badge badge--light">Agency</span>
+              </div>
+              <p class="project__text">A digital agency specialising in product design.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://www.filllo.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Filllo, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero, option B: vertical project slider (removed, kept for later) ===
+         Same text as the hero above, with the projects in a vertical slider
+         on the right (js/hero-vslide.js). Make the title the h1 if this
+         replaces the homepage hero. -->
+    <section class="hero hero--vs" aria-labelledby="hero-b-title">
+      <div class="hero__inner container">
+        <div class="hero__text">
+          <span class="badge badge--tint">
+            <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>
+            Taking on new projects
+          </span>
+          <h2 class="hero__title" id="hero-b-title">
+            Website Development partner for <em class="hero__highlight">Agency</em> and <em class="hero__highlight">Marketing</em> Teams
+          </h2>
+          <p class="hero__subtitle">
+            We turn your designs into fast, CMS-ready websites on Webflow, Astro and Next.js, so your team launches on time and can update the site without a developer.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" data-roll href="#contact">Contact us
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+            <a class="btn" data-roll href="#projects">View projects
+              <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+          </div>
+          <ul class="hero__meta">
+            <li>Pixel-perfect</li>
+            <li>SEO-ready</li>
+            <li>Easy to edit</li>
+          </ul>
+        </div>
+        <!-- Vertical project slider: the middle card is the active one, the
+             cards above and below are smaller and faded. -->
+        <div class="vslide" role="region" aria-roledescription="carousel" aria-label="Selected projects">
+          <ul class="vslide__list" role="list">
+          <li class="vslide__item">
+            <a class="vslide__card" href="https://riverside.com/" target="_blank" rel="noopener">
+              <span class="vslide__bar"><span class="vslide__name">Riverside.fm</span><span class="u-sr"> (opens in a new tab)</span><span class="vslide__arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/></svg></span></span>
+              <span class="vslide__shot">
+                <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/riverside-preview.avif" alt="" width="1022" height="572">
+                <noscript><img src="assets/projects/riverside-preview.avif" alt="" width="1022" height="572"></noscript>
+              </span>
+            </a>
+          </li>
+          <li class="vslide__item">
+            <a class="vslide__card" href="https://www.workstreet.com/" target="_blank" rel="noopener">
+              <span class="vslide__bar"><span class="vslide__name">Workstreet.com</span><span class="u-sr"> (opens in a new tab)</span><span class="vslide__arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/></svg></span></span>
+              <span class="vslide__shot">
+                <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/workstreet-preview.avif" alt="" width="1022" height="574">
+                <noscript><img src="assets/projects/workstreet-preview.avif" alt="" width="1022" height="574"></noscript>
+              </span>
+            </a>
+          </li>
+          <li class="vslide__item">
+            <a class="vslide__card" href="https://fourthwall.com/" target="_blank" rel="noopener">
+              <span class="vslide__bar"><span class="vslide__name">Fourthwall.com</span><span class="u-sr"> (opens in a new tab)</span><span class="vslide__arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/></svg></span></span>
+              <span class="vslide__shot">
+                <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/fourthwall-preview.avif" alt="" width="1022" height="572">
+                <noscript><img src="assets/projects/fourthwall-preview.avif" alt="" width="1022" height="572"></noscript>
+              </span>
+            </a>
+          </li>
+          <li class="vslide__item">
+            <a class="vslide__card" href="https://www.filllo.com/" target="_blank" rel="noopener">
+              <span class="vslide__bar"><span class="vslide__name">Filllo.com</span><span class="u-sr"> (opens in a new tab)</span><span class="vslide__arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/></svg></span></span>
+              <span class="vslide__shot">
+                <img src="assets/projects/placeholder.svg" data-defer-src="assets/projects/filllo-preview.avif" alt="" width="1022" height="572">
+                <noscript><img src="assets/projects/filllo-preview.avif" alt="" width="1022" height="572"></noscript>
+              </span>
+            </a>
+          </li>
+          </ul>
+          <div class="vslide__rail">
+            <button class="vslide__btn" type="button" data-dir="-1" aria-label="Previous project">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+            <span class="vslide__count" aria-live="off"><span class="u-sr">Project </span><span data-count>1</span><span aria-hidden="true"> / </span><span class="u-sr"> of </span>4</span>
+            <button class="vslide__btn" type="button" data-dir="1" aria-label="Next project">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="reviews" id="reviews-old" aria-labelledby="reviews-title">
       <div class="container">
         <div class="section-head">

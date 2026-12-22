@@ -7,9 +7,33 @@
 
 .smap { padding: var(--space-10) var(--section-inline) var(--section-block); }
 
-.smap__inner { display: grid; gap: var(--space-12); }
+.smap__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); }
 
 /* Category links with page counts, like the components page bar */
+/* They stay in view under the site menu while you scroll. The band of page
+   colour behind them reaches the screen edges, so cards slide under cleanly. */
+.smap-jump {
+  position: sticky;
+  top: 73px; /* height of the site menu */
+  z-index: 40;
+  min-width: 0;
+  margin-block: calc(var(--space-3) * -1);
+  padding-block: var(--space-3);
+  background: var(--color-light);
+  box-shadow: 0 0 0 100vmax var(--color-light);
+  clip-path: inset(0 -100vmax);
+}
+
+/* Phones: one row that scrolls sideways, so the links take little room */
+@media (max-width: 639px) {
+  .smap .smap-jump ul { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--section-inline) * -1); padding-inline: var(--section-inline); scrollbar-width: none; contain: paint; }
+  .smap .smap-jump ul::-webkit-scrollbar { display: none; }
+  .smap-jump li { flex: none; }
+}
+@media (max-width: 479px) {
+  .smap-jump { top: 65px; }
+}
+
 .smap-jump ul {
   display: flex;
   flex-wrap: wrap;
@@ -36,7 +60,7 @@
 
 .smap-jump a span { color: var(--color-gray-500); font-variant-numeric: tabular-nums; }
 
-.smap-group { display: grid; gap: var(--space-6); scroll-margin-top: 96px; }
+.smap-group { display: grid; gap: var(--space-6); scroll-margin-top: 160px; /* site menu + category links + room */ }
 
 .smap-group__head { display: grid; gap: var(--space-2); }
 

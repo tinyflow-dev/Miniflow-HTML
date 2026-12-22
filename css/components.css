@@ -9,7 +9,7 @@
   margin-inline: auto;
 }
 
-/* Sticky bar: jump links and preview size */
+/* Sticky bar: jump links and the Device mockup switch */
 .cmp-bar {
   position: sticky;
   top: 0;
@@ -20,8 +20,7 @@
 }
 
 .cmp-bar__inner,
-.cmp-bar nav,
-.cmp-bar__sizes { display: flex; align-items: center; gap: var(--space-3); }
+.cmp-bar nav { display: flex; align-items: center; gap: var(--space-3); }
 .cmp-bar__inner { flex-wrap: wrap; justify-content: space-between; }
 .cmp-bar nav { gap: var(--space-6); }
 
@@ -40,13 +39,7 @@
   cursor: pointer;
 }
 
-.cmp-bar button[aria-pressed="true"] {
-  border-color: var(--color-primary-strong);
-  background: var(--color-primary-strong);
-  color: var(--color-white);
-}
 
-.cmp-bar__view { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-7); }
 
 /* On/off switch: the track and knob are drawn with ::before and ::after */
 .cmp-bar .cmp-bar__switch {
@@ -65,7 +58,7 @@
 .cmp-bar__switch[aria-checked="true"]::after { transform: translateX(16px); }
 
 /* The two lists */
-.cmp-part { padding: var(--space-12) var(--section-inline); scroll-margin-top: 40px; }
+.cmp-part { padding: var(--space-12) var(--section-inline); scroll-margin-top: var(--ac-offset, 80px); }
 .cmp-part + .cmp-part { border-top: 1px solid var(--color-border); background: var(--color-surface-gray); }
 .cmp-part__title { margin: 0 0 var(--space-3); }
 .cmp-part__count { color: var(--color-gray-500); }
@@ -85,7 +78,7 @@
 .cmp-index a { color: var(--color-primary-strong); text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* One component */
-.cmp { margin-bottom: var(--space-10); scroll-margin-top: 72px; }
+.cmp { margin-bottom: var(--space-10); scroll-margin-top: var(--ac-offset, 80px); }
 
 .cmp__head {
   display: flex;
@@ -192,3 +185,140 @@
 /* Device name and screen size, in one line above the device */
 .cmp__size { display: none; }
 .cmp__stage--device .cmp__size { position: absolute; top: 24px; right: 0; left: 0; display: flex; justify-content: center; align-items: baseline; gap: var(--space-3); margin: 0; color: var(--color-dark-green); font-size: var(--text-body-2); line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   Shared with accessible-components.html: each block's toolbar (focus view
+   button and Desktop / Tablet / Phone), and the focus view dialog
+   ========================================================================== */
+
+/* Preview: size buttons for this block, then the frame */
+.ac-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.ac-toolbar__label { color: var(--color-gray-700); font-size: var(--text-body-5); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.ac-size-note { color: var(--color-gray-700); font-size: var(--text-body-5); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ac-toolbar .ac-size-note { margin-left: var(--space-2); }
+.ac-sizes { display: flex; gap: var(--space-2); }
+.ac-sizes button {
+  min-height: 36px;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-body-5);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ac-sizes button { display: inline-flex; align-items: center; gap: var(--space-2); }
+.ac-sizes svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.ac-sizes button:hover { border-color: var(--color-primary-strong); }
+.ac-sizes button[aria-pressed="true"],
+.ac-sizes button:focus-visible { border-color: var(--color-primary-strong); background: var(--color-primary-strong); color: var(--color-white); }
+.ac-preview .cmp__stage { border-radius: var(--radius-button); }
+.ac-preview .cmp__stage:not(.cmp__stage--device) { background: var(--color-white); }
+.ac-preview .cmp__stage:not(.cmp__stage--device) .cmp__frame { box-shadow: 0 0 0 1px var(--color-border); }
+
+
+/* Full view: a button beside "Preview" opens the component on its own */
+.ac-toolbar__start { display: flex; align-items: center; gap: var(--space-2); }
+.ac-expand {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.ac-expand:hover { border-color: var(--color-primary-strong); color: var(--color-primary-strong); }
+.ac-expand svg { width: 16px; height: 16px; }
+
+.ac-modal {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-light);
+  color: var(--color-ink);
+}
+.ac-modal::backdrop { background: rgb(1 39 13 / 0.7); }
+.ac-modal[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.ac-modal__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-white);
+}
+.ac-modal__title { margin: 0; font-family: var(--font-serif); font-size: var(--text-title-1); font-weight: 500; letter-spacing: -0.02em; }
+.ac-modal__bar .ac-sizes { margin-left: auto; }
+.ac-modal__close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-button);
+  background: var(--color-ink);
+  color: var(--color-white);
+  font: inherit;
+  font-size: var(--text-body-5);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ac-modal__close svg { width: 14px; height: 14px; }
+.ac-modal__stage { display: flex; justify-content: center; overflow: auto; background: var(--color-surface-gray); }
+.ac-modal__frame { display: block; width: 100%; height: 100%; border: 0; background: var(--color-light); }
+.ac-modal__stage[data-width="768"] .ac-modal__frame { width: 768px; flex: none; box-shadow: 0 0 0 1px var(--color-border); }
+.ac-modal__stage[data-width="375"] .ac-modal__frame { width: 375px; flex: none; box-shadow: 0 0 0 1px var(--color-border); }
+html:has(.ac-modal[open]) { overflow: hidden; }
+
+@media (max-width: 599px) {
+  .ac-modal .ac-sizes { order: 3; width: 100%; }
+}
+
+/* Tooltip on the focus view button: shows on hover and keyboard focus,
+   stays while the pointer is over it, Escape hides it (WCAG 1.4.13) */
+.ac-expand { position: relative; cursor: pointer; }
+.ac-expand::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 5;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-button);
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-size: var(--text-body-5);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease, visibility 0s linear var(--duration-fast);
+}
+.ac-expand:is(:hover, :focus-visible):not(.is-tip-hidden)::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ac-expand::after { transition: none; transform: translate(-50%, 0); }
+}
+
+/* Every control shows the link hand, icons included */
+.ac-expand, .ac-expand *, .ac-sizes button, .ac-sizes button *,
+.cmp-bar__switch, .ac-bar__switch, .ac-modal__close, .ac-modal__close * { cursor: pointer; }
+.ac-expand svg, .ac-sizes svg, .ac-modal__close svg { pointer-events: none; }

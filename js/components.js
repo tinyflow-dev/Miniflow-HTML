@@ -1,14 +1,11 @@
-/* Miniflow: previews on components.html
-   Each component sits in its own frame, so styles never clash. Frames load
-   when they come near the screen, keep their real width (desktop, tablet or
-   phone) and are scaled down to fit. The "Device mockup" switch shows them
-   inside a laptop, tablet or phone, where the preview scrolls like a screen. */
+/* Miniflow: previews on components.html and accessible-components.html
+   Each component sits in its own frame, so it reacts to its real width. Every
+   block has its own Desktop / Tablet / Phone buttons and a focus view button;
+   the "Device mockup" switch in the bar shows every preview inside a device. */
 (function () {
   var stages = [].slice.call(document.querySelectorAll('.cmp__stage'));
-  var buttons = [].slice.call(document.querySelectorAll('[data-width]'));
   var local = !/(^|\.)miniflow\.agency$/.test(location.hostname);
   var toggle = document.querySelector('[data-device]');
-  var width = 1440;
   var mockup = false;
 
   // Sizes in px before scaling. top: status bar, edge: bezel, side and foot:
@@ -42,6 +39,7 @@
   }
 
   function fitDevice(stage, frame) {
+    var width = +stage.dataset.width;
     var d = devices[width];
     var shell = stage.querySelector('.cmp__device');
     if (!shell) {
@@ -94,6 +92,7 @@
     if (mockup) { fitDevice(stage, frame); return; }
     frame.style.top = 0;
     var room = stage.clientWidth;
+    var width = +stage.dataset.width;
     var w = stage.dataset.kind === 'element' ? Math.min(room, width) : width;
     var scale = Math.min(1, room / w);
     frame.style.width = w + 'px';
@@ -107,6 +106,8 @@
   }
 
   function load(stage) {
+    if (stage.started) return;
+    stage.started = true;
     var frame = stage.firstElementChild;
     frame.addEventListener('load', function () {
       var doc = frame.contentDocument;
@@ -127,6 +128,7 @@
       });
       fit(stage);
       new frame.contentWindow.ResizeObserver(function () { fit(stage); }).observe(doc.body);
+      if (stage.onready) stage.onready();
     });
     frame.srcdoc = frame.dataset.doc;
     frame.removeAttribute('data-doc');
@@ -142,14 +144,14 @@
 
   // Changing the view changes every height: keep the same component in sight
   function refresh() {
-    var bar = document.querySelector('.cmp-bar').offsetHeight;
+    var top = offset() - 24;
     var current = stages.map(function (s) { return s.parentNode; }).filter(function (c) {
-      return c.getBoundingClientRect().bottom > bar + 40;
+      return c.getBoundingClientRect().bottom > top + 40;
     })[0];
     var before = current && current.getBoundingClientRect().top;
     stages.forEach(fit);
     if (current && before < window.innerHeight) {
-      var shift = current.getBoundingClientRect().top - Math.max(before, bar + 16);
+      var shift = current.getBoundingClientRect().top - Math.max(before, top + 16);
       window.scrollBy({ top: shift, behavior: 'instant' });
     }
   }
@@ -160,13 +162,160 @@
     refresh();
   });
 
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      width = +btn.dataset.width;
-      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-      refresh();
+  // Screen size beside "Preview" for Tablet and Phone, so you know what you see
+  function note(el, width) {
+    var d = devices[width];
+    el.hidden = d.name === 'laptop';
+    el.textContent = d.label + ' screen: ' + width + ' \u00d7 ' + d.height + ' px';
+  }
+  function makeNote(parent) {
+    var el = document.createElement('span');
+    el.className = 'ac-size-note';
+    el.setAttribute('aria-live', 'polite');
+    el.hidden = true;
+    parent.appendChild(el);
+    return el;
+  }
+
+  // Size buttons: each block changes only its own preview
+  [].forEach.call(document.querySelectorAll('.ac-preview'), function (p) {
+    var stage = p.querySelector('.cmp__stage');
+    var btns = [].slice.call(p.querySelectorAll('[data-width]'));
+    var text = makeNote(p.querySelector('.ac-toolbar__start'));
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        stage.dataset.width = btn.dataset.width;
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        note(text, +btn.dataset.width);
+        fit(stage);
+      });
     });
   });
 
-  window.addEventListener('resize', function () { stages.forEach(fit); });
+  // Keep the bar just under the sticky site menu (components.html has none)
+  var nav = document.querySelector('body > .nav');
+  var bar = document.querySelector('.ac-bar, .cmp-bar');
+  function offset() { return (nav ? nav.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 24; }
+  function place() {
+    if (nav && bar) bar.style.top = nav.offsetHeight + 'px';
+    document.documentElement.style.setProperty('--ac-offset', offset() + 'px');
+  }
+  place();
+  // The site menu changes height as you scroll: keep the bar right under it
+  if (nav && 'ResizeObserver' in window) new ResizeObserver(place).observe(nav);
+
+  // Jump links: first load the previews above the target (their height
+  // changes once loaded), then scroll there once, so nothing moves under you
+  function ready(stage) {
+    return new Promise(function (done) {
+      if (stage.ready) return done();
+      stage.onready = done;
+      io.unobserve(stage);
+      load(stage);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || a.closest('.ac-modal')) return;
+    var target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target || !target.closest('main') || !target.closest('.ac-list, .cmp-part')) return;
+    e.preventDefault();
+    history.pushState(null, '', '#' + target.id);
+    var above = stages.filter(function (st) {
+      return !st.ready && (st.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    var wait = new Promise(function (done) { setTimeout(done, 1500); }); // never wait longer than this
+    Promise.race([Promise.all(above.map(ready)), wait]).then(function () {
+      requestAnimationFrame(function () {
+        var top = target.getBoundingClientRect().top + window.scrollY - offset();
+        var smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: top, behavior: smooth ? 'smooth' : 'instant' });
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+    });
+  });
+
+  window.addEventListener('resize', function () { place(); stages.forEach(fit); });
+
+  // Size buttons: Tab stops on each one, and the arrow keys also move to the
+  // next or previous size and choose it (Home and End go to the first and last)
+  document.addEventListener('keydown', function (e) {
+    var btn = e.target.closest && e.target.closest('.ac-sizes button[data-width]');
+    if (!btn) return;
+    var all = [].slice.call(btn.parentNode.querySelectorAll('button[data-width]'));
+    var i = all.indexOf(btn);
+    var n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
+    if (n === undefined) return;
+    e.preventDefault();
+    var next = all[(n + all.length) % all.length];
+    next.focus();
+    next.click();
+  });
+
+  // Full view: the button beside "Preview" opens the component on its own,
+  // full size, in a modal dialog. Close, or Escape, returns to the button.
+  var modal = document.createElement('dialog');
+  modal.className = 'ac-modal';
+  modal.setAttribute('aria-labelledby', 'ac-modal-title');
+  modal.innerHTML =
+    '<div class="ac-modal__bar">' +
+      '<h2 class="ac-modal__title" id="ac-modal-title"></h2>' +
+      '<div class="ac-sizes" role="group" aria-label="Focus view size">' +
+        document.querySelector('.ac-sizes').innerHTML +
+      '</div>' +
+      '<button class="ac-modal__close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Close</button>' +
+    '</div>' +
+    '<div class="ac-modal__stage"><iframe class="ac-modal__frame" allow="clipboard-write"></iframe></div>';
+  document.body.appendChild(modal);
+  var mTitle = modal.querySelector('.ac-modal__title');
+  var mStage = modal.querySelector('.ac-modal__stage');
+  var mFrame = modal.querySelector('.ac-modal__frame');
+  var mSizes = [].slice.call(modal.querySelectorAll('[data-width]'));
+  var opener = null;
+  var mNote = makeNote(mTitle.parentNode);
+  mTitle.parentNode.insertBefore(mNote, mTitle.nextSibling);
+
+  function setSize(w) {
+    mStage.dataset.width = w;
+    note(mNote, +w);
+    mSizes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.width === String(w))); });
+  }
+  mSizes.forEach(function (b) { b.addEventListener('click', function () { setSize(b.dataset.width); }); });
+  modal.querySelector('.ac-modal__close').addEventListener('click', function () { modal.close(); });
+  modal.addEventListener('close', function () {
+    mFrame.removeAttribute('srcdoc');
+    mFrame.src = 'about:blank';
+    if (opener) opener.focus();
+  });
+  // Escape inside the component closes the full view too, unless the
+  // component used it (to close its own menu or dialog)
+  mFrame.addEventListener('load', function () {
+    var doc = mFrame.contentDocument;
+    if (!doc || !mFrame.srcdoc) return;
+    doc.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var busy = doc.querySelector('.is-open, [aria-expanded="true"], dialog[open], .is-menu-open');
+      if (!busy && !e.defaultPrevented) modal.close();
+    }, true);
+  });
+
+  [].forEach.call(document.querySelectorAll('.ac-expand'), function (btn) {
+    // Escape hides the tooltip until the pointer or focus leaves
+    btn.addEventListener('keydown', function (e) { if (e.key === 'Escape') btn.classList.add('is-tip-hidden'); });
+    btn.addEventListener('mouseleave', function () { btn.classList.remove('is-tip-hidden'); });
+    btn.addEventListener('blur', function () { btn.classList.remove('is-tip-hidden'); });
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.ac-card, .cmp');
+      var stage = card.querySelector('.cmp__stage');
+      var frame = stage.querySelector('iframe');
+      opener = btn;
+      mTitle.textContent = card.querySelector('.ac-card__title, .cmp__name').textContent;
+      mFrame.title = 'Focus view: ' + mTitle.textContent;
+      setSize(stage.dataset.width);
+      mFrame.srcdoc = frame.srcdoc || frame.dataset.doc;
+      modal.showModal();
+      modal.querySelector('.ac-modal__close').focus();
+    });
+  });
 })();

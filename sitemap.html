@@ -56,7 +56,7 @@
   <link rel="stylesheet" href="css/style-guide.css">
   <link rel="stylesheet" href="css/home-update.css">
   <link rel="stylesheet" href="css/figma-requirements.css">
-  <link rel="stylesheet" href="css/sitemap.css?v=5">
+  <link rel="stylesheet" href="css/sitemap.css?v=10">
   <script src="js/roll.js" defer></script>
   <script src="js/nav-menu.js" defer></script>
   <script src="js/reveal.js" defer></script>
@@ -151,6 +151,7 @@
               <li><a class="nav__menu-link" href="project-checklist" tabindex="-1"><span class="nav__menu-title">Project checklist</span><span class="nav__menu-text">What we need before we start</span></a></li>
               <li><a class="nav__menu-link" href="figma-design-requirements" tabindex="-1"><span class="nav__menu-title">Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li>
               <li><a class="nav__menu-link" href="wordpress-to-webflow-migration" tabindex="-1"><span class="nav__menu-title">WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li>
+              <li><a class="nav__menu-link" href="accessible-components" tabindex="-1"><span class="nav__menu-title">Accessible components</span><span class="nav__menu-text">Keyboard and screen reader patterns</span></a></li>
             </ul>
           </div>
         </li>
@@ -182,6 +183,7 @@
                 <li><a class="nav__menu-link" href="project-checklist"><span class="nav__menu-title">Project checklist</span><span class="nav__menu-text">What we need before we start</span></a></li>
                 <li><a class="nav__menu-link" href="figma-design-requirements"><span class="nav__menu-title">Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li>
                 <li><a class="nav__menu-link" href="wordpress-to-webflow-migration"><span class="nav__menu-title">WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li>
+                <li><a class="nav__menu-link" href="accessible-components"><span class="nav__menu-title">Accessible components</span><span class="nav__menu-text">Keyboard and screen reader patterns</span></a></li>
               </ul>
             </div>
           </li>
@@ -200,7 +202,7 @@
       <div class="container">
         <span class="badge badge--tint">Sitemap</span>
         <h1 class="req-hero__title u-h2" data-reveal>Every page on the site</h1>
-        <p class="req-hero__lead u-body-4">All <strong class="smap-total">21</strong> pages of the Miniflow website, grouped by what they are for.</p>
+        <p class="req-hero__lead u-body-4">All <strong class="smap-total">22</strong> pages of the Miniflow website, grouped by what they are for.</p>
       </div>
     </header>
 
@@ -213,6 +215,7 @@
           <li><a href="#services" data-roll>Services <span>5</span></a></li>
           <li><a href="#resources" data-roll>Resources <span>6</span></a></li>
           <li><a href="#blog-posts" data-roll>Blog posts <span>2</span></a></li>
+          <li><a href="#r-d" data-roll>R&amp;D <span>1</span></a></li>
           <li><a href="#legal" data-roll>Legal <span>4</span></a></li>
         </ul>
       </nav>
@@ -363,6 +366,21 @@
               <span class="smap-card__top"><span class="smap-card__title">Webflow vs WordPress</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
               <span class="smap-card__text" id="smap-blog-webflow-vs-wordpress-for-marketing-teams">Webflow vs WordPress for marketing teams: how they compare on editing, design, plugins, speed, SEO, security, CMS and cost, and when each is the right choice.</span>
               <span class="smap-card__path" aria-hidden="true">/blog/webflow-vs-wordpress-for-marketing-teams</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="smap-group" id="r-d" aria-labelledby="r-d-title">
+        <div class="smap-group__head">
+          <h2 class="smap-group__title u-h3" id="r-d-title">R&amp;D <span class="smap-group__count">(1)</span></h2>
+          <p class="smap-group__intro">Patterns we research and test before they go on the site.</p>
+        </div>
+        <ul class="smap-grid" role="list">
+          <li>
+            <a class="smap-card" href="accessible-components" aria-label="Accessible components page" aria-describedby="smap-accessible-components">
+              <span class="smap-card__top"><span class="smap-card__title">Accessible components</span><span class="smap-card__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
+              <span class="smap-card__text" id="smap-accessible-components">Accessible component patterns Miniflow tests for keyboard, screen reader and reduced motion support.</span>
+              <span class="smap-card__path" aria-hidden="true">/accessible-components</span>
             </a>
           </li>
         </ul>

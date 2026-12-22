@@ -80,7 +80,7 @@ class Tree(HTMLParser):
 PAGES = {}
 for path in sorted(glob.glob('*.html') + glob.glob('blog/*.html')):
     key = path[:-5]
-    if key == 'components':
+    if key in ('components', 'accessible-components'):  # pages that show components
         continue
     if key not in NAMES:
         sys.exit(f'{path} is new: add it to LIVE or DRAFT in this script.')
@@ -277,6 +277,13 @@ def page_links(keys):
     return ', '.join(f'<a href="{"./" if k == "index" else k}">{esc(NAMES[k])}</a>' for k in keys)
 
 
+# Toolbar above each preview: focus view button, then this block's sizes
+EXPAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+SIZES = ('<button type="button" data-width="1440" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>Desktop</button>'
+         '<button type="button" data-width="768" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg>Tablet</button>'
+         '<button type="button" data-width="375" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Phone</button>')
+
+
 def card(c, is_used):
     if is_used:
         where = f'<p class="cmp__where"><strong>Used on {len(c["live"])} page{"s" if len(c["live"]) != 1 else ""}:</strong> {page_links(c["live"])}</p>'
@@ -292,8 +299,14 @@ def card(c, is_used):
             <p class="cmp__text">{esc(c['text'])}</p>
             {where}
           </div>
-          <div class="cmp__stage" data-kind="{c['kind']}" data-min="{c.get('min', 0)}">
-            <iframe class="cmp__frame" title="Preview: {esc(c['name'])}" data-doc="{esc(document(c))}"></iframe>
+          <div class="ac-preview">
+            <div class="ac-toolbar">
+              <div class="ac-toolbar__start"><span class="ac-toolbar__label">Preview</span><button class="ac-expand" type="button" aria-haspopup="dialog" aria-label="Open {esc(c['name'])} in focus view" data-tip="Open in focus view">{EXPAND}</button></div>
+              <div class="ac-sizes" role="group" aria-label="Preview size: {esc(c['name'])}">{SIZES}</div>
+            </div>
+            <div class="cmp__stage" data-kind="{c['kind']}" data-min="{c.get('min', 0)}" data-width="1440">
+              <iframe class="cmp__frame" title="Preview: {esc(c['name'])}" data-doc="{esc(document(c))}"></iframe>
+            </div>
           </div>
         </article>
 '''
@@ -319,8 +332,8 @@ guide = PAGES['style-guide'].src
 head = guide[:guide.index('</head>')]
 head = re.sub(r'<title>.*?</title>', '<title>Components | Miniflow</title>', head)
 head = re.sub(r'(<meta name="description" content=")[^"]*', r'\1Every component on the Miniflow site: in use first, then not in use.', head)
-page = head + f'''  <link rel="stylesheet" href="css/components.css">
-  <script src="js/components.js" defer></script>
+page = head + f'''  <link rel="stylesheet" href="css/components.css?v=4">
+  <script src="js/components.js?v=3" defer></script>
 </head>
 <!-- Made by tools/build-components.py. Don't edit by hand: run the script again instead. -->
 <body>
@@ -338,14 +351,7 @@ page = head + f'''  <link rel="stylesheet" href="css/components.css">
         <a href="#in-use">In use <span>{len(used)}</span></a>
         <a href="#not-in-use">Not in use <span>{len(unused)}</span></a>
       </nav>
-      <div class="cmp-bar__view">
       <button type="button" class="cmp-bar__switch" data-device role="switch" aria-checked="false">Device mockup</button>
-      <div class="cmp-bar__sizes" role="group" aria-label="Preview size">
-        <button type="button" data-width="1440" aria-pressed="true">Desktop</button>
-        <button type="button" data-width="768" aria-pressed="false">Tablet</button>
-        <button type="button" data-width="375" aria-pressed="false">Phone</button>
-      </div>
-      </div>
     </div>
   </div>
 

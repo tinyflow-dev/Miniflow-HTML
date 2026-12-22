@@ -39,6 +39,9 @@ PAGES = [
         ('blog/wordpress-to-webflow-migration-checklist', 'WordPress to Webflow migration checklist'),
         ('blog/webflow-vs-wordpress-for-marketing-teams', 'Webflow vs WordPress'),
     ]),
+    ('R&D', 'Patterns we research and test before they go on the site.', [
+        ('accessible-components', 'Accessible components'),
+    ]),
     ('Legal', 'How we handle your data and what you can expect from this site.', [
         ('privacy-policy', 'Privacy policy'),
         ('terms-of-use', 'Terms of use'),
@@ -124,7 +127,7 @@ old_title = re.search(r'<title>([^<]*)</title>', s).group(1)
 old_desc = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
 s = s.replace(old_title, TITLE).replace(old_desc, DESC)
 s = s.replace(BASE + '/accessibility-statement', BASE + '/sitemap')
-s = s.replace('<link rel="stylesheet" href="css/legal.css">', '<link rel="stylesheet" href="css/sitemap.css?v=5">')
+s = s.replace('<link rel="stylesheet" href="css/legal.css">', '<link rel="stylesheet" href="css/sitemap.css?v=10">')
 s = s.replace('  <script src="js/toc.js" defer></script>\n', '')
 s = re.sub(r'  <main id="main" tabindex="-1">.*?</main>', lambda _: main, s, count=1, flags=re.S)
 assert 'legal-section' not in s and 'css/sitemap.css' in s and '/sitemap"' in s

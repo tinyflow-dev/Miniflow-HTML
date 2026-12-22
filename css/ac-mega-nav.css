@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Miniflow: mega menu navbar (R&D, accessible-components.html)
+   Layout and behaviour modelled on a top bar + main bar + two-column panels,
+   in Miniflow's colours, type and buttons. Behaviour in js/ac-mega-nav.js.
+   ========================================================================== */
+
+.mnav { position: relative; z-index: 50; background: var(--color-light); border-bottom: 1px solid var(--color-border); }
+.mnav a:not(.btn) { color: inherit; text-decoration: none; }
+.mnav ul { margin: 0; padding: 0; list-style: none; }
+.mnav__wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--section-inline, 24px); box-sizing: border-box; }
+
+/* Main row */
+.mnav__bar { display: flex; align-items: center; gap: var(--space-8); min-height: 68px; }
+.mnav__bar .logo { flex: none; }
+.mnav__list { display: flex; align-items: center; gap: var(--space-1); }
+.mnav__item { position: relative; display: flex; align-items: center; }
+
+.mnav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-button);
+  color: var(--color-ink);
+  font-size: var(--text-body-2);
+  font-weight: 500;
+  transition: color var(--duration-fast) ease;
+}
+.mnav__link:hover,
+.mnav__item.is-open > .mnav__link,
+.mnav__link[aria-current="page"] { color: var(--color-primary-strong); }
+
+/* The arrow button always keeps its place, so nothing moves. It is invisible
+   (and ignores the mouse) until it has keyboard focus; hover opens the panel. */
+.mnav__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 0;
+  padding: 0;
+  border: 1px solid var(--color-primary-strong);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  color: var(--color-primary-strong);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+}
+.mnav__toggle svg { width: 10px; height: 10px; transition: transform var(--duration-fast) ease; }
+.mnav__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.mnav__toggle:focus-visible { opacity: 1; pointer-events: auto; outline: 2px solid var(--color-primary-strong); outline-offset: 1px; }
+
+/* Panel: two columns of icon, title and one line of text */
+.mnav__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: var(--mnav-shift, 0px);
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-6);
+  width: min(720px, calc(100vw - 48px));
+  padding: var(--space-6);
+  box-sizing: border-box;
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  box-shadow: 0 16px 40px rgb(19 14 13 / 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0s linear 0.2s;
+}
+/* Invisible bridge so the mouse can travel from the link to the panel */
+.mnav__panel::before { content: ""; position: absolute; inset: -12px 0 auto; height: 12px; }
+.mnav__item.is-open > .mnav__panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0s;
+}
+
+.mnav__col-title { margin: 0 0 var(--space-2); padding-left: var(--space-3); color: var(--color-gray-500); font-size: var(--text-body-5); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.mnav__card {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 2px var(--space-3);
+  align-items: start;
+  padding: var(--space-3);
+  border-radius: var(--radius-button);
+  transition: background-color var(--duration-fast) ease;
+}
+.mnav__card:is(:hover, :focus-visible) { background: var(--color-light); }
+.mnav__card:focus-visible { outline: 2px solid var(--color-primary-strong); outline-offset: -2px; }
+.mnav__icon { grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-button); background: #3D89560F; color: var(--color-primary-strong); }
+.mnav__icon svg { width: 18px; height: 18px; fill: currentColor; }
+.mnav__title { color: var(--color-ink); font-size: var(--text-body-2); font-weight: 600; }
+.mnav__text { color: var(--color-gray-700); font-size: var(--text-body-1); line-height: 1.45; }
+
+/* Right side buttons */
+.mnav__actions { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; }
+.mnav__actions .btn { min-height: 40px; padding-block: var(--space-2); font-size: var(--text-body-2); }
+.mnav .btn--outline { border-color: var(--color-ink); background: transparent; color: var(--color-ink); }
+.mnav .btn--outline:is(:hover, :focus-visible) { border-color: var(--color-primary-strong); background: var(--color-primary-strong); color: var(--color-white); }
+
+/* Menu button: phones and tablets only */
+.mnav__burger {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.mnav__burger svg { width: 20px; height: 20px; }
+.mnav__burger .mnav__close,
+.mnav__burger[aria-expanded="true"] .mnav__open { display: none; }
+.mnav__burger[aria-expanded="true"] .mnav__close { display: block; }
+
+.mnav__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mnav__chev { display: none; }
+
+/* ---- Phones and tablets: one full-screen menu ------------------------------ */
+@media (max-width: 991px) {
+  .mnav__bar { min-height: 64px; gap: var(--space-4); }
+  .mnav__burger { display: inline-grid; }
+  .mnav__actions .btn--outline { display: none; }
+  .mnav__actions { margin-left: auto; }
+  .mnav__burger { margin-left: 0; }
+
+  .mnav__menu {
+    position: fixed;
+    inset: var(--mnav-h, 65px) 0 0;
+    z-index: 40;
+    display: none;
+    overflow-y: auto;
+    padding: var(--space-4) var(--section-inline, 20px) var(--space-8);
+    background: var(--color-light);
+  }
+  .mnav.is-menu-open .mnav__menu { display: block; }
+  .mnav__list { display: block; }
+  .mnav__item { display: block; border-bottom: 1px solid var(--color-border); }
+
+  /* On small screens the whole row is one button that opens its links */
+  .mnav__item--has-panel > .mnav__link,
+  .mnav__item--has-panel > .mnav__toggle { display: none; }
+  .mnav__chev {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 56px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-body-4);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .mnav__chev svg { width: 14px; height: 14px; transition: transform var(--duration-fast) ease; }
+  .mnav__chev[aria-expanded="true"] { color: var(--color-primary-strong); }
+  .mnav__chev[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .mnav__item:not(.mnav__item--has-panel) > .mnav__link { display: flex; min-height: 56px; padding: 0; font-size: var(--text-body-4); }
+
+  .mnav__panel,
+  .mnav__item.is-open > .mnav__panel {
+    position: static;
+    display: none;
+    width: auto;
+    padding: 0 0 var(--space-4);
+    border: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+  .mnav__item.is-open > .mnav__panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .mnav__panel::before { display: none; }
+  .mnav__card { padding-inline: 0; }
+
+  .mnav__menu-actions { display: grid; gap: var(--space-3); margin-top: var(--space-6); }
+  .mnav__menu-actions .btn { justify-content: center; }
+}
+
+@media (min-width: 992px) {
+  .mnav__menu { display: contents; }
+  .mnav__menu-actions { display: none; }
+}
+
+@media (max-width: 479px) {
+  .mnav__actions .btn--primary { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mnav *, .mnav *::before { transition: none !important; }
+}
+
+/* Demo page under the navbar */
+.mnav-demo { min-height: 520px; padding: var(--space-12) var(--section-inline, 24px); }
+.mnav-demo p { max-width: 46ch; margin: 0 auto; color: var(--color-gray-700); text-align: center; }
+.mnav-note { position: fixed; bottom: 16px; left: 50%; z-index: 60; margin: 0; padding: var(--space-2) var(--space-4); border-radius: var(--radius-button); background: var(--color-dark-green); color: var(--color-white); font-size: var(--text-body-2); transform: translateX(-50%); white-space: nowrap; }
+.mnav-note:empty { display: none; }
+
+/* Order in the bar: logo, links, buttons, then the menu button on small screens */
+.mnav__nav { display: flex; align-items: center; }
+@media (min-width: 992px) { .mnav__burger { display: none; } }
+@media (max-width: 991px) {
+  .mnav__nav { order: 1; }
+  .mnav__actions { order: 2; }
+  .mnav__burger { order: 3; }
+}

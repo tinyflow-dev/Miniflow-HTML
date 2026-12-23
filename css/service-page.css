@@ -14,6 +14,12 @@
   align-items: center;
 }
 
+/* Figma to Webflow: the illustration is 30% narrower than on the other
+   service pages (59% of the row down to 41%), so the longer title has room */
+@media (min-width: 992px) {
+  .svc-hero:has(.f2w) .container { grid-template-columns: minmax(0, 0.587fr) minmax(0, 0.413fr); }
+}
+
 .svc-hero__text {
   display: flex;
   flex-direction: column;
@@ -686,9 +692,15 @@
 .integ-group { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 2.25fr); gap: var(--space-7) var(--space-10); padding: var(--space-10) 0; border-top: 1px solid var(--color-border); }
 .integ-group:first-child { border-top: 0; padding-top: var(--space-8); }
 .integ-group__head { display: grid; align-content: start; gap: var(--space-3); }
-.integ-group__title { display: flex; align-items: center; gap: var(--space-3); margin: 0; }
+/* The count sits right after the last word of the title's first line:
+   js/integ-count.js measures that line and sets --count-x and --count-y.
+   Without the script it simply follows the title text. */
+.integ-group__title { position: relative; margin: 0; }
+.integ-group__count { position: absolute; top: var(--count-y); left: var(--count-x); line-height: 1.5; white-space: nowrap; }
 .integ-group__count { padding: 2px var(--space-3); border-radius: var(--radius-button); background: var(--color-mint); color: var(--color-dark-green); font-family: var(--font-sans); font-size: var(--text-body-5); font-weight: 600; letter-spacing: 0; }
 .integ-group__text { margin: 0; color: var(--color-gray-500); line-height: 1.55; }
+/* No word left alone on the last line: lines are evened out instead */
+.integ-group__title, .integ-group__text, .integ-group .tool__note { text-wrap: balance; }
 .integ-group__tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .integ .tool__block { background: var(--color-white); }
 

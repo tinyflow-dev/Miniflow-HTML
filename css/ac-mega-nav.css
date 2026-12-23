@@ -12,7 +12,7 @@
 /* Main row */
 .mnav__bar { display: flex; align-items: center; gap: var(--space-8); min-height: 68px; }
 .mnav__bar .logo { flex: none; }
-.mnav__list { display: flex; align-items: center; gap: var(--space-1); }
+.mnav__list { display: flex; align-items: center; gap: 20px; } /* text to text: 8 + 20 + 8 = 36px everywhere */
 .mnav__item { position: relative; display: flex; align-items: center; }
 
 .mnav__link {
@@ -30,9 +30,14 @@
 .mnav__item.is-open > .mnav__link,
 .mnav__link[aria-current="page"] { color: var(--color-primary-strong); }
 
-/* The arrow button always keeps its place, so nothing moves. It is invisible
+/* The arrow button floats in the gap after its link and takes no space, so
+   every link is evenly spaced and nothing moves when it shows. It is invisible
    (and ignores the mouse) until it has keyboard focus; hover opens the panel. */
 .mnav__toggle {
+  position: absolute;
+  top: 50%;
+  left: 100%; /* 8px after the link text, 10px before the next one */
+  transform: translateY(-50%);
   display: inline-grid;
   place-items: center;
   width: 18px;

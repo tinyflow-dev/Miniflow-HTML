@@ -725,6 +725,7 @@
 
 /* Why Miniflow: four reasons in a 2 x 2 grid ------------------------------- */
 .svc-why { padding: var(--section-block) var(--section-inline); background: var(--color-white); }
+.svc-why .section-head__title { text-wrap: balance; }
 .svc-why__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

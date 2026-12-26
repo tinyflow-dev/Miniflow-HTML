@@ -136,6 +136,12 @@ def main():
                       '<link rel="stylesheet" href="css/blog.css">\n'
                       '  <link rel="stylesheet" href="css/saas-page-types.css">\n'
                       '  <script src="js/saas-page-types.js" defer></script>')
+    # social share image, made for this page
+    top = top.replace('https://miniflow.agency/assets/og-image.jpg?v=3',
+                      'https://miniflow.agency/assets/og-saas-page-types.jpg?v=1')
+    top = re.sub(r'(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*',
+                 r'\1Every page a SaaS website can have: 159 page types with 300+ real examples, from Miniflow', top)
+    assert top.count('og-saas-page-types.jpg') == 2, 'resources.html head changed: update the share image'
     assert top.count('saas-page-types') >= 5, 'resources.html head changed: update the replacements'
 
     total = sum(len(g[4]) for g in GROUPS)

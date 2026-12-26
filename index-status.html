@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    /* Clean URLs: show /projects instead of /projects.html in the address bar (live site only) */
+    (function (l) {
+      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) {
+        var s = document.createElement("script");
+        s.src = "js/local-links.js"; // local preview: link to the .html files
+        document.head.appendChild(s);
+        return;
+      }
+      var p = l.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+      if (p !== l.pathname) history.replaceState(null, "", p + l.search + l.hash);
+    })(location);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Index status | Miniflow</title>
+  <meta name="description" content="Which Miniflow pages search engines may index and which are set to noindex.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#01270D">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+  <!-- Fonts: self-hosted and preloaded (P22 Mackinac Pro for headings, Geist for body) -->
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/P22MackinacPro-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/style-guide.css">
+  <link rel="stylesheet" href="css/index-status.css?v=3">
+  <script src="js/index-status.js?v=2" defer></script>
+</head>
+<!-- Made by tools/build-index-status.py. Don't edit by hand: run the script again instead. -->
+<body>
+  <header class="sg-header u-grid-bg">
+    <div class="ix-wrap">
+      <span class="badge badge--lime">SEO</span>
+      <h1 class="sg-header__title u-display">Index <em>status</em></h1>
+      <p class="sg-header__lead u-body-4">Which pages Google may show in search, and which are set to noindex. Open a page to check it, or search Google to see if it’s indexed yet. Google Search Console has the full picture. Titles and descriptions are on the <a href="meta-status">meta titles</a> page.</p>
+    </div>
+  </header>
+
+  <main class="ix-main">
+    <div class="ix-wrap">
+      <ul class="ix-stats" role="list">
+        <li><strong>23</strong> Indexable</li>
+        <li><strong>17</strong> Noindex</li>
+        <li><strong>4</strong> Need a look</li>
+      </ul>
+
+      <div class="ix-filter" role="group" aria-label="Show pages">
+        <button type="button" data-filter="all" aria-pressed="true">All <span>40</span></button>
+        <button type="button" data-filter="index" aria-pressed="false">Indexable <span>23</span></button>
+        <button type="button" data-filter="noindex" aria-pressed="false">Noindex <span>17</span></button>
+        <button type="button" data-filter="look" aria-pressed="false">Need a look <span>4</span></button>
+      </div>
+      <p class="u-sr" aria-live="polite" id="ix-count"></p>
+
+      <div class="ix-table" role="region" aria-labelledby="ix-caption" tabindex="0">
+        <table>
+          <caption id="ix-caption">Every page in the project, checked on 26 December 2026</caption>
+          <thead>
+            <tr>
+              <th scope="col">Page</th>
+              <th scope="col">Search</th>
+              <th scope="col">Robots tag</th>
+              <th scope="col">In sitemap</th>
+              <th scope="col">Canonical</th>
+              <th scope="col">Google</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr data-state="index" data-look>
+            <th scope="row"><a class="ix-page" href="accessibility-statement">Accessibility statement</a><span class="ix-path">/accessibility-statement</span><ul class="ix-notes" role="list"><li>Can be indexed but isn’t in sitemap.xml. Add it, so Google finds it sooner.</li></ul></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/accessibility-statement</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/accessibility-statement" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Accessibility statement (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index" data-look>
+            <th scope="row"><a class="ix-page" href="cookie-policy">Cookie policy</a><span class="ix-path">/cookie-policy</span><ul class="ix-notes" role="list"><li>Can be indexed but isn’t in sitemap.xml. Add it, so Google finds it sooner.</li></ul></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/cookie-policy</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/cookie-policy" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Cookie policy (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index" data-look>
+            <th scope="row"><a class="ix-page" href="privacy-policy">Privacy policy</a><span class="ix-path">/privacy-policy</span><ul class="ix-notes" role="list"><li>Can be indexed but isn’t in sitemap.xml. Add it, so Google finds it sooner.</li></ul></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/privacy-policy</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/privacy-policy" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Privacy policy (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index" data-look>
+            <th scope="row"><a class="ix-page" href="terms-of-use">Terms of use</a><span class="ix-path">/terms-of-use</span><ul class="ix-notes" role="list"><li>Can be indexed but isn’t in sitemap.xml. Add it, so Google finds it sooner.</li></ul></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/terms-of-use</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/terms-of-use" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Terms of use (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="./">Miniflow | Web development for agencies and marketing teams</a><span class="ix-path">/</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Miniflow | Web development for agencies and marketing teams (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="accessible-components">Accessible components</a><span class="ix-path">/accessible-components</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/accessible-components</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/accessible-components" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Accessible components (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="blog">Blog: Webflow guides and checklists</a><span class="ix-path">/blog</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/blog</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/blog" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Blog: Webflow guides and checklists (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="blog/webflow-vs-wordpress-for-marketing-teams">Webflow vs WordPress for marketing teams</a><span class="ix-path">/blog/webflow-vs-wordpress-for-marketing-teams</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/blog/webflow-vs-wordpress-for-marketing-teams</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/blog/webflow-vs-wordpress-for-marketing-teams" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Webflow vs WordPress for marketing teams (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="blog/wordpress-to-webflow-migration-checklist">WordPress to Webflow migration checklist</a><span class="ix-path">/blog/wordpress-to-webflow-migration-checklist</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/blog/wordpress-to-webflow-migration-checklist</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/blog/wordpress-to-webflow-migration-checklist" target="_blank" rel="noopener">Search Google<span class="u-sr"> for WordPress to Webflow migration checklist (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="figma-design-requirements">Figma design requirements</a><span class="ix-path">/figma-design-requirements</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/figma-design-requirements</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/figma-design-requirements" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Figma design requirements (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="figma-to-astro">Figma to Astro development agency</a><span class="ix-path">/figma-to-astro</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/figma-to-astro</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/figma-to-astro" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Figma to Astro development agency (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="figma-to-nextjs">Figma to Next.js development agency</a><span class="ix-path">/figma-to-nextjs</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/figma-to-nextjs</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/figma-to-nextjs" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Figma to Next.js development agency (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="figma-to-webflow">Figma to Webflow development agency</a><span class="ix-path">/figma-to-webflow</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/figma-to-webflow</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/figma-to-webflow" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Figma to Webflow development agency (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="project-checklist">Project requirements</a><span class="ix-path">/project-checklist</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/project-checklist</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/project-checklist" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Project requirements (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="projects">Projects: Webflow websites we’ve built</a><span class="ix-path">/projects</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/projects</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/projects" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Projects: Webflow websites we’ve built (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="resources">Resources: Webflow guides and checklists</a><span class="ix-path">/resources</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/resources</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/resources" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Resources: Webflow guides and checklists (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="reviews">Miniflow reviews: what clients say about working with us</a><span class="ix-path">/reviews</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/reviews</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/reviews" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Miniflow reviews: what clients say about working with us (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="saas-page-types">Resources: Webflow guides and checklists</a><span class="ix-path">/saas-page-types</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/saas-page-types</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/saas-page-types" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Resources: Webflow guides and checklists (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="sanity-cms">Sanity CMS development agency</a><span class="ix-path">/sanity-cms</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/sanity-cms</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/sanity-cms" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Sanity CMS development agency (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="sitemap">Sitemap</a><span class="ix-path">/sitemap</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/sitemap</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/sitemap" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Sitemap (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="webflow-launch-checklist">Webflow launch checklist</a><span class="ix-path">/webflow-launch-checklist</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/webflow-launch-checklist</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/webflow-launch-checklist" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Webflow launch checklist (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="white-label-partner">White-label Webflow development for agencies</a><span class="ix-path">/white-label-partner</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/white-label-partner</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/white-label-partner" target="_blank" rel="noopener">Search Google<span class="u-sr"> for White-label Webflow development for agencies (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="wordpress-to-webflow-migration">WordPress to Webflow migration</a><span class="ix-path">/wordpress-to-webflow-migration</span></th>
+            <td><span class="ix-tag ix-tag--yes">Indexable</span></td>
+            <td><span class="ix-muted">No robots tag</span></td>
+            <td><span class="ix-yes">Yes</span></td>
+            <td><code>/wordpress-to-webflow-migration</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/wordpress-to-webflow-migration" target="_blank" rel="noopener">Search Google<span class="u-sr"> for WordPress to Webflow migration (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="404">Page not found</a><span class="ix-path">/404</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><span class="ix-muted">None</span></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/404" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Page not found (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="about">About Miniflow: website development for marketing teams and agencies</a><span class="ix-path">/about</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/about</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/about" target="_blank" rel="noopener">Search Google<span class="u-sr"> for About Miniflow: website development for marketing teams and agencies (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="blog/how-to-brief-a-webflow-agency">How to brief a Webflow agency so your project lands on time</a><span class="ix-path">/blog/how-to-brief-a-webflow-agency</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/blog/how-to-brief-a-webflow-agency</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/blog/how-to-brief-a-webflow-agency" target="_blank" rel="noopener">Search Google<span class="u-sr"> for How to brief a Webflow agency so your project lands on time (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="blog/webflow-seo-settings-before-launch">Webflow SEO: the settings to check before launch</a><span class="ix-path">/blog/webflow-seo-settings-before-launch</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/blog/webflow-seo-settings-before-launch</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/blog/webflow-seo-settings-before-launch" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Webflow SEO: the settings to check before launch (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="book-a-call">Book a call</a><span class="ix-path">/book-a-call</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/book-a-call</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/book-a-call" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Book a call (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="components">Components</a><span class="ix-path">/components</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><span class="ix-muted">None</span></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/components" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Components (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="figma-to-webflow-v2">Figma to Webflow agency</a><span class="ix-path">/figma-to-webflow-v2</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/figma-to-webflow-v2</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/figma-to-webflow-v2" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Figma to Webflow agency (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="home-new">Miniflow | Website Development partner for Agency and Marketing Teams</a><span class="ix-path">/home-new</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/home-new</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/home-new" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Miniflow | Website Development partner for Agency and Marketing Teams (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="index-status">Index status</a><span class="ix-path">/index-status</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><span class="ix-muted">None</span></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/index-status" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Index status (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="integrations">Integrations</a><span class="ix-path">/integrations</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/integrations</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/integrations" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Integrations (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="integrations-options">Integrations section: archived options</a><span class="ix-path">/integrations-options</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><span class="ix-muted">None</span></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/integrations-options" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Integrations section: archived options (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="internal">Internal pages</a><span class="ix-path">/internal</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/internal</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/internal" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Internal pages (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="meta-status">Meta titles and descriptions</a><span class="ix-path">/meta-status</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><span class="ix-muted">None</span></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/meta-status" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Meta titles and descriptions (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="oldhome">Miniflow | Website Development partner for Agency and Marketing Teams</a><span class="ix-path">/oldhome</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/oldhome" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Miniflow | Website Development partner for Agency and Marketing Teams (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="pricing">Pricing</a><span class="ix-path">/pricing</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/pricing</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/pricing" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Pricing (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="style-guide">Style Guide</a><span class="ix-path">/style-guide</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><span class="ix-muted">None</span></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/style-guide" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Style Guide (opens in a new tab)</span></a></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="webflow-pricing">Webflow pricing: project and monthly costs</a><span class="ix-path">/webflow-pricing</span></th>
+            <td><span class="ix-tag ix-tag--no">Noindex</span></td>
+            <td><code>noindex, nofollow</code></td>
+            <td><span class="ix-muted">No</span></td>
+            <td><code>/webflow-pricing</code></td>
+            <td><a class="ix-google" href="https://www.google.com/search?q=site%3Aminiflow.agency/webflow-pricing" target="_blank" rel="noopener">Search Google<span class="u-sr"> for Webflow pricing: project and monthly costs (opens in a new tab)</span></a></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="ix-help">To update this page after changing a page’s robots tag or the sitemap, run <code>python3 tools/build-index-status.py</code>.</p>
+    </div>
+  </main>
+</body>
+</html>

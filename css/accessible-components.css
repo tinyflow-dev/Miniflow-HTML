@@ -287,3 +287,96 @@ kbd {
 }
 
 .ac-bar__switch { cursor: pointer; }
+
+/* Desktop only: under 1000px the whole page is hidden (also from screen
+   readers) and only this message shows. Scoped to the page's own body, so the
+   tablet and phone previews inside it are not affected. */
+.ac-desktop-only { display: none; }
+
+@media (max-width: 999px) {
+  .ac-page > :not(.ac-desktop-only) { display: none !important; }
+  .ac-page { min-height: 100dvh; background: var(--color-light); }
+  .ac-desktop-only {
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+    padding: var(--space-6) var(--section-inline);
+    box-sizing: border-box;
+  }
+  .ac-desktop-only__box {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-5);
+    width: min(560px, 100%);
+    padding: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+    box-sizing: border-box;
+    border-radius: var(--radius-button);
+    background-color: var(--color-dark-green);
+    color: var(--color-white);
+  }
+  .ac-desktop-only .logo { margin-bottom: var(--space-4); }
+  .ac-desktop-only__icon {
+    display: grid; place-items: center;
+    width: 56px; height: 56px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: var(--radius-button);
+    background: rgb(255 255 255 / 0.06);
+    color: var(--color-secondary);
+  }
+  .ac-desktop-only__icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .ac-desktop-only__title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .ac-desktop-only__text { margin: 0; color: rgb(255 255 255 / 0.72); font-size: var(--text-body-3, 1rem); line-height: 1.6; text-wrap: pretty; }
+  .ac-desktop-only__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+}
+
+/* Desktop only message: background of soft green dots (as on the 404 page)
+   that fade out to the edges, with faded pixel icons from the menus */
+@media (max-width: 999px) {
+  .ac-desktop-only { position: relative; overflow: hidden; isolation: isolate; }
+  .ac-desktop-only::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: radial-gradient(circle at 1px 1px, rgb(61 137 86 / 0.22) 1px, transparent 0) 0 0 / 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 35%, transparent 100%);
+  }
+  .ac-desktop-only__deco { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .ac-desktop-only__px {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: 1px solid var(--color-surface-gray);
+    border-radius: var(--radius-button);
+    background: var(--color-white);
+    color: var(--color-primary);
+    opacity: 0.55;
+  }
+  .ac-desktop-only__px svg { width: 50%; height: 50%; fill: currentColor; }
+  .ac-desktop-only__px--1 { left: 6%; top: 8%; width: 64px; transform: translate(-50%, -50%) rotate(-8deg); }
+  .ac-desktop-only__px--2 { left: 82%; top: 6%; width: 48px; transform: translate(-50%, -50%) rotate(10deg); }
+  .ac-desktop-only__px--3 { left: 14%; top: 30%; width: 40px; transform: translate(-50%, -50%) rotate(6deg); }
+  .ac-desktop-only__px--4 { left: 88%; top: 28%; width: 56px; transform: translate(-50%, -50%) rotate(-12deg); }
+  .ac-desktop-only__px--5 { left: 4%; top: 58%; width: 52px; transform: translate(-50%, -50%) rotate(12deg); }
+  .ac-desktop-only__px--6 { left: 90%; top: 56%; width: 44px; transform: translate(-50%, -50%) rotate(-6deg); }
+  .ac-desktop-only__px--7 { left: 10%; top: 84%; width: 60px; transform: translate(-50%, -50%) rotate(-10deg); }
+  .ac-desktop-only__px--8 { left: 78%; top: 86%; width: 52px; transform: translate(-50%, -50%) rotate(8deg); }
+  .ac-desktop-only__px--9 { left: 34%; top: 4%; width: 36px; transform: translate(-50%, -50%) rotate(4deg); }
+  .ac-desktop-only__px--10 { left: 60%; top: 93%; width: 40px; transform: translate(-50%, -50%) rotate(-4deg); }
+  .ac-desktop-only__px--11 { left: 46%; top: 2%; width: 30px; transform: translate(-50%, -50%) rotate(-14deg); }
+  .ac-desktop-only__px--12 { left: 26%; top: 94%; width: 34px; transform: translate(-50%, -50%) rotate(10deg); }
+  .ac-desktop-only__box { position: relative; box-shadow: 0 24px 60px -20px rgb(1 39 13 / 0.45); }
+}
+@media (max-width: 599px) {
+  .ac-desktop-only__px--3, .ac-desktop-only__px--4, .ac-desktop-only__px--5, .ac-desktop-only__px--6 { display: none; }
+}

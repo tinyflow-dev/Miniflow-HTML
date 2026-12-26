@@ -1,0 +1,238 @@
+/* SaaS page types (saas-page-types.html) */
+
+/* Group links: one row that sticks under the navbar (73px tall, 65px on phones) */
+.spt-jump {
+  position: sticky;
+  top: 73px;
+  z-index: 40;
+  margin-bottom: var(--space-9);
+  padding: var(--space-3) var(--section-inline);
+  border-bottom: 1px solid transparent;
+  background: rgb(242 242 242 / 0.85);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: border-color var(--duration-fast) ease;
+}
+.spt-jump.is-stuck { border-bottom-color: var(--color-border-soft); }
+.spt-jump__inner { display: flex; align-items: center; gap: var(--space-3); }
+.spt-jump ul {
+  display: flex; gap: var(--space-2);
+  flex: 1; min-width: 0;
+  /* Room inside the scrolling row for the focus ring (3px gap + 2px line),
+     pulled back with a negative margin so the links don't move */
+  margin: -4px; padding: 6px; list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.spt-jump ul::-webkit-scrollbar { display: none; }
+.spt-jump li { flex: none; }
+.spt-jump a {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 6px 12px;
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-size: var(--text-body-2);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color var(--duration-base) ease, background-color var(--duration-base) ease;
+}
+.spt-jump a:is(:hover, :focus-visible) { border-color: var(--color-light-green); }
+.spt-jump a[aria-current="true"] { border-color: var(--color-primary); background: var(--color-cream); }
+.spt-jump span {
+  padding: 0 6px;
+  border-radius: var(--radius-button);
+  background: var(--color-secondary);
+  color: var(--color-dark-green);
+  font-size: var(--text-body-1);
+  font-weight: 600;
+}
+@media (max-width: 479px) { .spt-jump { top: 65px; } }
+
+/* Search box at the start of the bar */
+.spt-search { position: relative; flex: none; width: 220px; }
+.spt-search svg { position: absolute; top: 50%; left: 10px; width: 16px; height: 16px; color: var(--color-gray-500); transform: translateY(-50%); pointer-events: none; }
+.spt-search__input {
+  width: 100%;
+  padding: 7px 10px 7px 32px;
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-body-2);
+}
+.spt-search__input::placeholder { color: var(--color-gray-500); }
+.spt-search__input:focus { border-color: var(--color-primary); outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.spt-jump a[hidden] { display: none; }
+@media (max-width: 767px) {
+  .spt-jump__inner { flex-direction: column; align-items: stretch; gap: var(--space-2); }
+  .spt-search { width: auto; }
+}
+.spt-empty { padding: var(--space-8) var(--section-inline) var(--space-10); color: var(--color-gray-700); font-size: var(--text-body-3); }
+
+/* Group */
+.spt-group { scroll-margin-top: 164px; }
+.blog-list.spt-group { padding-top: 0; }
+.spt-group__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-6); margin-bottom: var(--space-7); }
+.spt-group__head .blog-list__title { margin: 0; }
+.spt-group__lead { margin: 0; color: var(--color-gray-700); font-size: var(--text-body-3); }
+
+/* Cards */
+.spt-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+.spt-card {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+}
+.spt-card__title { margin: 0; font-family: var(--font-serif); font-size: var(--text-body-4); font-weight: 500; line-height: 1.3; }
+.spt-card__text { flex: 1; margin: 0; color: var(--color-gray-700); font-size: var(--text-body-2); line-height: 1.55; }
+.spt-card__also { margin: 0; color: var(--color-gray-500); font-size: var(--text-body-1); line-height: 1.5; }
+.spt-card__also span { color: var(--color-gray-700); font-weight: 600; }
+.spt-card__note { margin: 0; padding: 10px 12px; border: 1px dashed var(--color-border); border-radius: var(--radius-button); color: var(--color-gray-700); font-size: var(--text-body-1); line-height: 1.5; }
+.spt-card[hidden], .spt-group[hidden] { display: none; }
+.spt-card__label { margin: var(--space-2) 0 0; color: var(--color-gray-500); font-size: var(--text-body-1); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.spt-card__links { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+
+.spt-link {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-3);
+  padding: 10px 12px;
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-light);
+  color: var(--color-ink);
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+.spt-link__icon {
+  grid-column: 1; grid-row: 1 / span 2;
+  width: 32px; height: 32px; padding: 6px;
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  object-fit: contain;
+}
+.spt-link__icon--letter { display: grid; place-items: center; color: var(--color-primary-strong); font-size: var(--text-body-2); font-weight: 600; }
+.spt-link__co { grid-column: 2; font-size: var(--text-body-2); font-weight: 600; }
+.spt-link__url { grid-column: 2; overflow: hidden; color: var(--color-gray-500); font-size: var(--text-body-1); text-overflow: ellipsis; white-space: nowrap; }
+.spt-link > svg, .spt-link > .swap { grid-column: 3; grid-row: 1 / span 2; }
+.spt-link svg { width: 16px; height: 16px; color: var(--color-primary-strong); }
+/* Letter roll on the company name (js/roll.js), as in the navbar menus:
+   the name keeps its colour and the copy rolls in green */
+.spt-link[data-roll]:is(:hover, :focus-visible) { color: var(--color-ink); }
+.spt-link:is(:hover, :focus-visible) { border-color: var(--color-light-green); background: var(--color-white); }
+
+/* CTA band */
+.spt-cta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6);
+  padding: var(--space-9, 48px) var(--space-8, 40px);
+  border-radius: var(--radius-button);
+  background-color: var(--color-dark-green);
+  color: var(--color-white);
+}
+.spt-cta__title { margin: 0 0 var(--space-2); font-family: var(--font-serif); font-size: var(--text-h4); font-weight: 500; letter-spacing: -0.03em; }
+.spt-cta__text { margin: 0; color: var(--color-mint); }
+
+@media (max-width: 1100px) { .spt-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .spt-cards { grid-template-columns: minmax(0, 1fr); }
+  .spt-cta { padding: var(--space-7) var(--space-6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spt-link, .spt-jump a { transition: none; }
+}
+
+/* Header: text on the left, a stack of example pages on the right ---------- */
+.spt-hero .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+  align-items: center;
+  gap: var(--space-10);
+}
+.spt-hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+
+/* Hover label above a logo tile (brand and domain) */
+.spt-stack__tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-button);
+  background: var(--color-dark-green);
+  color: var(--color-mint);
+  font-size: var(--text-body-1);
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s var(--ease-out);
+  pointer-events: none;
+}
+.spt-stack__tip b { color: var(--color-white); font-weight: 600; }
+
+@media (max-width: 991px) {
+  .spt-hero .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-9); }
+  .spt-overlap { max-width: 540px; }
+}
+
+/* Header: favicons overlapping in rows --------------------------- */
+.spt-overlap {
+  container-type: inline-size;
+  display: grid;
+  gap: 1.6cqw;
+  width: 100%;
+}
+.spt-overlap__row {
+  display: flex;
+  margin: 0;
+  padding: 0 0 0 4cqw; /* room for the first tile's ring */
+  list-style: none;
+}
+/* the middle row sits further right, so the rows interlock */
+.spt-overlap__row:nth-child(2) { padding-left: 11cqw; }
+
+.spt-overlap__row li {
+  margin-left: -3.6cqw;
+  transition: margin 0.4s var(--ease-out);
+}
+.spt-overlap__row li:first-child { margin-left: 0; }
+/* hovering a row spreads it out, so each logo is easier to see and pick */
+.spt-overlap__row:is(:hover, :focus-within) li:not(:first-child) { margin-left: -2cqw; }
+
+.spt-overlap__tile {
+  position: relative;
+  display: grid;
+  place-items: center start;
+  /* the logo sits left, in the part the next tile doesn't cover */
+  padding-left: 2cqw;
+  width: 12.5cqw;
+  aspect-ratio: 1;
+  border-radius: 2.8cqw;
+  background: var(--color-white);
+  /* a ring in the page colour separates each tile from the one under it */
+  box-shadow: 0 0 0 0.9cqw var(--color-light), 0 1.4cqw 3.6cqw rgb(1 39 13 / 12%);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), padding 0.3s var(--ease-out);
+}
+/* nothing covers the last tile, or a hovered one: centre its logo */
+.spt-overlap__row li:last-child .spt-overlap__tile,
+.spt-overlap__tile:is(:hover, :focus-visible) { padding-left: 3.45cqw; }
+.spt-overlap .spt-link__icon { width: 5.6cqw; height: 5.6cqw; padding: 0; border: 0; border-radius: 1.2cqw; background: none; }
+
+.spt-overlap__tile:is(:hover, :focus-visible) {
+  z-index: 2;
+  box-shadow: 0 0 0 0.9cqw var(--color-light), 0 0 0 calc(0.9cqw + 1px) var(--color-light-green), 0 2.4cqw 5cqw rgb(1 39 13 / 18%);
+  transform: translateY(-1.6cqw) scale(1.08);
+}
+.spt-overlap__tile:focus-visible { outline: 2px solid var(--color-primary); outline-offset: calc(0.9cqw + 3px); }
+
+.spt-overlap .spt-stack__tip { left: 50%; transform: translate(-50%, 4px); }
+.spt-overlap__tile:is(:hover, :focus-visible) .spt-stack__tip { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .spt-overlap__row li, .spt-overlap__tile, .spt-stack__tip { transition: none; }
+  .spt-overlap__tile:is(:hover, :focus-visible) { transform: none; }
+}

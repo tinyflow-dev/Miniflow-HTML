@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Miniflow: White-label partner page. Builds on service-page.css.
+   ========================================================================== */
+
+/* Header picture: the agency sells, Miniflow builds behind the scenes, the
+   client gets a site credited to the agency. Sizes are in cqi so the
+   picture scales as one piece. */
+.wl2 { margin: 0; container-type: inline-size; }
+.wl2__stage { position: relative; aspect-ratio: 1 / 0.78; }
+.wl2__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wl2__lines path { fill: none; stroke: var(--color-light-green); stroke-width: 2; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
+.wl2__lines .wl2__credit { stroke: var(--color-primary); stroke-dasharray: none; opacity: 0; }
+.wl2__node {
+  position: absolute; z-index: 1;
+  display: grid; grid-template-columns: auto 1fr; column-gap: 2.4cqi; row-gap: 0.6cqi; align-items: center;
+  width: 44cqi; padding: 3cqi 3.4cqi;
+  border: 1px solid var(--color-surface-gray); border-radius: 1cqi;
+  background: var(--color-white);
+  box-shadow: 0 1.2cqi 3.5cqi rgb(1 39 13 / 0.1);
+}
+.wl2__node--agency { top: 5cqi; left: 0; }
+.wl2__node--us { top: 31cqi; left: 28cqi; border-style: dashed; border-color: var(--color-light-green); background: var(--color-cream); box-shadow: none; }
+.wl2__node--client { top: 54cqi; right: 0; }
+.wl2__icon { grid-row: span 2; display: grid; place-items: center; width: 8cqi; height: 8cqi; border-radius: 1cqi; font-size: 3cqi; font-weight: 700; }
+.wl2__icon svg { width: 100%; height: 100%; }
+.wl2__icon--agency { background: var(--color-orange); color: var(--color-white); }
+.wl2__icon--client { border-radius: 50%; background: var(--color-dark-green); color: var(--color-mint); }
+.wl2__name { font-size: 3.4cqi; font-weight: 600; color: var(--color-ink); }
+.wl2__role { font-size: 2.5cqi; color: var(--color-gray-500, #6b6b6b); }
+.wl2__hidden {
+  position: absolute; top: -2.2cqi; right: 3cqi;
+  padding: 0.6cqi 1.8cqi; border-radius: var(--radius-pill);
+  background: var(--color-primary); color: var(--color-white);
+  font-size: 2.2cqi; font-weight: 600;
+}
+.wl2__chip {
+  position: absolute; z-index: 1;
+  padding: 1cqi 2.4cqi; border-radius: var(--radius-pill);
+  font-size: 2.4cqi; font-weight: 600; white-space: nowrap; box-shadow: var(--shadow-soft);
+}
+.wl2__chip--a { top: 21cqi; left: 52cqi; transform: translate(-50%, -50%); background: var(--color-secondary); color: var(--color-dark-green); }
+.wl2__chip--b { top: 50cqi; left: 52cqi; background: var(--color-dark-green); color: var(--color-mint); }
+
+/* What we offer: grey band, each card ends in a link to the service page */
+.svc-why--light { background: var(--color-light); }
+.wl-offer .svc-why__text a {
+  display: block;
+  width: fit-content;
+  margin-top: var(--space-3);
+  color: var(--color-primary-strong);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+.wl-offer .svc-why__text a::after { content: " →" / ""; }
+
+/* Agency or freelancer: icons in the table head, same size as the brand logos */
+.wl-vs__icon { flex: none; width: 32px; height: 32px; }
+.wl-vs__icon--solo { padding: 5px; border: 1px solid var(--color-border); border-radius: 2px; background: var(--color-white); color: var(--color-ink); }
+@media (max-width: 767px) { .wl-vs__icon { width: 24px; height: 24px; } .wl-vs__icon--solo { padding: 3px; } }
+
+/* Why partner: pixel icons in place of the square bullets, drawn like the
+   icons in the Services menu */
+.svc-why__grid--icons .svc-why__item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: var(--space-5);
+  align-items: start;
+  align-content: start;
+}
+.wl-why__icon {
+  grid-row: span 2;
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  border-radius: var(--radius-button);
+  background: #3D89560F;
+  color: var(--color-primary-strong);
+}
+.wl-why__icon svg { width: 24px; height: 24px; fill: currentColor; }
+.svc-why__grid--icons .svc-why__name { display: block; margin-top: 8px; }
+.svc-why__grid--icons .svc-why__name::before { content: none; }
+.svc-why__grid--icons .svc-why__text { padding-left: 0; }
+
+/* Agency or freelancer: dark green band. Our column keeps a soft lime tint. */
+.wl-vs--dark { background: var(--color-dark-green); color: var(--color-white); }
+.wl-vs--dark .badge--tint { background: rgb(255 255 255 / 0.08); color: var(--color-mint); }
+.wl-vs--dark .section-head__title { color: var(--color-white); }
+.wl-vs--dark .section-head__lead { color: rgb(255 255 255 / 0.72); }
+.wl-vs--dark .svc-vs__table :is(th, td) { border-bottom-color: rgb(255 255 255 / 0.14); color: rgb(255 255 255 / 0.72); }
+.wl-vs--dark .svc-vs__table tbody th,
+.wl-vs--dark .svc-vs__brand { color: var(--color-white); }
+.wl-vs--dark .svc-vs__table .svc-vs__on { background: rgb(236 254 168 / 0.08); color: var(--color-secondary); }
+.wl-vs--dark .svc-vs__table thead .svc-vs__on .svc-vs__brand { color: var(--color-secondary); }
+.wl-vs--dark .wl-vs__icon--solo { border-color: rgb(255 255 255 / 0.3); background: transparent; color: var(--color-mint); }
+.wl-vs--dark .svc-vs__answer { color: rgb(255 255 255 / 0.72); }
+.wl-vs--dark .svc-vs__answer strong { color: var(--color-white); }

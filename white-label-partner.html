@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    /* Clean URLs: show /projects instead of /projects.html in the address bar (live site only) */
+    (function (l) {
+      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) {
+        var s = document.createElement("script");
+        s.src = "js/local-links.js"; // local preview: link to the .html files
+        document.head.appendChild(s);
+        return;
+      }
+      var p = l.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+      if (p !== l.pathname) history.replaceState(null, "", p + l.search + l.hash);
+    })(location);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>White-label Webflow development for agencies | Miniflow</title>
+  <meta name="description" content="Miniflow is a white-label web development partner for agencies. We build Webflow, Astro and Next.js websites under your brand, with a fixed quote and an NDA.">
+  <meta name="theme-color" content="#3D8956">
+
+  <link rel="canonical" href="https://miniflow.agency/white-label-partner">
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <!-- Web clip (iOS home screen) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Miniflow">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Social sharing (crawlers need absolute URLs) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Miniflow">
+  <meta property="og:url" content="https://miniflow.agency/white-label-partner">
+  <meta property="og:title" content="White-label Webflow development for agencies | Miniflow">
+  <meta property="og:description" content="Miniflow is a white-label web development partner for agencies. We build Webflow, Astro and Next.js websites under your brand, with a fixed quote and an NDA.">
+  <meta property="og:image" content="https://miniflow.agency/assets/og-image.jpg?v=3">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="White-label Webflow development for agencies | Miniflow">
+  <meta name="twitter:description" content="Miniflow is a white-label web development partner for agencies. We build Webflow, Astro and Next.js websites under your brand, with a fixed quote and an NDA.">
+  <meta name="twitter:image" content="https://miniflow.agency/assets/og-image.jpg?v=3">
+  <meta name="twitter:image:alt" content="Miniflow: Website Development partner for Agency and Marketing Teams">
+
+  <!-- Fonts: self-hosted and preloaded so text renders in the right font straight away -->
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/P22MackinacPro-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/style-guide.css">
+  <link rel="stylesheet" href="css/home-update.css">
+  <link rel="stylesheet" href="css/nav-mega.css">
+  <link rel="stylesheet" href="css/figma-requirements.css">
+  <link rel="stylesheet" href="css/service-page.css?v=5">
+  <link rel="stylesheet" href="css/white-label.css">
+  <script src="js/roll.js" defer></script>
+  <script src="js/nav-menu.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/foot-edge.js" defer></script>
+  <script>
+    /* Title reveal: hide titles before first paint (unless reduced motion);
+       show them anyway if js/reveal.js hasn't run within 3s. */
+    (function (r) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      r.classList.add("reveal-ready");
+      setTimeout(function () { if (!window.mfReveal) r.classList.remove("reveal-ready"); }, 3000);
+    })(document.documentElement);
+  </script>
+
+  <!-- Google Tag Manager (GTM-T4N3ZJG5), loaded without slowing the page:
+       the dataLayer is ready immediately, but gtm.js is only fetched once the
+       page has fully loaded and the browser is idle, or on the first click,
+       tap or key press if that comes sooner. -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    (function (w, d) {
+      var done = false;
+      var events = ["pointerdown", "keydown", "touchstart"];
+      function load() {
+        if (done) return;
+        done = true;
+        events.forEach(function (e) { w.removeEventListener(e, load); });
+        var s = d.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-T4N3ZJG5";
+        d.head.appendChild(s);
+      }
+      function whenIdle() {
+        // after the next painted frame, then when the main thread is free
+        w.requestAnimationFrame(function () {
+          w.setTimeout(function () {
+            if ("requestIdleCallback" in w) w.requestIdleCallback(load, { timeout: 3000 });
+            else w.setTimeout(load, 1500);
+          }, 0);
+        });
+      }
+      if (d.readyState === "complete") whenIdle();
+      else w.addEventListener("load", whenIdle, { once: true });
+      events.forEach(function (e) { w.addEventListener(e, load, { once: true, passive: true }); });
+    })(window, document);
+  </script>
+  <!-- End Google Tag Manager -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "White-label web development for agencies",
+  "serviceType": "White-label web development",
+  "url": "https://miniflow.agency/white-label-partner",
+  "description": "Miniflow is a white-label web development partner for agencies. We build Webflow, Astro and Next.js websites under your brand, with a fixed quote and an NDA.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Miniflow",
+    "url": "https://miniflow.agency/"
+  }
+}
+  </script>
+</head>
+<body class="page-req page-svc">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4N3ZJG5" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <!-- Navbar =============================================================== -->
+  <header class="nav">
+    <div class="nav__inner container">
+      <a class="logo" data-roll href="./" aria-label="Miniflow home">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="7"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+        <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+      </a>
+      <!-- Centre links: a visual copy shown once the page is scrolled.
+           Hidden from screen readers and skipped by Tab; the real links are
+           in <nav> below, so assistive tech only ever meets one set. -->
+      <ul class="nav__center" aria-hidden="true">
+        <li class="nav__item--menu">
+          <button class="nav__link nav__trigger" type="button" data-roll tabindex="-1"><span data-roll-label>Services</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <div class="nav__menu nav__menu--mega">
+            <div class="nav__menu-panel">
+              <div class="nav__menu-group"><p class="nav__menu-label">Build</p><ul role="list"><li><a class="nav__menu-link" href="figma-to-webflow" tabindex="-1" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="6" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2" opacity=".4"/><rect x="18" y="9" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Figma to Webflow</span><span class="nav__menu-text">Sites your team can edit visually</span></a></li><li><a class="nav__menu-link" href="figma-to-astro" tabindex="-1" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="12" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="9" y="15" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Figma to Astro</span><span class="nav__menu-text">Light, fast sites you own</span></a></li><li><a class="nav__menu-link" href="figma-to-nextjs" tabindex="-1" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="3" y="0" width="2" height="2"/><rect x="6" y="0" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="18" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="3" y="3" width="2" height="2"/><rect x="6" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="15" y="3" width="2" height="2"/><rect x="18" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2" opacity=".4"/><rect x="15" y="12" width="2" height="2" opacity=".4"/><rect x="18" y="12" width="2" height="2" opacity=".4"/><rect x="0" y="15" width="2" height="2"/><rect x="3" y="15" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2" opacity=".4"/><rect x="15" y="15" width="2" height="2" opacity=".4"/><rect x="18" y="15" width="2" height="2" opacity=".4"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2" opacity=".4"/><rect x="15" y="18" width="2" height="2" opacity=".4"/><rect x="18" y="18" width="2" height="2" opacity=".4"/></svg></span><span class="nav__menu-title" data-roll-label>Figma to Next.js</span><span class="nav__menu-text">Sites with logins or live data</span></a></li></ul></div>
+              <div class="nav__menu-group"><p class="nav__menu-label">Add</p><ul role="list"><li><a class="nav__menu-link" href="sanity-cms" tabindex="-1" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="3" y="0" width="2" height="2"/><rect x="6" y="0" width="2" height="2"/><rect x="9" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2" opacity=".4"/><rect x="0" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="18" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Sanity CMS</span><span class="nav__menu-text">Easy editing for custom sites</span></a></li><li><a class="nav__menu-link" href="integrations" tabindex="-1" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="3" y="3" width="2" height="2"/><rect x="15" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2"/><rect x="9" y="15" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Integrations</span><span class="nav__menu-text">Analytics, CRM, email and more</span></a></li><li><a class="nav__menu-link" href="./#services" tabindex="-1" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="6" y="0" width="2" height="2"/><rect x="9" y="0" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="3" y="3" width="2" height="2"/><rect x="15" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="3" y="15" width="2" height="2"/><rect x="15" y="15" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>All services</span><span class="nav__menu-text">Everything we build</span></a></li></ul></div>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav__link" data-roll href="projects" tabindex="-1">Projects</a></li>
+        <li><a class="nav__link" data-roll href="reviews" tabindex="-1">Reviews</a></li>
+        <li class="nav__item--menu">
+          <button class="nav__link nav__trigger" type="button" data-roll tabindex="-1"><span data-roll-label>Resources</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <div class="nav__menu nav__menu--mega nav__menu--wide">
+            <div class="nav__menu-panel">
+              <div class="nav__menu-group"><p class="nav__menu-label">Guides</p><ul role="list"><li><a class="nav__menu-link" href="webflow-launch-checklist" tabindex="-1" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="3" y="0" width="2" height="2"/><rect x="6" y="0" width="2" height="2"/><rect x="9" y="0" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="18" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="18" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="3" y="15" width="2" height="2"/><rect x="15" y="15" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Webflow launch checklist</span><span class="nav__menu-text">83 checks before you go live</span></a></li><li><a class="nav__menu-link" href="project-checklist" tabindex="-1" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="6" y="0" width="2" height="2"/><rect x="9" y="0" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="6" y="3" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="3" y="15" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2"/><rect x="15" y="15" width="2" height="2"/><rect x="18" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Project requirements</span><span class="nav__menu-text">What we need before we start</span></a></li><li><a class="nav__menu-link" href="figma-design-requirements" tabindex="-1" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="3" y="0" width="2" height="2"/><rect x="6" y="0" width="2" height="2"/><rect x="9" y="0" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="18" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="18" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2" opacity=".4"/><rect x="18" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2" opacity=".4"/><rect x="12" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="9" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2"/><rect x="15" y="15" width="2" height="2"/><rect x="18" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li><li><a class="nav__menu-link" href="wordpress-to-webflow-migration" tabindex="-1" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="12" y="0" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="15" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li></ul></div>
+              <div class="nav__menu-group"><p class="nav__menu-label">Insights</p><ul role="list"><li><a class="nav__menu-link" href="blog" tabindex="-1" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="15" y="0" width="2" height="2"/><rect x="18" y="0" width="2" height="2"/><rect x="15" y="3" width="2" height="2"/><rect x="18" y="3" width="2" height="2"/><rect x="9" y="6" width="2" height="2" opacity=".4"/><rect x="12" y="6" width="2" height="2" opacity=".4"/><rect x="0" y="9" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2" opacity=".4"/><rect x="0" y="12" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2" opacity=".4"/><rect x="9" y="15" width="2" height="2" opacity=".4"/><rect x="12" y="15" width="2" height="2" opacity=".4"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Blog</span><span class="nav__menu-text">Articles for marketing teams</span></a></li><li><span class="nav__menu-link nav__menu-link--soon"><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="3" y="3" width="2" height="2"/><rect x="6" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="3" y="15" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title">YouTube videos <span class="nav__menu-soon">Coming soon</span></span><span class="nav__menu-text">Walkthroughs and build tips</span></span></li><li><a class="nav__menu-link" href="saas-page-types" tabindex="-1" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="6" y="0" width="2" height="2" opacity=".4"/><rect x="9" y="0" width="2" height="2" opacity=".4"/><rect x="12" y="0" width="2" height="2" opacity=".4"/><rect x="15" y="0" width="2" height="2" opacity=".4"/><rect x="18" y="0" width="2" height="2" opacity=".4"/><rect x="6" y="3" width="2" height="2" opacity=".4"/><rect x="18" y="3" width="2" height="2" opacity=".4"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2" opacity=".4"/><rect x="0" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2" opacity=".4"/><rect x="0" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2" opacity=".4"/><rect x="18" y="12" width="2" height="2" opacity=".4"/><rect x="0" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>SaaS page types</span><span class="nav__menu-text">Every page, with real examples</span></a></li><li><a class="nav__menu-link" href="resources" tabindex="-1" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="3" y="0" width="2" height="2"/><rect x="6" y="0" width="2" height="2"/><rect x="9" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="9" y="15" width="2" height="2"/><rect x="18" y="15" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>All resources</span><span class="nav__menu-text">Every guide, checklist and article</span></a></li></ul></div>
+              <div class="nav__menu-foot"><a class="nav__menu-link nav__menu-link--plain nav__menu-link--wide" href="accessible-components" tabindex="-1" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="9" y="0" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="15" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Accessible components</span><span class="nav__menu-text">Keyboard and screen reader patterns</span><span class="nav__menu-stats"><span><b>16</b> components</span><span><b>8</b> on the site</span><span><b>8</b> in research</span></span></a></div>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <nav class="nav__right" aria-label="Main">
+        <ul class="nav__links">
+          <li class="nav__item--menu">
+            <button class="nav__link nav__trigger" type="button" data-roll aria-expanded="false" aria-controls="services-menu"><span data-roll-label>Services</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <div class="nav__menu nav__menu--mega" id="services-menu">
+              <div class="nav__menu-panel">
+                <div class="nav__menu-group"><p class="nav__menu-label" id="services-menu-build">Build</p><ul role="list" aria-labelledby="services-menu-build"><li><a class="nav__menu-link" href="figma-to-webflow" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="6" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2" opacity=".4"/><rect x="18" y="9" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Figma to Webflow</span><span class="nav__menu-text">Sites your team can edit visually</span></a></li><li><a class="nav__menu-link" href="figma-to-astro" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="12" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="9" y="15" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Figma to Astro</span><span class="nav__menu-text">Light, fast sites you own</span></a></li><li><a class="nav__menu-link" href="figma-to-nextjs" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="3" y="0" width="2" height="2"/><rect x="6" y="0" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="18" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="3" y="3" width="2" height="2"/><rect x="6" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="15" y="3" width="2" height="2"/><rect x="18" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2" opacity=".4"/><rect x="15" y="12" width="2" height="2" opacity=".4"/><rect x="18" y="12" width="2" height="2" opacity=".4"/><rect x="0" y="15" width="2" height="2"/><rect x="3" y="15" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2" opacity=".4"/><rect x="15" y="15" width="2" height="2" opacity=".4"/><rect x="18" y="15" width="2" height="2" opacity=".4"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2" opacity=".4"/><rect x="15" y="18" width="2" height="2" opacity=".4"/><rect x="18" y="18" width="2" height="2" opacity=".4"/></svg></span><span class="nav__menu-title" data-roll-label>Figma to Next.js</span><span class="nav__menu-text">Sites with logins or live data</span></a></li></ul></div>
+                <div class="nav__menu-group"><p class="nav__menu-label" id="services-menu-add">Add</p><ul role="list" aria-labelledby="services-menu-add"><li><a class="nav__menu-link" href="sanity-cms" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="3" y="0" width="2" height="2"/><rect x="6" y="0" width="2" height="2"/><rect x="9" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2" opacity=".4"/><rect x="0" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="18" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Sanity CMS</span><span class="nav__menu-text">Easy editing for custom sites</span></a></li><li><a class="nav__menu-link" href="integrations" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="3" y="3" width="2" height="2"/><rect x="15" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2"/><rect x="9" y="15" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Integrations</span><span class="nav__menu-text">Analytics, CRM, email and more</span></a></li><li><a class="nav__menu-link" href="./#services" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="6" y="0" width="2" height="2"/><rect x="9" y="0" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="3" y="3" width="2" height="2"/><rect x="15" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="3" y="15" width="2" height="2"/><rect x="15" y="15" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>All services</span><span class="nav__menu-text">Everything we build</span></a></li></ul></div>
+              </div>
+            </div>
+          </li>
+          <li><a class="nav__link" data-roll href="projects">Projects</a></li>
+          <li><a class="nav__link" data-roll href="reviews">Reviews</a></li>
+          <li class="nav__item--menu">
+            <button class="nav__link nav__trigger" type="button" data-roll aria-expanded="false" aria-controls="resources-menu"><span data-roll-label>Resources</span><span class="nav__chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <div class="nav__menu nav__menu--mega nav__menu--wide" id="resources-menu">
+              <div class="nav__menu-panel">
+                <div class="nav__menu-group"><p class="nav__menu-label" id="resources-menu-guides">Guides</p><ul role="list" aria-labelledby="resources-menu-guides"><li><a class="nav__menu-link" href="webflow-launch-checklist" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="3" y="0" width="2" height="2"/><rect x="6" y="0" width="2" height="2"/><rect x="9" y="0" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="18" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="18" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="3" y="15" width="2" height="2"/><rect x="15" y="15" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Webflow launch checklist</span><span class="nav__menu-text">83 checks before you go live</span></a></li><li><a class="nav__menu-link" href="project-checklist" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="6" y="0" width="2" height="2"/><rect x="9" y="0" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="6" y="3" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="3" y="15" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2"/><rect x="15" y="15" width="2" height="2"/><rect x="18" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Project requirements</span><span class="nav__menu-text">What we need before we start</span></a></li><li><a class="nav__menu-link" href="figma-design-requirements" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="3" y="0" width="2" height="2"/><rect x="6" y="0" width="2" height="2"/><rect x="9" y="0" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="18" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="18" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2" opacity=".4"/><rect x="18" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2" opacity=".4"/><rect x="12" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="9" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2"/><rect x="15" y="15" width="2" height="2"/><rect x="18" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Figma design requirements</span><span class="nav__menu-text">Prepare your file for the build</span></a></li><li><a class="nav__menu-link" href="wordpress-to-webflow-migration" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="12" y="0" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="15" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>WordPress to Webflow migration</span><span class="nav__menu-text">How we move your site, step by step</span></a></li></ul></div>
+                <div class="nav__menu-group"><p class="nav__menu-label" id="resources-menu-insights">Insights</p><ul role="list" aria-labelledby="resources-menu-insights"><li><a class="nav__menu-link" href="blog" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="15" y="0" width="2" height="2"/><rect x="18" y="0" width="2" height="2"/><rect x="15" y="3" width="2" height="2"/><rect x="18" y="3" width="2" height="2"/><rect x="9" y="6" width="2" height="2" opacity=".4"/><rect x="12" y="6" width="2" height="2" opacity=".4"/><rect x="0" y="9" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2" opacity=".4"/><rect x="0" y="12" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2" opacity=".4"/><rect x="9" y="15" width="2" height="2" opacity=".4"/><rect x="12" y="15" width="2" height="2" opacity=".4"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Blog</span><span class="nav__menu-text">Articles for marketing teams</span></a></li><li><span class="nav__menu-link nav__menu-link--soon"><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="3" y="3" width="2" height="2"/><rect x="6" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="3" y="15" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title">YouTube videos <span class="nav__menu-soon">Coming soon</span></span><span class="nav__menu-text">Walkthroughs and build tips</span></span></li><li><a class="nav__menu-link" href="saas-page-types" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="6" y="0" width="2" height="2" opacity=".4"/><rect x="9" y="0" width="2" height="2" opacity=".4"/><rect x="12" y="0" width="2" height="2" opacity=".4"/><rect x="15" y="0" width="2" height="2" opacity=".4"/><rect x="18" y="0" width="2" height="2" opacity=".4"/><rect x="6" y="3" width="2" height="2" opacity=".4"/><rect x="18" y="3" width="2" height="2" opacity=".4"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2" opacity=".4"/><rect x="0" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2" opacity=".4"/><rect x="0" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2" opacity=".4"/><rect x="18" y="12" width="2" height="2" opacity=".4"/><rect x="0" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>SaaS page types</span><span class="nav__menu-text">Every page, with real examples</span></a></li><li><a class="nav__menu-link" href="resources" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="3" y="0" width="2" height="2"/><rect x="6" y="0" width="2" height="2"/><rect x="9" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="9" y="15" width="2" height="2"/><rect x="18" y="15" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>All resources</span><span class="nav__menu-text">Every guide, checklist and article</span></a></li></ul></div>
+                <div class="nav__menu-foot"><a class="nav__menu-link nav__menu-link--plain nav__menu-link--wide" href="accessible-components" data-roll><span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="9" y="0" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="15" y="18" width="2" height="2"/></svg></span><span class="nav__menu-title" data-roll-label>Accessible components</span><span class="nav__menu-text">Keyboard and screen reader patterns</span><span class="nav__menu-stats"><span><b>16</b> components</span><span><b>8</b> on the site</span><span><b>8</b> in research</span></span></a></div>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <a class="btn btn--primary nav__cta" data-roll href="book-a-call">Book a call
+          <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- Header =========================================================== -->
+    <header class="req-hero svc-hero">
+      <div class="container">
+        <div class="svc-hero__text">
+          <span class="badge badge--tint">White-label partnership</span>
+          <h1 class="svc-hero__title u-h1" data-reveal>White-label Webflow development partner for agencies</h1>
+          <p class="req-hero__lead u-body-4">Miniflow builds Webflow, Astro and Next.js websites for design and marketing agencies, under your brand. You keep the client and the credit. We do the build quietly, to your standards.</p>
+          <div class="req-hero__actions">
+            <a class="btn btn--primary" data-roll href="book-a-call">Become a partner
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+            <a class="btn" data-roll href="#offer">See what we offer</a>
+          </div>
+        </div>
+        <figure class="wl2" role="img" aria-label="Your agency sells the project, Miniflow builds it behind the scenes, and your client gets a site credited to your agency">
+          <div class="wl2__stage" aria-hidden="true">
+            <div class="wl2__node wl2__node--agency">
+              <span class="wl2__icon wl2__icon--agency">YA</span>
+              <span class="wl2__name">Your agency</span>
+              <span class="wl2__role">Sells, designs, owns the client</span>
+            </div>
+            <div class="wl2__node wl2__node--us">
+              <span class="wl2__icon wl2__icon--us"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="7" fill="#3D8956"/><circle cx="23" cy="50" r="6" fill="#fff"/><circle cx="41" cy="50" r="8.5" fill="#fff"/><rect x="55" y="39" width="27" height="22" rx="11" fill="#fff"/></svg></span>
+              <span class="wl2__name">Miniflow</span>
+              <span class="wl2__role">Builds, tests, launches</span>
+              <span class="wl2__hidden">Behind the scenes</span>
+            </div>
+            <div class="wl2__node wl2__node--client">
+              <span class="wl2__icon wl2__icon--client">C</span>
+              <span class="wl2__name">Your client</span>
+              <span class="wl2__role">Gets a site by your agency</span>
+            </div>
+            <svg class="wl2__lines" viewBox="0 0 100 78" preserveAspectRatio="none"><path d="M30 18 H50 V39" /><path d="M50 57 V62 H70" /><path d="M30 18 C 60 18, 80 22, 80 46" class="wl2__credit"/></svg>
+            <span class="wl2__chip wl2__chip--a">Figma file</span>
+            <span class="wl2__chip wl2__chip--b">Live site</span>
+          </div>
+        </figure>
+      </div>
+    </header>
+    <!-- Why partner ====================================================== -->
+    <section class="svc-why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge badge--tint">Why partner with us</span>
+            <h2 class="section-head__title u-h2" id="why-title" data-reveal>A development team that works under your name.</h2>
+          </div>
+        </div>
+        <svg class="u-sr-sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="wl-px-tag" viewBox="0 0 20 20"><rect x="0" y="3" width="2" height="2"/><rect x="3" y="3" width="2" height="2"/><rect x="6" y="3" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2" opacity=".4"/><rect x="18" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="3" y="15" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="9" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2"/></symbol><symbol id="wl-px-bars" viewBox="0 0 20 20"><rect x="18" y="0" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="18" y="3" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="6" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2"/><rect x="18" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2" opacity=".4"/><rect x="3" y="18" width="2" height="2" opacity=".4"/><rect x="6" y="18" width="2" height="2" opacity=".4"/><rect x="9" y="18" width="2" height="2" opacity=".4"/><rect x="12" y="18" width="2" height="2" opacity=".4"/><rect x="15" y="18" width="2" height="2" opacity=".4"/><rect x="18" y="18" width="2" height="2" opacity=".4"/></symbol><symbol id="wl-px-target" viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="3" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="18" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="18" y="3" width="2" height="2"/><rect x="9" y="6" width="2" height="2" opacity=".4"/><rect x="6" y="9" width="2" height="2" opacity=".4"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2" opacity=".4"/><rect x="9" y="12" width="2" height="2" opacity=".4"/><rect x="0" y="15" width="2" height="2"/><rect x="18" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="18" width="2" height="2"/></symbol><symbol id="wl-px-cal" viewBox="0 0 20 20"><rect x="3" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="3" y="3" width="2" height="2"/><rect x="6" y="3" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="15" y="3" width="2" height="2"/><rect x="18" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2" opacity=".4"/><rect x="12" y="9" width="2" height="2" opacity=".4"/><rect x="18" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2" opacity=".4"/><rect x="12" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="18" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="18" width="2" height="2"/></symbol></svg>
+        <ul class="svc-why__grid svc-why__grid--icons" role="list">
+          <li class="svc-why__item">
+            <span class="wl-why__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#wl-px-tag"/></svg></span>
+            <h3 class="svc-why__name u-h4">Your brand, front and centre</h3>
+            <p class="svc-why__text">No Miniflow logos, links or credits on the site, the staging link or the handover. We sign your NDA before we see the brief.</p>
+          </li>
+          <li class="svc-why__item">
+            <span class="wl-why__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#wl-px-bars"/></svg></span>
+            <h3 class="svc-why__name u-h4">More capacity, no hiring</h3>
+            <p class="svc-why__text">Say yes to more projects without adding developers to your payroll. Scale up for a busy month and back down when it’s quiet.</p>
+          </li>
+          <li class="svc-why__item">
+            <span class="wl-why__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#wl-px-target"/></svg></span>
+            <h3 class="svc-why__name u-h4">The design you sold, built as designed</h3>
+            <p class="svc-why__text">We build from your Figma file, so the layout, spacing and type your client approved are what goes live.</p>
+          </li>
+          <li class="svc-why__item">
+            <span class="wl-why__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#wl-px-cal"/></svg></span>
+            <h3 class="svc-why__name u-h4">Dates you can promise</h3>
+            <p class="svc-why__text">A fixed quote and a timeline before we start, and regular updates in your Slack, so you always know what to tell your client.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- What we offer ==================================================== -->
+    <section class="svc-why svc-why--light" id="offer" aria-labelledby="offer-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge badge--tint">What we offer</span>
+            <h2 class="section-head__title u-h2" id="offer-title" data-reveal>Everything you can sell, we can build.</h2>
+            <p class="section-head__lead u-body-4">Each service is available white-label, for one project or as ongoing work.</p>
+          </div>
+        </div>
+        <svg class="u-sr-sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="wl-mx-code" viewBox="0 0 20 20"><rect x="6" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2" opacity=".4"/><rect x="18" y="9" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2"/></symbol><symbol id="wl-mx-bolt" viewBox="0 0 20 20"><rect x="12" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="9" y="15" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/></symbol><symbol id="wl-mx-grid" viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="3" y="0" width="2" height="2"/><rect x="6" y="0" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="18" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="3" y="3" width="2" height="2"/><rect x="6" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="15" y="3" width="2" height="2"/><rect x="18" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2" opacity=".4"/><rect x="15" y="12" width="2" height="2" opacity=".4"/><rect x="18" y="12" width="2" height="2" opacity=".4"/><rect x="0" y="15" width="2" height="2"/><rect x="3" y="15" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="12" y="15" width="2" height="2" opacity=".4"/><rect x="15" y="15" width="2" height="2" opacity=".4"/><rect x="18" y="15" width="2" height="2" opacity=".4"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2" opacity=".4"/><rect x="15" y="18" width="2" height="2" opacity=".4"/><rect x="18" y="18" width="2" height="2" opacity=".4"/></symbol><symbol id="wl-mx-doc" viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="3" y="0" width="2" height="2"/><rect x="6" y="0" width="2" height="2"/><rect x="9" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2" opacity=".4"/><rect x="0" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="18" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="18" width="2" height="2"/></symbol><symbol id="wl-mx-redirect" viewBox="0 0 20 20"><rect x="12" y="0" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="15" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/></symbol><symbol id="wl-mx-plug" viewBox="0 0 20 20"><rect x="3" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="3" y="3" width="2" height="2"/><rect x="15" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="15" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="15" y="12" width="2" height="2"/><rect x="9" y="15" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/></symbol><symbol id="wl-mx-shield" viewBox="0 0 20 20"><rect x="0" y="0" width="2" height="2"/><rect x="3" y="0" width="2" height="2"/><rect x="6" y="0" width="2" height="2"/><rect x="9" y="0" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="15" y="0" width="2" height="2"/><rect x="18" y="0" width="2" height="2"/><rect x="0" y="3" width="2" height="2"/><rect x="18" y="3" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="3" y="15" width="2" height="2"/><rect x="15" y="15" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/></symbol><symbol id="wl-mx-gauge" viewBox="0 0 20 20"><rect x="6" y="3" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/><rect x="12" y="3" width="2" height="2"/><rect x="3" y="6" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="0" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2" opacity=".4"/><rect x="18" y="9" width="2" height="2"/><rect x="0" y="12" width="2" height="2"/><rect x="6" y="12" width="2" height="2" opacity=".4"/><rect x="9" y="12" width="2" height="2"/><rect x="18" y="12" width="2" height="2"/><rect x="0" y="15" width="2" height="2"/><rect x="18" y="15" width="2" height="2"/><rect x="0" y="18" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/><rect x="6" y="18" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/><rect x="12" y="18" width="2" height="2"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="18" width="2" height="2"/></symbol></svg>
+        <ul class="svc-why__grid svc-why__grid--icons wl-offer" role="list">
+          <li class="svc-why__item">
+            <span class="wl-why__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#wl-mx-code"/></svg></span>
+            <h3 class="svc-why__name u-h4">Figma to Webflow</h3>
+            <p class="svc-why__text">Responsive Webflow sites with reusable components and a CMS your client can edit. <a href="figma-to-webflow">Figma to Webflow</a></p>
+          </li>
+          <li class="svc-why__item">
+            <span class="wl-why__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#wl-mx-bolt"/></svg></span>
+            <h3 class="svc-why__name u-h4">Figma to Astro</h3>
+            <p class="svc-why__text">Fast, content-heavy marketing sites built in Astro, for clients who need speed first. <a href="figma-to-astro">Figma to Astro</a></p>
+          </li>
+          <li class="svc-why__item">
+            <span class="wl-why__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#wl-mx-grid"/></svg></span>
+            <h3 class="svc-why__name u-h4">Figma to Next.js</h3>
+            <p class="svc-why__text">Websites and product pages in Next.js, for clients with a developer team or an app to connect. <a href="figma-to-nextjs">Figma to Next.js</a></p>
+          </li>
+          <li class="svc-why__item">
+            <span class="wl-why__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#wl-mx-doc"/></svg></span>
+            <h3 class="svc-why__name u-h4">Sanity CMS</h3>
+            <p class="svc-why__text">Structured content and a custom editing dashboard, for clients with large content libraries. <a href="sanity-cms">Sanity CMS</a></p>
+          </li>
+          <li class="svc-why__item">
+            <span class="wl-why__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#wl-mx-redirect"/></svg></span>
+            <h3 class="svc-why__name u-h4">WordPress to Webflow migration</h3>
+            <p class="svc-why__text">Content, redirects and SEO moved across without losing rankings or leads. <a href="wordpress-to-webflow-migration">WordPress to Webflow</a></p>
+          </li>
+          <li class="svc-why__item">
+            <span class="wl-why__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#wl-mx-plug"/></svg></span>
+            <h3 class="svc-why__name u-h4">Integrations</h3>
+            <p class="svc-why__text">Forms, CRMs, analytics and automations, connected to the tools your client already uses. <a href="integrations">Integrations</a></p>
+          </li>
+          <li class="svc-why__item">
+            <span class="wl-why__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#wl-mx-shield"/></svg></span>
+            <h3 class="svc-why__name u-h4">Ongoing care for your clients</h3>
+            <p class="svc-why__text">New pages, campaigns, fixes and updates after launch, on a monthly plan billed to you. <a href="pricing">Monthly plans</a></p>
+          </li>
+          <li class="svc-why__item">
+            <span class="wl-why__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#wl-mx-gauge"/></svg></span>
+            <h3 class="svc-why__name u-h4">Accessibility and performance</h3>
+            <p class="svc-why__text">Semantic HTML, keyboard support, fast images and SEO basics on every page, before your client sees it. <a href="webflow-launch-checklist">Launch checklist</a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Agency or freelancer ============================================= -->
+    <section class="svc-vs wl-vs--dark" id="compare" aria-labelledby="vs-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge badge--tint">Agency or freelancer</span>
+            <h2 class="section-head__title u-h2" id="vs-title" data-reveal>Why partner with an agency, not a freelancer?</h2>
+            <p class="section-head__lead u-body-4">A good freelancer can build a great site. When your agency’s name is on it, you also need cover, checks and a process.</p>
+          </div>
+        </div>
+        <table class="svc-vs__table" role="table">
+          <thead role="rowgroup"><tr role="row">
+            <td role="cell"></td>
+            <th scope="col" role="columnheader" class="svc-vs__on"><span class="svc-vs__brand"><svg class="wl-vs__icon" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="7" fill="#3D8956"/><circle cx="23" cy="50" r="6" fill="#fff"/><circle cx="41" cy="50" r="8.5" fill="#fff"/><rect x="55" y="39" width="27" height="22" rx="11" fill="#fff"/></svg>Miniflow</span></th>
+            <th scope="col" role="columnheader"><span class="svc-vs__brand"><svg class="wl-vs__icon wl-vs__icon--solo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>A freelancer</span></th>
+          </tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader">Capacity</th><td role="cell" class="svc-vs__on">Several client projects at the same time</td><td role="cell">Usually one project at a time</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Holidays and sick days</th><td role="cell" class="svc-vs__on">Someone else picks up the work, so your dates hold</td><td role="cell">The work stops until they’re back</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Skills</th><td role="cell" class="svc-vs__on">Webflow, Astro, Next.js, Sanity and integrations in one team</td><td role="cell">Often strong in one or two of these</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Quality checks</th><td role="cell" class="svc-vs__on">A second person reviews every page, plus our launch checklist</td><td role="cell">Checked by the same person who built it</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Process</th><td role="cell" class="svc-vs__on">Fixed quote, timeline, staging link and regular updates, every time</td><td role="cell">Different with every person you hire</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Confidentiality</th><td role="cell" class="svc-vs__on">NDA and white-label by default, never in our portfolio without your OK</td><td role="cell">Possible, but your client’s site may appear in their portfolio</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">After launch</th><td role="cell" class="svc-vs__on">Monthly plans for changes and care, under your name</td><td role="cell">Depends on whether they’re free</td></tr>
+          </tbody>
+        </table>
+        <div class="svc-vs__answer">
+          <p><strong>Choose a freelancer</strong> for a small, one-off job with a flexible deadline.</p>
+          <p><strong>Choose Miniflow</strong> when you sell websites regularly and your agency’s name depends on every launch.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects ========================================================= -->
+    <section class="projects" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge badge--tint">Selected projects</span>
+            <h2 class="section-head__title u-h2" id="work-title" data-reveal>Work we can show you.</h2>
+            <p class="section-head__lead u-body-4">A few sites we can share. Most partner work stays private, under the agency’s name.</p>
+          </div>
+          <a class="btn" data-roll href="projects">Browse more projects
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="projects__grid">
+          <article class="project">
+            <a class="project__media" href="https://riverside.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Riverside project">
+              <img src="assets/projects/riverside-preview.avif" alt="" width="1022" height="572" loading="lazy" decoding="async">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Riverside.fm</h3>
+                <span class="badge badge--light">Podcast</span>
+              </div>
+              <p class="project__text">An online podcast and video recording platform.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://riverside.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Riverside, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://www.workstreet.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Workstreet project">
+              <img src="assets/projects/workstreet-preview.avif" alt="" width="1022" height="574" loading="lazy" decoding="async">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Workstreet.com</h3>
+                <span class="badge badge--light">Cybersecurity</span>
+              </div>
+              <p class="project__text">Compliance and managed security services.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://www.workstreet.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Workstreet, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://www.csbbd.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="CSB project">
+              <img src="assets/projects/csb-preview.avif" alt="" width="1022" height="572" loading="lazy" decoding="async">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Csbbd.com</h3>
+                <span class="badge badge--light">Education</span>
+              </div>
+              <p class="project__text">An education consultancy for students applying abroad.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://www.csbbd.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(CSB, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://www.filllo.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Filllo project">
+              <img src="assets/projects/filllo-preview.avif" alt="" width="1022" height="572" loading="lazy" loading="lazy" decoding="async">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Filllo.com</h3>
+                <span class="badge badge--light">Agency</span>
+              </div>
+              <p class="project__text">A digital agency specialising in product design.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://www.filllo.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Filllo, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://www.gable.ai/" target="_blank" rel="noopener" tabindex="-1" aria-label="Gable project">
+              <img src="assets/projects/gable-preview.avif" alt="" width="1022" height="572" loading="lazy" loading="lazy" decoding="async">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Gable.ai</h3>
+                <span class="badge badge--light">Data &amp; AI</span>
+              </div>
+              <p class="project__text">Data and AI governance for engineering teams.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://www.gable.ai/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Gable, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://www.leadingcards.com/" target="_blank" rel="noopener" tabindex="-1" aria-label="Leading Cards project">
+              <img src="assets/projects/leadingcards-preview.avif" alt="" width="1022" height="572" loading="lazy" loading="lazy" decoding="async">
+            </a>
+            <div class="project__body">
+              <div class="project__top">
+                <h3 class="project__title u-h4">Leadingcards.com</h3>
+                <span class="badge badge--light">Fintech</span>
+              </div>
+              <p class="project__text">Secure virtual payment cards.</p>
+              <div class="project__footer">
+                <a class="project__link" data-roll data-swap="diagonal" href="https://www.leadingcards.com/" target="_blank" rel="noopener">Visit website
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span class="u-sr">(Leading Cards, opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works ===================================================== -->
+    <section class="req-steps svc-steps" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge badge--tint">How it works</span>
+            <h2 class="section-head__title u-h2" id="steps-title" data-reveal>From your brief to your client’s launch.</h2>
+            <p class="section-head__lead u-body-4">You stay in charge of the client. We fit into the way your agency already works.</p>
+          </div>
+        </div>
+        <ol class="req-steps__list" role="list">
+          <li class="req-step"><span class="req-step__num">1</span><h3 class="req-step__title">Send the brief</h3><p class="req-step__text">Share the Figma file and the scope. We sign your NDA first if you need one.</p></li>
+          <li class="req-step"><span class="req-step__num">2</span><h3 class="req-step__title">Get a fixed quote</h3><p class="req-step__text">The price and timeline are for you, not your client, so you set your own margin.</p></li>
+          <li class="req-step"><span class="req-step__num">3</span><h3 class="req-step__title">We join your team</h3><p class="req-step__text">We work in your Slack and project tools, and can use your agency email with your client.</p></li>
+          <li class="req-step"><span class="req-step__num">4</span><h3 class="req-step__title">Build and review</h3><p class="req-step__text">Every page is built for desktop, tablet and mobile on a staging link you can share with your client.</p></li>
+          <li class="req-step"><span class="req-step__num">5</span><h3 class="req-step__title">Launch</h3><p class="req-step__text">We run our <a href="webflow-launch-checklist">launch checklist</a> and publish on your client’s account.</p></li>
+          <li class="req-step"><span class="req-step__num">6</span><h3 class="req-step__title">Hand over in your name</h3><p class="req-step__text">Editor training and handover docs, without our name, or with your logo on them.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Agency quote ===================================================== -->
+    <div class="spotlight">
+      <div class="container">
+        <figure class="spotlight__card">
+          <blockquote class="spotlight__quote">
+            <p>“I had a great experience working with Moshfequr Rahman, CEO of Miniflow, on the Parallax Website. His energy, attention to detail, and commitment to delivering real value stood out throughout the project. I’m confident anyone working with him and Miniflow will be in excellent hands.”</p>
+          </blockquote>
+          <figcaption class="spotlight__client">
+            <span class="spotlight__person">
+              <img class="spotlight__avatar" src="assets/reviews/sajon-islam.png" alt="" width="56" height="56" loading="lazy">
+              <span class="spotlight__meta">
+                <span class="spotlight__name">Sajon Islam</span>
+                <span class="spotlight__role">Founder of OrixCreative</span>
+              </span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Ways to work together ============================================ -->
+    <section class="svc-care svc-care--light svc-cost" id="models" aria-labelledby="models-title">
+      <div class="svc-care__inner container">
+        <div class="svc-care__intro">
+          <span class="badge badge--tint">Ways to work together</span>
+          <h2 class="svc-care__title u-h2" id="models-title" data-reveal>Pick the setup that fits your agency.</h2>
+          <p class="svc-care__lead u-body-4">You bill your client. We bill you. Start with one project and grow from there.</p>
+          <div class="svc-cost__box">
+            <h3 class="svc-cost__label u-h4">In every partnership</h3>
+            <ul class="svc-pick__list" role="list">
+              <li>No Miniflow branding anywhere</li>
+              <li>An NDA whenever you need one</li>
+              <li>Your client owns the site and all files</li>
+              <li>A staging link you can share</li>
+              <li>Our full <a href="webflow-launch-checklist">launch checklist</a></li>
+              <li>Handover docs in your name</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+        <ul class="svc-care__list" role="list">
+          <li class="svc-care__item"><h3 class="svc-care__name u-h4">Project by project</h3><p class="svc-care__text">A fixed quote for each website. Good for overflow work or when you sell builds now and then.</p></li>
+          <li class="svc-care__item"><h3 class="svc-care__name u-h4">Monthly capacity</h3><p class="svc-care__text">40, 80 or 160 hours a month, shared across all your clients. Plans start at $2,000 a month. See our <a href="pricing">monthly plans</a>.</p></li>
+          <li class="svc-care__item"><h3 class="svc-care__name u-h4">Care for launched sites</h3><p class="svc-care__text">We look after your clients’ sites after launch, with updates, new pages and fixes, all under your name.</p></li>
+        </ul>
+        <a class="btn svc-cost__btn" data-roll href="book-a-call">Book a partner call
+          <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ============================================================== -->
+    <section class="home-faq" id="faq" aria-labelledby="faq-title">
+      <div class="home-faq__inner container">
+        <div class="home-faq__intro">
+          <span class="badge badge--tint">FAQ</span>
+          <h2 class="home-faq__title u-h2" id="faq-title" data-reveal>White-label questions.</h2>
+          <p class="home-faq__lead u-body-4">Want to talk through how it would work for your agency? Book a call.</p>
+          <a class="btn btn--primary" data-roll href="book-a-call">Book a call
+            <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+        </div>
+        <div class="home-faq__list">
+          <details class="home-faq__item" name="home-faq" open>
+            <summary class="home-faq__q"><span>Will our clients know you’re involved?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>No, unless you want them to. There’s no Miniflow name on the site, the code, the staging link or the handover docs, and we can sign an NDA before we start.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>Can you talk to our clients directly?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>Yes, if you want us to. We can join calls as part of your team and use your agency email, or stay behind the scenes and only talk to you.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>Who owns the finished website?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>You and your client. We build in your or your client’s Webflow workspace, or move everything across at launch, with every file and login handed over.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>How do you price partner work?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>A fixed quote for each project, or a monthly plan of 40, 80 or 160 hours shared across your clients. You set your own price for your client.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>Do you only build, or do you design too?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>We mostly build from your designs. When a file is missing something, we can design the tablet and mobile versions or extra pages in your style.</p></div>
+          </details>
+          <details class="home-faq__item" name="home-faq">
+            <summary class="home-faq__q"><span>What do you need from us to start?</span><span class="home-faq__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+            <div class="home-faq__a"><p>The Figma file, the scope and a launch date. Our <a class="process-step__link" href="figma-design-requirements">Figma design requirements</a> and <a class="process-step__link" href="project-checklist">project requirements</a> show what helps most.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact ========================================================== -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__inner container">
+        <div class="contact__intro">
+          <span class="badge badge--tint">Contact</span>
+          <h2 class="contact__title u-h2" id="contact-title" data-reveal>Let’s talk about a partnership.</h2>
+          <p class="contact__lead u-body-4">Tell us about your agency and the work coming up. We reply within <br class="contact__break">one business day.</p>
+          <ol class="contact__steps contact__steps--squares">
+            <li>We sign your NDA if you need one</li>
+            <li>A short call about your clients and workflow</li>
+            <li>You get a fixed quote for your first project</li>
+          </ol>
+        </div>
+
+        <!-- Highlighted email (shown while the form is switched off) -->
+        <div class="mail-card u-grid-bg">
+          <span class="mail-card__label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Email us directly
+          </span>
+          <a class="mail-card__email" href="mailto:moshfequr@miniflow.agency?subject=White-label%20partnership">moshfequr@miniflow.agency</a>
+          <p class="mail-card__text">Share your agency, the kind of work you sell and your timeline. A real person replies within one business day.</p>
+          <div class="mail-card__actions">
+            <a class="btn btn--secondary" data-roll href="mailto:moshfequr@miniflow.agency?subject=White-label%20partnership">Send an email
+              <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+            <button class="btn btn--ghost-light" data-roll type="button" id="copy-email" data-email="moshfequr@miniflow.agency">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V4H4v12h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span data-roll-label>Copy email</span></button>
+            <span class="u-sr" id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Footer ============================================================= -->
+  <footer class="foot">
+    <div class="foot__edge" aria-hidden="true"></div>
+    <div class="foot__body u-grid-bg">
+      <div class="container">
+        <div class="foot__top">
+          <div class="foot__brand">
+            <a class="logo" data-roll href="./" aria-label="Miniflow home">
+              <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo__tile" width="100" height="100" rx="7"/><circle class="logo__dot" cx="23" cy="50" r="6"/><circle class="logo__dot" cx="41" cy="50" r="8.5"/><rect class="logo__pill" x="55" y="39" width="27" height="22" rx="11"/></svg>
+              <span class="logo__word" aria-hidden="true"><span class="logo__mini">mini</span><span class="logo__flow">flow</span></span>
+            </a>
+            <p class="foot__line">Webflow, Astro and Next.js websites for marketing teams and agencies.</p>
+          </div>
+          <a class="btn btn--secondary" data-roll href="book-a-call">Book a call
+            <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+        </div>
+
+        <nav class="foot__grid" aria-label="Footer">
+          <div class="foot__cell">
+            <h2 class="foot__heading">Explore</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="./" data-roll>Homepage</a></li>
+              <li><a href="./#services" data-roll>Services</a></li>
+              <li><a href="projects" data-roll>Projects</a></li>
+              <li><a href="reviews" data-roll>Reviews</a></li>
+            </ul>
+          </div>
+          <div class="foot__cell">
+            <h2 class="foot__heading">Services</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="figma-to-webflow" data-roll>Figma to Webflow</a></li>
+              <li><a href="figma-to-astro" data-roll>Figma to Astro</a></li>
+              <li><a href="figma-to-nextjs" data-roll>Figma to Next.js</a></li>
+              <li><a href="sanity-cms" data-roll>Sanity CMS</a></li>
+              <li><a href="integrations" data-roll>Integrations</a></li>
+            </ul>
+          </div>
+          <div class="foot__cell">
+            <h2 class="foot__heading">Resources</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="webflow-launch-checklist" data-roll>Launch checklist</a></li>
+              <li><a href="wordpress-to-webflow-migration" data-roll>Migration guide</a></li>
+              <li><a href="figma-design-requirements" data-roll>Figma requirements</a></li>
+              <li><a href="project-checklist" data-roll>Project requirements</a></li>
+              <li><a href="accessible-components" data-roll>Accessible components</a></li>
+            </ul>
+          </div>
+          <div class="foot__cell">
+            <h2 class="foot__heading">Get in touch</h2>
+            <ul class="foot__list" role="list">
+              <li><a href="mailto:moshfequr@miniflow.agency" data-roll>Email us</a></li>
+              <li><a href="./#contact" data-roll>Send a brief</a></li>
+              <li><a href="https://www.linkedin.com/company/mini-flow" target="_blank" rel="noopener" data-roll>LinkedIn<span class="u-sr"> (opens in a new tab)</span><span class="foot__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" fill="currentColor"/></svg></span></a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="foot__bottom">
+          <p class="foot__copy">© 2026 Miniflow. All rights reserved.</p>
+          <nav aria-label="Legal">
+            <ul class="foot__legal" role="list">
+              <li><a href="privacy-policy" data-roll>Privacy</a></li>
+              <li><a href="terms-of-use" data-roll>Terms</a></li>
+              <li><a href="cookie-policy" data-roll>Cookies</a></li>
+              <li><a href="accessibility-statement" data-roll>Accessibility</a></li>
+              <li><a href="sitemap" data-roll>Sitemap</a></li>
+            </ul>
+          </nav>
+          <a class="foot__totop" data-roll data-swap="up" href="#main">Back to top
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Copy the email address to the clipboard
+    (function () {
+      var btn = document.getElementById('copy-email');
+      if (!btn || !navigator.clipboard) return;
+      var label = btn.querySelector('[data-roll-label]');
+      var status = document.getElementById('copy-status');
+      function setLabel(text) {
+        if (window.mfRoll) window.mfRoll.setText(label, text);
+        else label.textContent = text;
+      }
+      btn.addEventListener('click', function () {
+        navigator.clipboard.writeText(btn.dataset.email).then(function () {
+          // keep the button exactly as wide as "Copy email" while it says "Copied!"
+          if (!btn.style.width) btn.style.width = btn.getBoundingClientRect().width + 'px';
+          setLabel('Copied!');
+          status.textContent = 'Email address copied to clipboard';
+          // restart the thumbs-up blink-and-fly-away animation
+          btn.classList.remove('is-copied');
+          void btn.offsetWidth;
+          btn.classList.add('is-copied');
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            setLabel('Copy email');
+            status.textContent = '';
+            btn.classList.remove('is-copied');
+            btn.style.width = '';
+          }, 1600);
+        });
+      });
+    })();
+
+  </script>
+</body>
+</html>

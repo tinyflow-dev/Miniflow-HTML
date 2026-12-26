@@ -1,0 +1,237 @@
+/* ==========================================================================
+   Miniflow: navbar dropdowns as two-column menus with pixel icons
+   (Services: Build / Add, Resources: Guides / Read). Builds on the dropdown
+   styles in home-update.css; opening and closing is still js/nav-menu.js.
+   ========================================================================== */
+
+.nav__menu--mega { width: min(640px, calc(100vw - 2rem)); }
+.nav__menu--wide { width: min(780px, calc(100vw - 2rem)); } /* Resources: longer titles */
+
+/* The white box moves from each list to the panel around both groups */
+.nav__menu-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  box-shadow: 0 16px 40px rgb(19 14 13 / 0.12);
+}
+.nav__menu--mega ul {
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.nav__menu-label {
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-3);
+  color: var(--color-gray-500);
+  font-size: var(--text-body-5, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Icon tile in place of the square bullet */
+.nav__menu--mega .nav__menu-link {
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 2px var(--space-3);
+  padding: var(--space-3);
+}
+.nav__menu--mega .nav__menu-link::before { content: none; }
+.nav__menu-icon {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-button);
+  background: #3D89560F;
+  color: var(--color-primary-strong);
+  transition: background-color var(--duration-fast) ease;
+}
+.nav__menu-icon svg { width: 18px; height: 18px; fill: currentColor; }
+.nav__menu--mega .nav__menu-link:is(:hover, :focus-visible) .nav__menu-icon { background: var(--color-white); }
+.nav__menu--mega .nav__menu-link:focus-visible { outline: 2px solid var(--color-primary-strong); outline-offset: -2px; }
+.nav__menu--mega .nav__menu-title { font-size: var(--text-body-2); line-height: 1.35; }
+.nav__menu--mega .nav__menu-text { line-height: 1.45; }
+
+/* The panels are wider than the links, so they're placed against the whole
+   bar rather than their own link, and always stay on the screen:
+   - centre copy (mouse): centred under the centre links
+   - right copy (keyboard): lined up with the right edge of the bar */
+.nav__center > .nav__item--menu:has(.nav__menu--mega),
+.nav__links > .nav__item--menu:has(.nav__menu--mega) { position: static; }
+.nav__links .nav__menu--mega,
+.nav__links > li:first-child .nav__menu--mega { left: auto; right: 0; }
+
+/* Phones and small tablets: the panel spans the screen under the bar,
+   one column, and scrolls if it's taller than the screen */
+@media (max-width: 767px) {
+  .nav__links .nav__menu--mega,
+  .nav__links > li:first-child .nav__menu--mega {
+    position: fixed;
+    top: var(--nav-h, 73px);
+    left: var(--space-4);
+    right: var(--space-4);
+    width: auto;
+    padding-top: var(--space-2);
+  }
+  .nav__menu-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    max-height: calc(100dvh - var(--nav-h, 73px) - var(--space-6));
+    overflow-y: auto;
+    padding: var(--space-4);
+  }
+}
+@media (max-width: 479px) { .nav__links .nav__menu--mega { --nav-h: 65px; } }
+
+/* Resources: one guide on its own full-width row under the two columns.
+   No tinted tile behind its icon, so it reads as a plain link. */
+.nav__menu-foot {
+  grid-column: 1 / -1;
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-surface-gray);
+}
+.nav__menu-link--plain .nav__menu-icon { background: none; }
+.nav__menu-link--plain:is(:hover, :focus-visible) .nav__menu-icon { background: none; }
+
+/* Coming soon: greyed out, not a link, with a small tag after the title */
+.nav__menu-link--soon { cursor: default; }
+.nav__menu-link--soon:hover { background: none; }
+.nav__menu-link--soon .nav__menu-icon { background: var(--color-light); color: var(--color-gray-500); opacity: 0.7; }
+.nav__menu-link--soon .nav__menu-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-2); color: var(--color-gray-500); }
+.nav__menu-link--soon .nav__menu-text { color: var(--color-gray-500); opacity: 0.75; }
+.nav__menu-soon {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-secondary);
+  color: var(--color-dark-green);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Accessible components row: counts on the right, below the text on phones */
+.nav__menu--mega .nav__menu-link--wide { grid-template-columns: 36px minmax(0, 1fr) auto; }
+.nav__menu-stats {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.nav__menu-stats > span {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-button); /* same as the badges */
+  background: var(--color-dark-green);
+  color: var(--color-mint);
+  font-size: var(--text-body-5);
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.nav__menu-stats b { color: var(--color-white); font-weight: 600; }
+@media (max-width: 599px) {
+  .nav__menu--mega .nav__menu-link--wide { grid-template-columns: 36px minmax(0, 1fr); }
+  .nav__menu-stats { grid-column: 2; grid-row: auto; margin-top: var(--space-2); }
+}
+
+/* The row uses the dark green grid of the "Already have a design?" banner
+   (.figma-cta with .u-grid-bg): light text, icon in a faint tile, and the
+   counts as square tags in lime */
+.nav__menu-foot { padding-top: var(--space-4); border-top: 0; }
+.nav__menu--mega .nav__menu-link--wide {
+  padding: var(--space-4);
+  background-color: var(--color-dark-green);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 30px 30px;
+  transition: background-color var(--duration-fast) ease;
+}
+.nav__menu--mega .nav__menu-link--wide:is(:hover, :focus-visible) { background-color: #023512; }
+.nav__menu--mega .nav__menu-link--wide:focus-visible { outline-color: var(--color-secondary); outline-offset: 2px; }
+.nav__menu--mega .nav__menu-link--wide .nav__menu-icon,
+.nav__menu--mega .nav__menu-link--wide:is(:hover, :focus-visible) .nav__menu-icon {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(255 255 255 / 0.06);
+  color: var(--color-secondary);
+}
+.nav__menu-link--wide .nav__menu-title { color: var(--color-white); }
+.nav__menu-link--wide .nav__menu-text { color: rgb(255 255 255 / 0.72); }
+.nav__menu-link--wide .nav__menu-stats > span {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(255 255 255 / 0.06);
+  color: rgb(255 255 255 / 0.72);
+}
+.nav__menu-link--wide .nav__menu-stats b { color: var(--color-secondary); }
+
+/* Letter roll on the titles (js/roll.js): the copy rolls in green, or lime on
+   the dark row. The title keeps its own colour on hover. */
+.nav__menu--mega a[data-roll]:is(:hover, :focus-visible) { color: inherit; }
+.nav__menu-link--wide .roll { --roll-copy: var(--color-secondary); }
+
+/* Icons build up on hover: the dots clear, then pop back in one by one from
+   the top, as if the icon is being put together. Links only; coming soon
+   items stay still. No motion when reduced motion is on. */
+.nav__menu-icon rect { transform-box: fill-box; transform-origin: center; }
+.nav__menu-icon rect:nth-child(1) { --k: 0; }
+.nav__menu-icon rect:nth-child(2) { --k: 1; }
+.nav__menu-icon rect:nth-child(3) { --k: 2; }
+.nav__menu-icon rect:nth-child(4) { --k: 3; }
+.nav__menu-icon rect:nth-child(5) { --k: 4; }
+.nav__menu-icon rect:nth-child(6) { --k: 5; }
+.nav__menu-icon rect:nth-child(7) { --k: 6; }
+.nav__menu-icon rect:nth-child(8) { --k: 7; }
+.nav__menu-icon rect:nth-child(9) { --k: 8; }
+.nav__menu-icon rect:nth-child(10) { --k: 9; }
+.nav__menu-icon rect:nth-child(11) { --k: 10; }
+.nav__menu-icon rect:nth-child(12) { --k: 11; }
+.nav__menu-icon rect:nth-child(13) { --k: 12; }
+.nav__menu-icon rect:nth-child(14) { --k: 13; }
+.nav__menu-icon rect:nth-child(15) { --k: 14; }
+.nav__menu-icon rect:nth-child(16) { --k: 15; }
+.nav__menu-icon rect:nth-child(17) { --k: 16; }
+.nav__menu-icon rect:nth-child(18) { --k: 17; }
+.nav__menu-icon rect:nth-child(19) { --k: 18; }
+.nav__menu-icon rect:nth-child(20) { --k: 19; }
+.nav__menu-icon rect:nth-child(21) { --k: 20; }
+.nav__menu-icon rect:nth-child(22) { --k: 21; }
+.nav__menu-icon rect:nth-child(23) { --k: 22; }
+.nav__menu-icon rect:nth-child(24) { --k: 23; }
+.nav__menu-icon rect:nth-child(25) { --k: 24; }
+.nav__menu-icon rect:nth-child(26) { --k: 25; }
+.nav__menu-icon rect:nth-child(27) { --k: 26; }
+.nav__menu-icon rect:nth-child(28) { --k: 27; }
+.nav__menu-icon rect:nth-child(29) { --k: 28; }
+.nav__menu-icon rect:nth-child(30) { --k: 29; }
+.nav__menu-icon rect:nth-child(31) { --k: 30; }
+.nav__menu-icon rect:nth-child(32) { --k: 31; }
+.nav__menu-icon rect:nth-child(33) { --k: 32; }
+.nav__menu-icon rect:nth-child(34) { --k: 33; }
+.nav__menu-icon rect:nth-child(35) { --k: 34; }
+.nav__menu-icon rect:nth-child(36) { --k: 35; }
+.nav__menu-icon rect:nth-child(37) { --k: 36; }
+.nav__menu-icon rect:nth-child(38) { --k: 37; }
+.nav__menu-icon rect:nth-child(39) { --k: 38; }
+.nav__menu-icon rect:nth-child(40) { --k: 39; }
+@keyframes nm-build {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav__menu--mega a.nav__menu-link:is(:hover, :focus-visible) .nav__menu-icon rect {
+    animation: nm-build 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--k, 0) * 14ms);
+  }
+}

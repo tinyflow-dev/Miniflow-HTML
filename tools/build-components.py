@@ -15,15 +15,15 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 # Pages visitors can reach from the menus and footer (plus the 404 page)
 LIVE = {'index': 'Homepage', 'sitemap': 'Sitemap', 'resources': 'Resources', 'blog': 'Blog', 'projects': 'Projects', 'reviews': 'Reviews', 'book-a-call': 'Book a call',
         'figma-to-webflow': 'Figma to Webflow', 'figma-to-astro': 'Figma to Astro', 'figma-to-nextjs': 'Figma to Next.js',
-        'sanity-cms': 'Sanity CMS', 'integrations': 'Integrations', 'webflow-pricing': 'Webflow pricing',
-        'webflow-launch-checklist': 'Launch checklist', 'project-checklist': 'Project checklist',
-        'figma-design-requirements': 'Figma requirements', 'wordpress-to-webflow-migration': 'Migration guide',
+        'sanity-cms': 'Sanity CMS', 'white-label-partner': 'White-label partner', 'integrations': 'Integrations', 'webflow-pricing': 'Webflow pricing',
+        'webflow-launch-checklist': 'Launch checklist', 'project-checklist': 'Project requirements',
+        'figma-design-requirements': 'Figma requirements', 'wordpress-to-webflow-migration': 'Migration guide', 'saas-page-types': 'SaaS page types',
         'privacy-policy': 'Privacy', 'terms-of-use': 'Terms', 'cookie-policy': 'Cookies',
         'accessibility-statement': 'Accessibility', '404': '404 page'}
 # Pages that exist but are hidden or drafts
 DRAFT = {'figma-to-webflow-v2': 'Figma to Webflow, version 2', 'about': 'About', 'pricing': 'Pricing',
          'home-new': 'Homepage draft (home-new)', 'oldhome': 'Old homepage', 'integrations-options': 'Integrations options',
-         'style-guide': 'Style guide',
+         'style-guide': 'Style guide', 'index-status': 'Index status', 'meta-status': 'Meta status', 'internal': 'Internal pages',
          'blog/how-to-brief-a-webflow-agency': 'Blog post: brief an agency',
          'blog/webflow-seo-settings-before-launch': 'Blog post: SEO settings',
          'blog/webflow-vs-wordpress-for-marketing-teams': 'Blog post: Webflow vs WordPress',
@@ -332,8 +332,8 @@ guide = PAGES['style-guide'].src
 head = guide[:guide.index('</head>')]
 head = re.sub(r'<title>.*?</title>', '<title>Components | Miniflow</title>', head)
 head = re.sub(r'(<meta name="description" content=")[^"]*', r'\1Every component on the Miniflow site: in use first, then not in use.', head)
-page = head + f'''  <link rel="stylesheet" href="css/components.css?v=4">
-  <script src="js/components.js?v=3" defer></script>
+page = head + f'''  <link rel="stylesheet" href="css/components.css?v=5">
+  <script src="js/components.js?v=11" defer></script>
 </head>
 <!-- Made by tools/build-components.py. Don't edit by hand: run the script again instead. -->
 <body>

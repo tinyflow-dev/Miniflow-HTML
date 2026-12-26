@@ -68,7 +68,7 @@
 
 .smap-group__count {
   color: var(--color-primary-strong);
-  font-family: var(--font-sans, inherit);
+  font-family: var(--font-sans);
   font-size: 0.6em;
   letter-spacing: 0;
 }
@@ -155,4 +155,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   .smap-jump a, .smap-card, .smap-card__arrow { transition: none; }
+}
+
+/* "Not live yet" tag on the internal pages list */
+.smap-card__path { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.smap-card__tag {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-gray);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-1);
+  font-weight: 600;
 }

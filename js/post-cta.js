@@ -1,10 +1,10 @@
 /* Miniflow: blog sidebar CTA
-   Hides the CTA under the contents once 10% of the "Planning a move to
-   Webflow?" box at the end of the post is on screen, and keeps it hidden
+   Hides the CTA under the contents once 10% of the closing box ([data-side-cta-end],
+   or "Planning a move to Webflow?" at the end of a post) is on screen, and keeps it hidden
    below that point. It comes back when you scroll up above the box. */
 (function () {
   var side = document.querySelector('[data-side-cta]');
-  var end = document.querySelector('.post-next') || document.querySelector('.cta');
+  var end = document.querySelector('[data-side-cta-end]') || document.querySelector('.post-next') || document.querySelector('.cta');
   if (!side || !end || !('IntersectionObserver' in window)) return;
 
   new IntersectionObserver(function (entries) {

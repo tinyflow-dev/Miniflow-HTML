@@ -25,15 +25,17 @@ PAGES = [
         ('figma-to-astro', 'Figma to Astro'),
         ('figma-to-nextjs', 'Figma to Next.js'),
         ('sanity-cms', 'Sanity CMS'),
+        ('white-label-partner', 'White-label agency partner'),
         ('integrations', 'Integrations'),
     ]),
     ('Resources', 'Guides, checklists and articles you can use on your own project.', [
         ('resources', 'Resources'),
         ('blog', 'Blog'),
         ('figma-design-requirements', 'Figma design requirements'),
-        ('project-checklist', 'Project checklist'),
+        ('project-checklist', 'Project requirements'),
         ('webflow-launch-checklist', 'Webflow launch checklist'),
         ('wordpress-to-webflow-migration', 'WordPress to Webflow migration'),
+        ('saas-page-types', 'SaaS page types'),
     ]),
     ('Blog posts', 'Articles for marketing teams on Webflow, WordPress and moving between them.', [
         ('blog/wordpress-to-webflow-migration-checklist', 'WordPress to Webflow migration checklist'),
@@ -127,7 +129,7 @@ old_title = re.search(r'<title>([^<]*)</title>', s).group(1)
 old_desc = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
 s = s.replace(old_title, TITLE).replace(old_desc, DESC)
 s = s.replace(BASE + '/accessibility-statement', BASE + '/sitemap')
-s = s.replace('<link rel="stylesheet" href="css/legal.css">', '<link rel="stylesheet" href="css/sitemap.css?v=10">')
+s = s.replace('<link rel="stylesheet" href="css/legal.css">', '<link rel="stylesheet" href="css/sitemap.css?v=11">')
 s = s.replace('  <script src="js/toc.js" defer></script>\n', '')
 s = re.sub(r'  <main id="main" tabindex="-1">.*?</main>', lambda _: main, s, count=1, flags=re.S)
 assert 'legal-section' not in s and 'css/sitemap.css' in s and '/sitemap"' in s

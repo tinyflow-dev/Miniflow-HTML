@@ -238,8 +238,21 @@
 
   window.addEventListener('resize', function () { place(); stages.forEach(fit); });
 
-  // Size buttons: Tab stops on each one, and the arrow keys also move to the
-  // next or previous size and choose it (Home and End go to the first and last)
+  // Size buttons are one Tab stop (a roving tabindex): only the chosen size
+  // is in the tab order, so Tab from it goes straight into the preview. The
+  // arrow keys move to the next or previous size and choose it (Home and End
+  // go to the first and last).
+  function rove(group) {
+    var all = [].slice.call(group.querySelectorAll('button[data-width]'));
+    var on = all.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0] || all[0];
+    all.forEach(function (b) { b.tabIndex = b === on ? 0 : -1; });
+  }
+  [].forEach.call(document.querySelectorAll('.ac-sizes'), rove);
+  // after a size is chosen (its own click handler has run by now)
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest && e.target.closest('.ac-sizes');
+    if (g) rove(g);
+  });
   document.addEventListener('keydown', function (e) {
     var btn = e.target.closest && e.target.closest('.ac-sizes button[data-width]');
     if (!btn) return;
@@ -261,6 +274,7 @@
   modal.innerHTML =
     '<div class="ac-modal__bar">' +
       '<h2 class="ac-modal__title" id="ac-modal-title"></h2>' +
+      '<button class="ac-modal__copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span aria-live="polite">Copy link</span></button>' +
       '<div class="ac-sizes" role="group" aria-label="Focus view size">' +
         document.querySelector('.ac-sizes').innerHTML +
       '</div>' +
@@ -273,17 +287,58 @@
   var mFrame = modal.querySelector('.ac-modal__frame');
   var mSizes = [].slice.call(modal.querySelectorAll('[data-width]'));
   var opener = null;
+  var openCard = null; // the card shown in the focus view
+  var mCopy = modal.querySelector('.ac-modal__copy');
+  var mCopyText = mCopy.querySelector('span');
   var mNote = makeNote(mTitle.parentNode);
   mTitle.parentNode.insertBefore(mNote, mTitle.nextSibling);
+
+  // Share link: ?view=<card id> opens that component in the focus view, and
+  // &size=768 or 375 picks the size. The address bar follows the focus view.
+  function viewUrl() {
+    var url = new URL(location.href);
+    url.searchParams.delete('view');
+    url.searchParams.delete('size');
+    if (openCard && modal.open) {
+      url.searchParams.set('view', openCard.id);
+      var w = mStage.dataset.width;
+      if (w !== openCard.querySelector('.cmp__stage').dataset.width) url.searchParams.set('size', w);
+      url.hash = '';
+    }
+    return url;
+  }
+  function syncUrl() {
+    var url = viewUrl();
+    if (url.href !== location.href) history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+  }
 
   function setSize(w) {
     mStage.dataset.width = w;
     note(mNote, +w);
     mSizes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.width === String(w))); });
+    rove(mSizes[0].parentNode);
+    syncUrl();
   }
   mSizes.forEach(function (b) { b.addEventListener('click', function () { setSize(b.dataset.width); }); });
   modal.querySelector('.ac-modal__close').addEventListener('click', function () { modal.close(); });
+  var copyTimer;
+  // Puts the link on the clipboard; asks you to copy it by hand if that fails
+  function copyLink(link, done) {
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(link).then(done, function () { prompt('Copy this link:', link); });
+    else prompt('Copy this link:', link);
+  }
+  mCopy.addEventListener('click', function () {
+    copyLink(viewUrl().href, function () {
+      mCopyText.textContent = 'Link copied';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { mCopyText.textContent = 'Copy link'; }, 2000);
+    });
+  });
   modal.addEventListener('close', function () {
+    syncUrl(); // takes ?view off the address
+    openCard = null;
+    clearTimeout(copyTimer);
+    mCopyText.textContent = 'Copy link';
     mFrame.removeAttribute('srcdoc');
     mFrame.src = 'about:blank';
     if (opener) opener.focus();
@@ -300,22 +355,327 @@
     }, true);
   });
 
+  // Copy link button beside each focus view button: copies the share link
+  // (?view=<card id>), which opens that component in the focus view
+  var said = document.createElement('p'); // tells screen readers the link was copied
+  said.setAttribute('aria-live', 'polite');
+  said.style.cssText = 'position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  document.body.appendChild(said);
+  [].forEach.call(document.querySelectorAll('.ac-expand'), function (open) {
+    var card = open.closest('.ac-card, .cmp');
+    if (!card || !card.id) return;
+    var name = card.querySelector('.ac-card__title, .cmp__name').textContent;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ac-expand ac-share';
+    btn.setAttribute('aria-label', 'Copy link to ' + name);
+    btn.dataset.tip = 'Copy link to the component';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    open.parentNode.insertBefore(btn, open.nextSibling);
+    var timer;
+    btn.addEventListener('click', function () {
+      var url = new URL(location.href);
+      url.search = '';
+      url.hash = '';
+      url.searchParams.set('view', card.id);
+      copyLink(url.href, function () {
+        btn.dataset.tip = 'Link copied';
+        btn.classList.remove('is-tip-hidden');
+        said.textContent = '';
+        setTimeout(function () { said.textContent = 'Link to ' + name + ' copied'; }, 50);
+        clearTimeout(timer);
+        timer = setTimeout(function () { btn.dataset.tip = 'Copy link to the component'; }, 2000);
+      });
+    });
+  });
+
+  // Download button (Accessible components only): a zip with the component's
+  // own index.html, styles.css and script.js. The CSS keeps only the rules the
+  // component uses (checked against its loaded preview); links to images and
+  // fonts point to miniflow.agency so the files work on their own.
+  var SITE = 'https://miniflow.agency/';
+  function absolute(url, base) {
+    if (/^(data:|#|[a-z]+:)/i.test(url) && !/^https?:/i.test(url)) return url;
+    try {
+      var u = new URL(url, base || location.href);
+      if (u.origin !== location.origin) return u.href;
+      return SITE + u.pathname.replace(/^\//, '') + u.search.replace(/\?v=\d+$/, '') + u.hash;
+    } catch (e) { return url; }
+  }
+  function cssUrls(text, base) {
+    return text.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, function (m, q, u) { return 'url("' + absolute(u, base) + '")'; });
+  }
+  // a selector without :hover, ::before, :not(...) and the like, to test against the page
+  function bare(sel) {
+    var out = '', i = 0;
+    while (i < sel.length) {
+      var ch = sel[i];
+      if (ch === ':') {
+        i++;
+        if (sel[i] === ':') i++;
+        while (i < sel.length && /[\w-]/.test(sel[i])) i++;
+        if (sel[i] === '(') {
+          var depth = 0;
+          do { if (sel[i] === '(') depth++; else if (sel[i] === ')') depth--; i++; } while (i < sel.length && depth);
+        }
+        continue;
+      }
+      out += ch;
+      i++;
+    }
+    return out.trim().replace(/[>+~]\s*$/, '').trim() || '*';
+  }
+  function splitSelectors(text) {
+    var parts = [], depth = 0, cur = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (ch === '(' || ch === '[') depth++;
+      else if (ch === ')' || ch === ']') depth--;
+      if (ch === ',' && !depth) { parts.push(cur); cur = ''; } else cur += ch;
+    }
+    parts.push(cur);
+    return parts;
+  }
+  function usedCss(doc, jsText, sheets) {
+    var keep = [];
+    function used(rule) {
+      return splitSelectors(rule.selectorText).some(function (sel) {
+        var b = bare(sel);
+        try { if (doc.querySelector(b)) return true; } catch (e) { return true; }
+        // classes added later by a script still count
+        var cls = b.match(/\.[\w-]+/g);
+        return !!cls && cls.every(function (c) { return jsText.indexOf(c.slice(1)) !== -1; });
+      });
+    }
+    function walk(rules, base) {
+      var out = [];
+      [].forEach.call(rules, function (r) {
+        if (r.selectorText !== undefined && r.style) {
+          if (used(r)) out.push(cssUrls(r.cssText, base));
+        } else if (r.cssRules && /^@(media|supports|container|layer)/.test(r.cssText)) {
+          var inner = walk(r.cssRules, base);
+          if (inner.length) out.push(r.cssText.slice(0, r.cssText.indexOf('{')).trim() + ' {\n  ' + inner.join('\n  ') + '\n}');
+        } else {
+          out.push(cssUrls(r.cssText, base)); // @font-face, @keyframes, @property...
+        }
+      });
+      return out;
+    }
+    sheets.forEach(function (s) {
+      var sheet = new CSSStyleSheet();
+      try { sheet.replaceSync(s.text); } catch (e) { return; }
+      var out = walk(sheet.cssRules, s.base);
+      if (out.length) keep.push('/* ' + s.name + ' */\n' + out.join('\n'));
+    });
+    var css = keep.join('\n\n');
+    // drop animations nothing uses
+    css = css.replace(/@keyframes\s+([\w-]+)\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}\n?/g, function (m, name) {
+      return css.split(name).length > 2 ? m : '';
+    });
+    return css + '\n';
+  }
+
+  // A small zip writer (files stored without compression)
+  var CRC = (function () {
+    var t = [];
+    for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+    return t;
+  })();
+  function crc32(bytes) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) c = CRC[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zip(files) {
+    var enc = new TextEncoder(), parts = [], central = [], offset = 0;
+    var d = new Date();
+    var time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+    var date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    function head(size) { var b = new DataView(new ArrayBuffer(size)); return b; }
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data);
+      var h = head(30);
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true);
+      h.setUint16(8, 0, true); h.setUint16(10, time, true); h.setUint16(12, date, true);
+      h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true);
+      h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+      parts.push(h.buffer, name, data);
+      var c = head(46);
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+      c.setUint16(10, 0, true); c.setUint16(12, time, true); c.setUint16(14, date, true);
+      c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true);
+      c.setUint16(28, name.length, true); c.setUint32(42, offset, true);
+      central.push(c.buffer, name);
+      offset += 30 + name.length + data.length;
+    });
+    var size = central.reduce(function (s, b) { return s + (b.byteLength || b.length); }, 0);
+    var e = head(22);
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+    e.setUint32(12, size, true); e.setUint32(16, offset, true);
+    return new Blob(parts.concat(central, [e.buffer]), { type: 'application/zip' });
+  }
+
+  // Reads one of the site's files. Opened straight from disk (file://) the
+  // browser won't let the page read its own files, so it then reads the same
+  // file from miniflow.agency instead.
+  function readFile(path) {
+    var clean = path.replace(/\?v=\d+$/, '');
+    function get(url) {
+      return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); });
+    }
+    var local = new URL(path, location.href);
+    var first = /^https?:$/.test(local.protocol) ? get(local.href) : Promise.reject();
+    return first.catch(function () { return get(SITE + clean.replace(/^\//, '')); });
+  }
+
+  // Any relative link to an image, video, font or file (in any attribute,
+  // srcset, inline style or script) points to miniflow.agency instead, so the
+  // downloaded component shows its assets instead of empty spaces
+  var ASSET = /\.(avif|png|jpe?g|webp|gif|svg|ico|mp4|webm|mov|mp3|woff2?|ttf|otf|pdf|json|lottie)([?#].*)?$/i;
+  function isAsset(u) {
+    return !!u && !/^([a-z]+:|\/\/|#|data:)/i.test(u) && (/^(\.\/|\/)?(assets|fonts|images|img|media)\//.test(u) || ASSET.test(u));
+  }
+  function assetUrls(text) {
+    // attribute values: one address, or a srcset-style list
+    text = text.replace(/(\s[\w:.-]+=)(["'])([^"']*)\2/g, function (m, attr, q, v) {
+      if (/^\sstyle=$/i.test(attr)) return attr + q + cssUrls(v, SITE) + q;
+      var parts = v.split(',');
+      var changed = false;
+      var out = parts.map(function (part) {
+        var bits = part.trim().split(/\s+/);
+        if (isAsset(bits[0])) { bits[0] = absolute(bits[0], SITE); changed = true; }
+        return (part.match(/^\s*/)[0]) + bits.join(' ');
+      }).join(',');
+      return changed ? attr + q + out + q : m;
+    });
+    // addresses written as strings in scripts or inline styles
+    return text.replace(/(["'(])((?:\.\/|\/)?(?:assets|fonts|images|img|media)\/[^"')\s]+)/g, function (m, q, u) {
+      return q + absolute(u, SITE);
+    });
+  }
+
+  function packComponent(card, stage) {
+    var frame = stage.querySelector('iframe');
+    var src = frame.srcdoc || frame.dataset.doc;
+    var name = card.querySelector('.ac-card__title').textContent.trim();
+    var scripts = [];
+    src.replace(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>\s*<\/script>/g, function (m, s) { scripts.push(s); return m; });
+    var styles = [];
+    src.replace(/<link\b[^>]*rel="stylesheet"[^>]*>/g, function (m) {
+      var h = m.match(/href="([^"]+)"/);
+      if (h) styles.push(h[1]);
+      return m;
+    });
+    var inline = [];
+    src.replace(/<style\b[^>]*>([\s\S]*?)<\/style>/g, function (m, css) { inline.push(css); return m; });
+    var jsFiles = Promise.all(scripts.map(function (s) {
+      return readFile(s).then(function (code) { return '/* ' + s.replace(/\?v=\d+$/, '') + ' */\n' + code.trim() + '\n'; },
+        function () { return '/* ' + s.replace(/\?v=\d+$/, '') + ' could not be included: download from the live site to get it */\n'; });
+    }));
+    var cssFiles = Promise.all(styles.map(function (h) {
+      return readFile(h).then(function (text) {
+        var clean = h.replace(/\?v=\d+$/, '').replace(/^\//, '');
+        return { name: clean, text: text, base: SITE + clean };
+      }, function () {
+        var clean = h.replace(/\?v=\d+$/, '').replace(/^\//, '');
+        return { name: clean, text: '', base: SITE + clean, missing: true };
+      });
+    }));
+    return Promise.all([jsFiles, cssFiles]).then(function (res) {
+      var js = res[0].join('\n');
+      var sheets = res[1].concat(inline.map(function (text) { return { name: 'inline styles', text: text, base: SITE }; }));
+      var css = usedCss(frame.contentDocument, js + src, sheets);
+      var missing = sheets.filter(function (s) { return s.missing; }).map(function (s) { return s.name; });
+      if (missing.length) css = '/* Could not include: ' + missing.join(', ') + '. Download from the live site to get them. */\n\n' + css;
+      var bodyTag = (src.match(/<body\b[^>]*>/) || ['<body>'])[0];
+      var body = src.slice(src.indexOf(bodyTag) + bodyTag.length, src.lastIndexOf('</body>') === -1 ? undefined : src.lastIndexOf('</body>'));
+      body = assetUrls(body.replace(/<script\b[^>]*\bsrc="[^"]+"[^>]*>\s*<\/script>\s*/g, ''));
+      js = assetUrls(js);
+      var page = '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n' +
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+        '  <title>' + name.replace(/</g, '&lt;') + ' | Miniflow</title>\n' +
+        '  <link rel="stylesheet" href="styles.css">\n' +
+        (js ? '  <script src="script.js" defer></script>\n' : '') +
+        '</head>\n' + bodyTag + body.trim() + '\n</body>\n</html>\n';
+      var folder = card.id + '/';
+      var files = [{ name: folder + 'index.html', text: page }, { name: folder + 'styles.css', text: css }];
+      if (js) files.push({ name: folder + 'script.js', text: js });
+      return zip(files);
+    });
+  }
+
+  [].forEach.call(document.querySelectorAll('.ac-card .ac-share'), function (share) {
+    var card = share.closest('.ac-card');
+    var stage = card.querySelector('.cmp__stage');
+    var name = card.querySelector('.ac-card__title').textContent;
+    var TIP = 'Download code (HTML, CSS and JS)';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ac-expand ac-download';
+    btn.setAttribute('aria-label', 'Download code for ' + name);
+    btn.dataset.tip = TIP;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    share.parentNode.insertBefore(btn, share.nextSibling);
+    var timer;
+    function tip(text) {
+      btn.dataset.tip = text;
+      btn.classList.remove('is-tip-hidden');
+      clearTimeout(timer);
+      timer = setTimeout(function () { btn.dataset.tip = TIP; }, 2500);
+    }
+    btn.addEventListener('click', function () {
+      if (btn.getAttribute('aria-busy') === 'true') return;
+      btn.setAttribute('aria-busy', 'true');
+      btn.dataset.tip = 'Preparing the zip…';
+      ready(stage).then(function () { return packComponent(card, stage); }).then(function (blob) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'miniflow-' + card.id + '.zip';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        tip('Downloaded');
+        said.textContent = '';
+        setTimeout(function () { said.textContent = name + ' code downloaded'; }, 50);
+      }).catch(function () {
+        tip('Download failed, try again');
+      }).then(function () { btn.removeAttribute('aria-busy'); });
+    });
+  });
+
   [].forEach.call(document.querySelectorAll('.ac-expand'), function (btn) {
     // Escape hides the tooltip until the pointer or focus leaves
     btn.addEventListener('keydown', function (e) { if (e.key === 'Escape') btn.classList.add('is-tip-hidden'); });
     btn.addEventListener('mouseleave', function () { btn.classList.remove('is-tip-hidden'); });
     btn.addEventListener('blur', function () { btn.classList.remove('is-tip-hidden'); });
-    btn.addEventListener('click', function () {
-      var card = btn.closest('.ac-card, .cmp');
-      var stage = card.querySelector('.cmp__stage');
-      var frame = stage.querySelector('iframe');
-      opener = btn;
-      mTitle.textContent = card.querySelector('.ac-card__title, .cmp__name').textContent;
-      mFrame.title = 'Focus view: ' + mTitle.textContent;
-      setSize(stage.dataset.width);
-      mFrame.srcdoc = frame.srcdoc || frame.dataset.doc;
-      modal.showModal();
-      modal.querySelector('.ac-modal__close').focus();
-    });
+    if (!btn.classList.contains('ac-share') && !btn.classList.contains('ac-download')) btn.addEventListener('click', function () { openView(btn); });
   });
+
+  function openView(btn, size) {
+    var card = btn.closest('.ac-card, .cmp');
+    var stage = card.querySelector('.cmp__stage');
+    var frame = stage.querySelector('iframe');
+    opener = btn;
+    openCard = card.id ? card : null;
+    mCopy.hidden = !openCard;
+    mTitle.textContent = card.querySelector('.ac-card__title, .cmp__name').textContent;
+    mFrame.title = 'Focus view: ' + mTitle.textContent;
+    mFrame.srcdoc = frame.srcdoc || frame.dataset.doc;
+    modal.showModal();
+    setSize(size || stage.dataset.width);
+    modal.querySelector('.ac-modal__close').focus();
+  }
+
+  // Opened from a shared link: show that component in the focus view
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var id = q.get('view');
+    var card = id && document.getElementById(id);
+    var btn = card && card.matches('.ac-card, .cmp') && card.querySelector('.ac-expand');
+    if (!btn) { if (id) syncUrl(); return; } // unknown id: drop it from the address
+    var size = q.get('size');
+    var ok = mSizes.some(function (b) { return b.dataset.width === size; });
+    openView(btn, ok ? size : null);
+  })();
 })();

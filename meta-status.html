@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    /* Clean URLs: show /projects instead of /projects.html in the address bar (live site only) */
+    (function (l) {
+      if (!/(^|\.)miniflow\.agency$/.test(l.hostname)) {
+        var s = document.createElement("script");
+        s.src = "js/local-links.js"; // local preview: link to the .html files
+        document.head.appendChild(s);
+        return;
+      }
+      var p = l.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+      if (p !== l.pathname) history.replaceState(null, "", p + l.search + l.hash);
+    })(location);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meta titles and descriptions | Miniflow</title>
+  <meta name="description" content="The meta title and description of every Miniflow page, with their length.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#01270D">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+  <!-- Fonts: self-hosted and preloaded (P22 Mackinac Pro for headings, Geist for body) -->
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/P22MackinacPro-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/style-guide.css">
+  <link rel="stylesheet" href="css/index-status.css?v=3">
+  <script src="js/index-status.js?v=2" defer></script>
+</head>
+<!-- Made by tools/build-meta-status.py. Don't edit by hand: run the script again instead. -->
+<body>
+  <header class="sg-header u-grid-bg">
+    <div class="ix-wrap">
+      <span class="badge badge--lime">SEO</span>
+      <h1 class="sg-header__title u-display">Meta <em>titles and descriptions</em></h1>
+      <p class="sg-header__lead u-body-4">The title and description each page gives search engines, with their length. Google shows about 60 characters of a title and 160 of a description. Which pages can be indexed is on the <a href="index-status">index status</a> page.</p>
+    </div>
+  </header>
+
+  <main class="ix-main">
+    <div class="ix-wrap">
+      <ul class="ix-stats" role="list">
+        <li><strong>40</strong> Pages</li>
+        <li><strong>23</strong> Indexable</li>
+        <li><strong>6</strong> Need a look</li>
+      </ul>
+
+      <div class="ix-filter" role="group" aria-label="Show pages">
+        <button type="button" data-filter="all" aria-pressed="true">All <span>40</span></button>
+        <button type="button" data-filter="index" aria-pressed="false">Indexable <span>23</span></button>
+        <button type="button" data-filter="noindex" aria-pressed="false">Noindex <span>17</span></button>
+        <button type="button" data-filter="look" aria-pressed="false">Need a look <span>6</span></button>
+      </div>
+      <p class="u-sr" aria-live="polite" id="ix-count"></p>
+
+      <div class="ix-table" role="region" aria-labelledby="ix-caption" tabindex="0">
+        <table class="mx-table">
+          <caption id="ix-caption">Every page in the project, checked on 26 December 2026. Notes are for indexable pages only.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Page</th>
+              <th scope="col">Meta title</th>
+              <th scope="col">Meta description</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr data-state="index" data-look>
+            <th scope="row"><a class="ix-page" href="cookie-policy">/cookie-policy</a><span class="ix-tag ix-tag--yes">Indexable</span><ul class="ix-notes" role="list"><li>Title is short (24 characters). Aim for 30 to 60.</li></ul></th>
+            <td><span class="mx-text">Cookie policy | Miniflow</span><span class="mx-count ix-warn">24 characters</span></td>
+            <td><span class="mx-text">Which cookies and similar technologies the Miniflow website uses, why we use them and how you can control them.</span><span class="mx-count ix-yes">111 characters</span></td>
+          </tr>
+          <tr data-state="index" data-look>
+            <th scope="row"><a class="ix-page" href="privacy-policy">/privacy-policy</a><span class="ix-tag ix-tag--yes">Indexable</span><ul class="ix-notes" role="list"><li>Title is short (25 characters). Aim for 30 to 60.</li></ul></th>
+            <td><span class="mx-text">Privacy policy | Miniflow</span><span class="mx-count ix-warn">25 characters</span></td>
+            <td><span class="mx-text">How Miniflow collects, uses and protects personal information when you visit miniflow.agency, contact us or book a call.</span><span class="mx-count ix-yes">120 characters</span></td>
+          </tr>
+          <tr data-state="index" data-look>
+            <th scope="row"><a class="ix-page" href="resources">/resources</a><span class="ix-tag ix-tag--yes">Indexable</span><ul class="ix-notes" role="list"><li>Same title as /saas-page-types.</li></ul></th>
+            <td><span class="mx-text">Resources: Webflow guides and checklists | Miniflow</span><span class="mx-count ix-yes">51 characters</span></td>
+            <td><span class="mx-text">Free Webflow resources from Miniflow: blog posts, a launch checklist, project requirements, migration and Figma guides for marketing teams and agencies.</span><span class="mx-count ix-yes">152 characters</span></td>
+          </tr>
+          <tr data-state="index" data-look>
+            <th scope="row"><a class="ix-page" href="saas-page-types">/saas-page-types</a><span class="ix-tag ix-tag--yes">Indexable</span><ul class="ix-notes" role="list"><li>Same title as /resources.</li></ul></th>
+            <td><span class="mx-text">Resources: Webflow guides and checklists | Miniflow</span><span class="mx-count ix-yes">51 characters</span></td>
+            <td><span class="mx-text">Every page a SaaS marketing website can have, from homepage and pricing to changelog and trust centre, with two real examples for each.</span><span class="mx-count ix-yes">135 characters</span></td>
+          </tr>
+          <tr data-state="index" data-look>
+            <th scope="row"><a class="ix-page" href="sitemap">/sitemap</a><span class="ix-tag ix-tag--yes">Indexable</span><ul class="ix-notes" role="list"><li>Title is short (18 characters). Aim for 30 to 60.</li></ul></th>
+            <td><span class="mx-text">Sitemap | Miniflow</span><span class="mx-count ix-warn">18 characters</span></td>
+            <td><span class="mx-text">Every page on the Miniflow website in one place: services, projects, reviews, resources and legal pages.</span><span class="mx-count ix-yes">104 characters</span></td>
+          </tr>
+          <tr data-state="index" data-look>
+            <th scope="row"><a class="ix-page" href="terms-of-use">/terms-of-use</a><span class="ix-tag ix-tag--yes">Indexable</span><ul class="ix-notes" role="list"><li>Title is short (23 characters). Aim for 30 to 60.</li></ul></th>
+            <td><span class="mx-text">Terms of use | Miniflow</span><span class="mx-count ix-warn">23 characters</span></td>
+            <td><span class="mx-text">The terms that apply when you use the Miniflow website, miniflow.agency, including our content, checklists and resources.</span><span class="mx-count ix-yes">121 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="./">/</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">Miniflow | Web development for agencies and marketing teams</span><span class="mx-count ix-yes">59 characters</span></td>
+            <td><span class="mx-text">Miniflow turns your designs into fast, CMS-ready websites on Webflow, Astro and Next.js, for agency and marketing teams.</span><span class="mx-count ix-yes">120 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="accessibility-statement">/accessibility-statement</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">Accessibility statement | Miniflow</span><span class="mx-count ix-yes">34 characters</span></td>
+            <td><span class="mx-text">Miniflow’s commitment to an accessible website: the standard we aim for, what we do, known limitations and how to report a problem.</span><span class="mx-count ix-yes">131 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="accessible-components">/accessible-components</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">Accessible components | Miniflow</span><span class="mx-count ix-yes">32 characters</span></td>
+            <td><span class="mx-text">Accessible component patterns Miniflow tests for keyboard, screen reader and reduced motion support.</span><span class="mx-count ix-yes">100 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="blog">/blog</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">Blog: Webflow guides and checklists | Miniflow</span><span class="mx-count ix-yes">46 characters</span></td>
+            <td><span class="mx-text">Practical guides and checklists from Miniflow for marketing teams and agencies planning, building and launching websites on Webflow.</span><span class="mx-count ix-yes">132 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="blog/webflow-vs-wordpress-for-marketing-teams">/blog/webflow-vs-wordpress-for-marketing-teams</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">Webflow vs WordPress for marketing teams | Miniflow</span><span class="mx-count ix-yes">51 characters</span></td>
+            <td><span class="mx-text">Webflow vs WordPress for marketing teams: how they compare on editing, design, plugins, speed, SEO, security, CMS and cost, and when each is the right choice.</span><span class="mx-count ix-yes">158 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="blog/wordpress-to-webflow-migration-checklist">/blog/wordpress-to-webflow-migration-checklist</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">WordPress to Webflow migration checklist | Miniflow</span><span class="mx-count ix-yes">51 characters</span></td>
+            <td><span class="mx-text">Moving from WordPress to Webflow? The 12 things to check so you keep your rankings, leads and data: redirects, SEO, CMS, media, forms, tracking and launch.</span><span class="mx-count ix-yes">155 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="figma-design-requirements">/figma-design-requirements</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">Figma design requirements | Miniflow</span><span class="mx-count ix-yes">36 characters</span></td>
+            <td><span class="mx-text">The checklist for a smooth Figma to Webflow handoff: layouts for every screen size, a style guide, component states, real content, assets, SEO and access.</span><span class="mx-count ix-yes">154 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="figma-to-astro">/figma-to-astro</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">Figma to Astro development agency | Miniflow</span><span class="mx-count ix-yes">44 characters</span></td>
+            <td><span class="mx-text">Convert your Figma design into a fast, lightweight Astro website, with a CMS like Sanity if needed. You own the code. Fixed quote before we start.</span><span class="mx-count ix-yes">146 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="figma-to-nextjs">/figma-to-nextjs</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">Figma to Next.js development agency | Miniflow</span><span class="mx-count ix-yes">46 characters</span></td>
+            <td><span class="mx-text">Convert your Figma design into a Next.js website with logins, live data or app features, connected to your CMS and tools. Fixed quote before we start.</span><span class="mx-count ix-yes">150 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="figma-to-webflow">/figma-to-webflow</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">Figma to Webflow development agency | Miniflow</span><span class="mx-count ix-yes">46 characters</span></td>
+            <td><span class="mx-text">Convert your Figma design into a fast, responsive Webflow website that matches the file and is easy for your team to edit. Fixed quote before we start.</span><span class="mx-count ix-yes">151 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="project-checklist">/project-checklist</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">Project requirements | Miniflow</span><span class="mx-count ix-yes">31 characters</span></td>
+            <td><span class="mx-text">Everything Miniflow needs beyond the Figma design: domain and DNS, Webflow account, brand files, analytics, forms and CRM, tools, legal pages and contacts.</span><span class="mx-count ix-yes">155 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="projects">/projects</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">Projects: Webflow websites we’ve built | Miniflow</span><span class="mx-count ix-yes">49 characters</span></td>
+            <td><span class="mx-text">Selected Webflow websites built by Miniflow for marketing teams and agencies, including Riverside, Workstreet, Fourthwall and Filllo.</span><span class="mx-count ix-yes">133 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="reviews">/reviews</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">Miniflow reviews: what clients say about working with us</span><span class="mx-count ix-yes">56 characters</span></td>
+            <td><span class="mx-text">Read what clients say about Miniflow’s web development: reviews from Stan, Bricks, ExitStack, ReviewXpo and OrixCreative on design, communication and SEO.</span><span class="mx-count ix-yes">154 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="sanity-cms">/sanity-cms</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">Sanity CMS development agency | Miniflow</span><span class="mx-count ix-yes">40 characters</span></td>
+            <td><span class="mx-text">Sanity CMS setup for Astro and Next.js websites, with a dashboard your team can use to edit content without a developer. Fixed quote before we start.</span><span class="mx-count ix-yes">149 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="webflow-launch-checklist">/webflow-launch-checklist</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">Webflow launch checklist | Miniflow</span><span class="mx-count ix-yes">35 characters</span></td>
+            <td><span class="mx-text">An 83-point Webflow launch checklist: content, design, build quality, CMS, SEO, speed, accessibility, conversion, forms, site settings, domain and after launch.</span><span class="mx-count ix-yes">160 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="white-label-partner">/white-label-partner</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">White-label Webflow development for agencies | Miniflow</span><span class="mx-count ix-yes">55 characters</span></td>
+            <td><span class="mx-text">Miniflow is a white-label web development partner for agencies. We build Webflow, Astro and Next.js websites under your brand, with a fixed quote and an NDA.</span><span class="mx-count ix-yes">157 characters</span></td>
+          </tr>
+          <tr data-state="index">
+            <th scope="row"><a class="ix-page" href="wordpress-to-webflow-migration">/wordpress-to-webflow-migration</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
+            <td><span class="mx-text">WordPress to Webflow migration | Miniflow</span><span class="mx-count ix-yes">41 characters</span></td>
+            <td><span class="mx-text">How Miniflow moves your website from WordPress to Webflow, from audit to launch: content, CMS, SEO, redirects, integrations and testing, step by step.</span><span class="mx-count ix-yes">150 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="404">/404</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Page not found | Miniflow</span><span class="mx-count ix-warn">25 characters</span></td>
+            <td><span class="mx-text">This page doesn’t exist. Head back to the Miniflow homepage.</span><span class="mx-count ix-warn">60 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="about">/about</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">About Miniflow: website development for marketing teams and agencies</span><span class="mx-count ix-warn">68 characters</span></td>
+            <td><span class="mx-text">Miniflow is a website development team building fast, CMS-ready Webflow, Astro and Next.js websites for marketing teams and design agencies.</span><span class="mx-count ix-yes">140 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="blog/how-to-brief-a-webflow-agency">/blog/how-to-brief-a-webflow-agency</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">How to brief a Webflow agency so your project lands on time | Miniflow</span><span class="mx-count ix-warn">70 characters</span></td>
+            <td><span class="mx-text">What to include in your brief, from goals and pages to content, integrations and deadlines, so quotes are accurate and builds start fast.</span><span class="mx-count ix-yes">137 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="blog/webflow-seo-settings-before-launch">/blog/webflow-seo-settings-before-launch</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Webflow SEO: the settings to check before launch | Miniflow</span><span class="mx-count ix-yes">59 characters</span></td>
+            <td><span class="mx-text">Titles, meta descriptions, redirects, sitemaps, schema and Open Graph: the Webflow SEO settings worth checking before you go live.</span><span class="mx-count ix-yes">130 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="book-a-call">/book-a-call</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Book a call | Miniflow</span><span class="mx-count ix-warn">22 characters</span></td>
+            <td><span class="mx-text">Book a 30-minute call with Miniflow to talk through your website project, the next steps and how we can move it forward.</span><span class="mx-count ix-yes">120 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="components">/components</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Components | Miniflow</span><span class="mx-count ix-warn">21 characters</span></td>
+            <td><span class="mx-text">Every component on the Miniflow site: in use first, then not in use.</span><span class="mx-count ix-warn">68 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="figma-to-webflow-v2">/figma-to-webflow-v2</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Figma to Webflow agency | Miniflow</span><span class="mx-count ix-yes">34 characters</span></td>
+            <td><span class="mx-text">Figma to Webflow agency helping SaaS companies, marketing teams and design agencies turn Figma designs into responsive, scalable Webflow websites.</span><span class="mx-count ix-yes">146 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="home-new">/home-new</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Miniflow | Website Development partner for Agency and Marketing Teams</span><span class="mx-count ix-warn">69 characters</span></td>
+            <td><span class="mx-text">Miniflow turns your designs into fast, CMS-ready websites on Webflow, Astro and Next.js, for agency and marketing teams.</span><span class="mx-count ix-yes">120 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="index-status">/index-status</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Index status | Miniflow</span><span class="mx-count ix-warn">23 characters</span></td>
+            <td><span class="mx-text">Which Miniflow pages search engines may index and which are set to noindex.</span><span class="mx-count ix-yes">75 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="integrations">/integrations</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Integrations | Miniflow</span><span class="mx-count ix-warn">23 characters</span></td>
+            <td><span class="mx-text">The 23 tools we connect to marketing websites: analytics, ads, CRM, email, automation, forms, payments and video, set up cleanly and tested before launch.</span><span class="mx-count ix-yes">154 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="integrations-options">/integrations-options</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Integrations section: archived options | Miniflow</span><span class="mx-count ix-yes">49 characters</span></td>
+            <td><span class="ix-warn">Missing</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="internal">/internal</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Internal pages | Miniflow</span><span class="mx-count ix-warn">25 characters</span></td>
+            <td><span class="mx-text">Every Miniflow page that is not in the public sitemap: drafts, old versions, site checks and the design system.</span><span class="mx-count ix-yes">111 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="meta-status">/meta-status</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Meta titles and descriptions | Miniflow</span><span class="mx-count ix-yes">39 characters</span></td>
+            <td><span class="mx-text">The meta title and description of every Miniflow page, with their length.</span><span class="mx-count ix-yes">73 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="oldhome">/oldhome</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Miniflow | Website Development partner for Agency and Marketing Teams</span><span class="mx-count ix-warn">69 characters</span></td>
+            <td><span class="mx-text">Miniflow is the website development partner for agency and marketing teams.</span><span class="mx-count ix-yes">75 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="pricing">/pricing</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Pricing | Miniflow</span><span class="mx-count ix-warn">18 characters</span></td>
+            <td><span class="mx-text">Simple monthly Webflow retainers from Miniflow: 40, 80 or 160 hours a month of design, development or both, for marketing teams and agencies.</span><span class="mx-count ix-yes">141 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="style-guide">/style-guide</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Style Guide | Miniflow</span><span class="mx-count ix-warn">22 characters</span></td>
+            <td><span class="mx-text">Miniflow design system: colours, typography, spacing, components and assets.</span><span class="mx-count ix-yes">76 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="webflow-pricing">/webflow-pricing</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Webflow pricing: project and monthly costs | Miniflow</span><span class="mx-count ix-yes">53 characters</span></td>
+            <td><span class="mx-text">What a Webflow website costs with Miniflow: fixed-price projects for builds, design and migrations, or monthly plans for ongoing Webflow work.</span><span class="mx-count ix-yes">142 characters</span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="ix-help">To update this page after changing a title or description, run <code>python3 tools/build-meta-status.py</code>.</p>
+    </div>
+  </main>
+</body>
+</html>

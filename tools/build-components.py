@@ -30,7 +30,8 @@ DRAFT = {'figma-to-webflow-v2': 'Figma to Webflow, version 2', 'about': 'About',
          'blog/wordpress-to-webflow-migration-checklist': 'Blog post: migration checklist'}
 # Sections taken off every page, kept only so the components page can show them
 ARCHIVE = {'archive/closing-banner': 'Removed from the site', 'archive/homepage': 'Removed from the site',
-           'archive/contact-form': 'Removed from the site', 'archive/service-headers': 'Removed from the site'}
+           'archive/contact-form': 'Removed from the site', 'archive/service-headers': 'Removed from the site',
+           'archive/nda-notes': 'Removed from the site'}
 NAMES = {**LIVE, **DRAFT, **ARCHIVE}
 POST = 'blog/wordpress-to-webflow-migration-checklist'
 VOID = {'img', 'br', 'meta', 'link', 'input', 'hr', 'source', 'base', 'col', 'embed', 'wbr'}
@@ -163,6 +164,13 @@ C = [
     S('Sanity CMS header', 'Headline beside a picture of content in Sanity Studio, the code that fetches it and the live site.', 'svc-hero', 'sanity-cms', has='assets/stack/sanity.png'),
     S('Figma to Webflow header', 'Headline beside a picture of a Figma design turning into code, then a live Webflow site.', 'svc-hero', 'figma-to-webflow', has='assets/stack/webflow.png'),
     S('CMS page header', 'Headline beside a small editor that updates the sample page as you type.', 'svc-hero', 'archive/service-headers', has='class="studio"', js=['live-edit']),
+    S('NDA note', 'Orange block above the projects: our best work is under NDA, with locked previews that unlock when you hover the email button.', 'svc-nda.svc-nda--orange', 'figma-to-astro', wrap='<section class="projects"><div class="container">{x}</div></section>'),
+    S('NDA note, lime', 'Earlier version: the same block in lime, replaced by orange.', 'svc-nda.svc-nda--lime-shots', 'archive/nda-notes', no='svc-nda--orange', wrap='<section class="projects"><div class="container">{x}</div></section>'),
+    S('NDA note, pale lime', 'Earlier version: a slim pale lime box with a lock icon and a Book a call button.', 'svc-nda', 'archive/nda-notes', no=r'^<\w+[^>]*svc-nda--', wrap='<section class="projects"><div class="container">{x}</div></section>'),
+    S('NDA note, dark', 'Earlier version: a dark green band with a lime button.', 'svc-nda.svc-nda--dark', 'archive/nda-notes', wrap='<section class="projects"><div class="container">{x}</div></section>'),
+    S('NDA note, locked previews', 'Earlier version: grey box with the text beside three blurred, locked website previews.', 'svc-nda.svc-nda--shots', 'archive/nda-notes', wrap='<section class="projects"><div class="container">{x}</div></section>'),
+    S('NDA note, stamp', 'Earlier version: solid lime with a large heading and a tilted UNDER NDA stamp.', 'svc-nda.svc-nda--lime', 'archive/nda-notes', no='lime-shots', wrap='<section class="projects"><div class="container">{x}</div></section>'),
+    S('NDA note, confidential file', 'Earlier version: the text beside a client list with blacked-out names and a Confidential label.', 'svc-nda.svc-nda--redact', 'archive/nda-notes', wrap='<section class="projects"><div class="container">{x}</div></section>'),
     S('Figma to Webflow table', 'What each part of a design file becomes on the site.', 'svc-map', 'figma-to-webflow'),
     S('Platform choice', 'Two cards that help visitors pick between platforms.', 'svc-pick', 'figma-to-astro'),
     S('Code and hosting', 'The path from GitHub to the live site, and the hosts to choose from.', 'svc-ship', 'figma-to-nextjs'),
@@ -264,7 +272,7 @@ for c in C:
     (used if c['live'] else unused).append(c)
 
 # Tell the person running this about sections nobody has listed yet
-covered |= {'mf-hero', 'mf-columns', 'skip-link', 'req', 'container', 'options-intro', 'integ'}
+covered |= {'mf-hero', 'mf-columns', 'skip-link', 'req', 'container', 'options-intro', 'integ', 'svc-nda-section'}
 for key, t in PAGES.items():
     for n in t.nodes:
         if n.top and key != 'style-guide' and n.cls and n.cls[0] not in covered and not set(n.cls) & covered and n.tag not in ('script', 'noscript', 'svg'):

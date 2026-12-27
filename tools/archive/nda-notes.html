@@ -1,0 +1,86 @@
+<!-- Not a page on the site. Other versions of the NDA note from the service
+     pages, kept for the components page (tools/build-components.py reads this file). -->
+<link rel="stylesheet" href="css/style-guide.css">
+<link rel="stylesheet" href="css/home-update.css">
+<link rel="stylesheet" href="css/figma-requirements.css">
+<link rel="stylesheet" href="css/service-page.css">
+<script src="js/roll.js" defer></script>
+<body>
+  <main>
+    <!-- Version 1: pale lime box with a lock icon -->
+    <aside class="svc-nda" aria-labelledby="nda-title">
+      <span class="svc-nda__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg></span>
+      <div class="svc-nda__text">
+        <h2 class="svc-nda__title" id="nda-title">Some of our best Astro work is under NDA</h2>
+        <p>Many of our Astro projects are for clients who can’t be named in public, so we don’t show them here. Reach out and we’ll walk you through them on a private call.</p>
+      </div>
+      <a class="btn btn--primary" data-roll href="book-a-call">Ask to see them
+                <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+    </aside>
+
+    <!-- Version 2: dark green band -->
+    <aside class="svc-nda svc-nda--dark u-grid-bg" aria-labelledby="nda-title-2">
+      <span class="svc-nda__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg></span>
+      <div class="svc-nda__text">
+        <h2 class="svc-nda__title" id="nda-title-2">Some of our best Astro work is under NDA</h2>
+        <p>Many of our Astro projects are for clients who can’t be named in public, so we don’t show them here. Reach out and we’ll walk you through them on a private call.</p>
+      </div>
+      <a class="btn btn--secondary" data-roll href="book-a-call">Ask to see them
+        <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+    </aside>
+
+    <!-- Version 3: text beside locked previews -->
+    <aside class="svc-nda svc-nda--shots" aria-labelledby="nda-title-3">
+      <div class="svc-nda__text">
+        <span class="badge badge--tint">Private work</span>
+        <h2 class="svc-nda__title" id="nda-title-3">Some of our best Astro work is under NDA</h2>
+        <p>Many of our Astro projects are for clients who can’t be named in public, so we don’t show them here. Reach out and we’ll walk you through them on a private call.</p>
+        <a class="btn btn--primary" data-roll href="book-a-call">Ask to see them
+        <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+      </div>
+      <div class="nda-shots" aria-hidden="true"><span class="nda-shot" aria-hidden="true"><span class="nda-shot__bar"><i></i><i></i><i></i></span><span class="nda-shot__body"><i></i><i></i><i></i><b></b></span><span class="nda-shot__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg></span></span><span class="nda-shot" aria-hidden="true"><span class="nda-shot__bar"><i></i><i></i><i></i></span><span class="nda-shot__body"><i></i><i></i><i></i><b></b></span><span class="nda-shot__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg></span></span><span class="nda-shot" aria-hidden="true"><span class="nda-shot__bar"><i></i><i></i><i></i></span><span class="nda-shot__body"><i></i><i></i><i></i><b></b></span><span class="nda-shot__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg></span></span></div>
+    </aside>
+
+    <!-- Version 4: solid lime with an UNDER NDA stamp -->
+    <aside class="svc-nda svc-nda--lime" aria-labelledby="nda-title-4">
+      <span class="nda-stamp" aria-hidden="true">Under NDA</span>
+      <h2 class="svc-nda__title" id="nda-title-4">Some of our best Astro work is under NDA</h2>
+      <p>Many of our Astro projects are for clients who can’t be named in public, so we don’t show them here. Reach out and we’ll walk you through them on a private call.</p>
+      <a class="btn btn--dark" data-roll href="book-a-call">Ask to see them
+        <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+    </aside>
+
+    <!-- Version 5: confidential file with redacted rows -->
+    <aside class="svc-nda svc-nda--redact" aria-labelledby="nda-title-5">
+      <div class="svc-nda__text">
+        <h2 class="svc-nda__title" id="nda-title-5">Some of our best Astro work is under NDA</h2>
+        <p>Many of our Astro projects are for clients who can’t be named in public, so we don’t show them here. Reach out and we’ll walk you through them on a private call.</p>
+        <a class="btn btn--primary" data-roll href="book-a-call">Ask to see them
+        <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+      </div>
+      <div class="nda-file" aria-hidden="true">
+        <p class="nda-file__head"><span>Client projects</span><span class="nda-file__tag">Confidential</span></p>
+        <ul>
+          <li><span class="nda-red" style="--w:62%"></span><span class="nda-row__tag">Astro</span></li>
+          <li><span class="nda-red" style="--w:48%"></span><span class="nda-row__tag">Astro + Sanity</span></li>
+          <li><span class="nda-red" style="--w:70%"></span><span class="nda-row__tag">Astro</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Version 6: lime with locked previews (replaced by orange) -->
+    <aside class="svc-nda svc-nda--lime svc-nda--lime-shots" aria-labelledby="nda-title">
+      <div class="svc-nda__text">
+        <h2 class="svc-nda__title" id="nda-title">Some of our best Astro work is under NDA</h2>
+        <p>Many of our Astro projects are for clients who can’t be named in public, so we don’t show them here. Reach out and we’ll walk you through them on a private call.</p>
+        <span class="nda-tip-wrap">
+          <a class="btn btn--dark" data-roll href="mailto:moshfequr@miniflow.agency?subject=Request%20to%20see%20your%20Astro%20NDA%20projects" aria-describedby="nda-tip">Ask to see them
+          <svg class="btn__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 1.2 12 6.5 1.5 11.8l2.6-5.3z" fill="currentColor"/></svg></a>
+          <span class="nda-tip" role="tooltip" id="nda-tip">Opens your email app so you can write to us</span>
+        </span>
+      </div>
+      <div class="nda-shots" aria-hidden="true"><span class="nda-shot" aria-hidden="true"><span class="nda-shot__bar"><i></i><i></i><i></i></span><span class="nda-shot__body"><i></i><i></i><i></i><b></b></span><span class="nda-shot__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg></span></span><span class="nda-shot" aria-hidden="true"><span class="nda-shot__bar"><i></i><i></i><i></i></span><span class="nda-shot__body"><i></i><i></i><i></i><b></b></span><span class="nda-shot__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg></span></span><span class="nda-shot" aria-hidden="true"><span class="nda-shot__bar"><i></i><i></i><i></i></span><span class="nda-shot__body"><i></i><i></i><i></i><b></b></span><span class="nda-shot__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg></span></span></div>
+    </aside>
+
+  </main>
+</body>

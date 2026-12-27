@@ -816,3 +816,183 @@
    Remove this rule and every data-changed attribute before going live. */
 [data-changed] { outline: 2px solid var(--color-orange); outline-offset: 4px; }
 section[data-changed] { outline-offset: -8px; }
+
+/* Projects under NDA: a note at the top of the projects section ------------- */
+.svc-nda {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-6) var(--space-7);
+  align-items: center;
+  margin-bottom: var(--space-10);
+  padding: var(--space-7) var(--space-8);
+  border: 1px solid var(--color-lime-dark);
+  border-radius: var(--radius-button);
+  background: var(--color-cream);
+}
+
+.svc-nda__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-button);
+  background: var(--color-secondary);
+  color: var(--color-dark-green);
+}
+
+.svc-nda__icon svg { width: 24px; height: 24px; }
+
+.svc-nda__title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-serif);
+  font-size: var(--text-body-4);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.svc-nda__text p { margin: 0; max-width: 62ch; color: var(--color-gray-700); font-size: var(--text-body-2); line-height: 1.6; }
+
+.svc-nda .btn { white-space: nowrap; }
+
+/* Sanity page: the note sits on its own below the header */
+.svc-nda-section { padding: 0 var(--section-inline) var(--section-block); }
+.svc-nda-section .svc-nda { margin-bottom: 0; }
+
+@media (max-width: 767px) {
+  .svc-nda { grid-template-columns: minmax(0, 1fr); padding: var(--space-7); }
+  .svc-nda .btn { justify-self: start; }
+}
+
+/* NDA note: other versions, now kept on the components page (tools/archive/nda-notes.html) */
+
+/* Version 2: dark green with the grid */
+.svc-nda--dark { border-color: var(--color-dark-green); background-color: var(--color-dark-green); color: var(--color-white); }
+.svc-nda--dark .svc-nda__icon { background: var(--color-secondary); }
+.svc-nda--dark .svc-nda__title { color: var(--color-white); font-size: var(--text-h5); }
+.svc-nda--dark .svc-nda__text p { color: var(--color-mint); }
+
+/* Version 3: text beside locked project previews */
+.svc-nda--shots { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-9); padding: var(--space-9); background: var(--color-light); border-color: var(--color-surface-gray); }
+.svc-nda--shots .svc-nda__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.svc-nda--shots .svc-nda__title { font-size: var(--text-h5); }
+.nda-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.nda-shot { position: relative; overflow: hidden; border: 1px solid var(--color-surface-gray); border-radius: var(--radius-button); background: var(--color-white); }
+.nda-shot:nth-child(2) { transform: translateY(-14px); }
+.nda-shot__bar { display: flex; gap: 4px; padding: 8px; border-bottom: 1px solid var(--color-surface-gray); }
+.nda-shot__bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-surface-gray); }
+.nda-shot__body { display: grid; gap: 8px; padding: 14px 12px 18px; filter: blur(3px); }
+.nda-shot__body i { height: 8px; border-radius: 4px; background: var(--color-gray-300); }
+.nda-shot__body i:nth-child(1) { width: 80%; height: 12px; background: var(--color-ink); }
+.nda-shot__body i:nth-child(2) { width: 95%; }
+.nda-shot__body i:nth-child(3) { width: 60%; }
+.nda-shot__body b { height: 70px; margin-top: 6px; border-radius: 6px; background: linear-gradient(135deg, var(--color-mint), var(--color-accent-green)); }
+.nda-shot__lock { position: absolute; inset: 50% auto auto 50%; display: grid; place-items: center; width: 40px; height: 40px; translate: -50% -30%; border-radius: 50%; background: var(--color-dark-green); color: var(--color-secondary); box-shadow: 0 0 0 6px rgb(255 255 255 / 70%); }
+.nda-shot__lock svg { width: 20px; height: 20px; }
+
+/* Version 4: solid lime with a stamp */
+.svc-nda--lime { position: relative; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--space-4); padding: var(--space-10) var(--space-9); border-color: var(--color-secondary); background: var(--color-secondary); overflow: hidden; }
+.svc-nda--lime .svc-nda__title { max-width: 18ch; font-size: var(--text-h3); line-height: 1.1; letter-spacing: -0.03em; }
+.svc-nda--lime p { margin: 0 0 var(--space-3); max-width: 58ch; color: var(--color-dark-green); font-size: var(--text-body-3); line-height: 1.6; }
+.nda-stamp { position: absolute; top: 50%; right: 8%; padding: 10px 22px; translate: 0 -50%; rotate: -10deg; border: 4px solid var(--color-primary-strong); border-radius: 10px; color: var(--color-primary-strong); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 40px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+
+/* Version 5: a confidential file with redacted rows */
+.svc-nda--redact { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-9); padding: var(--space-9); border-color: var(--color-surface-gray); background: var(--color-white); }
+.svc-nda--redact .svc-nda__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.svc-nda--redact .svc-nda__title { font-size: var(--text-h5); }
+.nda-file { padding: var(--space-6); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-button); background: repeating-linear-gradient(-45deg, var(--color-cream) 0 12px, var(--color-white) 12px 24px); }
+.nda-file__head { display: flex; justify-content: space-between; align-items: center; margin: 0 0 var(--space-4); font-weight: 600; font-size: var(--text-body-2); }
+.nda-file__tag { padding: 2px 10px; border-radius: var(--radius-pill); background: var(--color-orange); color: var(--color-white); font-size: var(--text-body-1); letter-spacing: 0.04em; text-transform: uppercase; }
+.nda-file ul { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.nda-file li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); border: 1px solid var(--color-surface-gray); border-radius: var(--radius-button); background: var(--color-white); }
+.nda-red { width: var(--w); height: 14px; border-radius: 2px; background: var(--color-ink); }
+.nda-row__tag { flex-shrink: 0; color: var(--color-primary-strong); font-size: var(--text-body-1); font-weight: 600; }
+
+
+@media (max-width: 991px) {
+  .svc-nda--shots, .svc-nda--redact { grid-template-columns: minmax(0, 1fr); padding: var(--space-7); }
+  .nda-stamp { position: static; translate: none; margin-bottom: var(--space-3); font-size: 24px; }
+  .svc-nda--lime { padding: var(--space-8) var(--space-7); }
+}
+
+/* Version 6: version 4's lime block and text, with version 3's previews */
+.svc-nda--lime-shots { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-items: stretch; align-items: center; gap: var(--space-9); }
+.svc-nda--lime-shots .svc-nda__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.svc-nda--lime-shots .nda-shot { border-color: var(--color-lime-dark); }
+
+@media (max-width: 991px) {
+  .svc-nda--lime-shots { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Version 6: tooltip on the email button */
+.nda-tip-wrap { position: relative; display: inline-flex; }
+.nda-tip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: 240px;
+  padding: 8px 12px;
+  translate: -50% 4px;
+  border-radius: var(--radius-button);
+  background: var(--color-dark-green);
+  color: var(--color-white);
+  font-size: var(--text-body-1);
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) ease, translate var(--duration-fast) ease, visibility var(--duration-fast);
+}
+.nda-tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  border: 6px solid transparent;
+  border-top-color: var(--color-dark-green);
+}
+.nda-tip-wrap:hover .nda-tip,
+.nda-tip-wrap:focus-within .nda-tip { opacity: 1; visibility: visible; translate: -50% 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nda-tip { transition: none; }
+}
+
+/* NDA note: hovering or focusing "Ask to see them" unlocks the previews.
+   Each lock's shackle lifts and swings open, the lock turns lime, the blur
+   eases off and the cards rise, one after another. */
+.svc-nda--lime-shots .nda-shot { transition: translate 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
+.svc-nda--lime-shots .nda-shot__body { transition: filter 0.4s var(--ease-out); }
+.svc-nda--lime-shots .nda-shot__lock { transition: background-color 0.3s ease, color 0.3s ease, scale 0.3s var(--ease-out); }
+.svc-nda--lime-shots .nda-shot__lock svg { overflow: visible; }
+.svc-nda--lime-shots .nda-shot__lock path { transform-box: fill-box; transform-origin: 100% 100%; transition: transform 0.35s var(--ease-out); }
+.svc-nda--lime-shots .nda-shot:nth-child(2),
+.svc-nda--lime-shots .nda-shot:nth-child(2) * { transition-delay: 0.08s; }
+.svc-nda--lime-shots .nda-shot:nth-child(3),
+.svc-nda--lime-shots .nda-shot:nth-child(3) * { transition-delay: 0.16s; }
+
+.svc-nda--lime-shots:has(.nda-tip-wrap a:is(:hover, :focus-visible)) .nda-shot { translate: 0 -8px; box-shadow: 0 16px 30px -18px rgb(1 39 13 / 45%); }
+.svc-nda--lime-shots:has(.nda-tip-wrap a:is(:hover, :focus-visible)) .nda-shot__body { filter: blur(1px); }
+.svc-nda--lime-shots:has(.nda-tip-wrap a:is(:hover, :focus-visible)) .nda-shot__lock { background: var(--color-secondary); color: var(--color-dark-green); scale: 1.08; }
+.svc-nda--lime-shots:has(.nda-tip-wrap a:is(:hover, :focus-visible)) .nda-shot__lock path { transform: translateY(-3px) rotate(28deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-nda--lime-shots .nda-shot,
+  .svc-nda--lime-shots .nda-shot__body,
+  .svc-nda--lime-shots .nda-shot__lock,
+  .svc-nda--lime-shots .nda-shot__lock path { transition: none; }
+  .svc-nda--lime-shots:has(.nda-tip-wrap a:is(:hover, :focus-visible)) .nda-shot { translate: none; }
+  .svc-nda--lime-shots:has(.nda-tip-wrap a:is(:hover, :focus-visible)) .nda-shot__lock { scale: 1; }
+}
+
+/* NDA note, orange: the version used on the service pages */
+.svc-nda--orange { border-color: var(--color-orange); background: var(--color-orange); }
+.svc-nda--orange .svc-nda__title,
+.svc-nda--orange p { color: var(--color-ink); }
+.svc-nda--lime-shots.svc-nda--orange .nda-shot { border-color: rgb(19 14 13 / 15%); }
+.svc-nda--orange .nda-shot__body b { background: linear-gradient(135deg, #FFD9CF, #F59A84); }
+.svc-nda--orange:has(.nda-tip-wrap a:is(:hover, :focus-visible)) .nda-shot__lock { background: var(--color-white); }

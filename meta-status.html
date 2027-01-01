@@ -47,15 +47,15 @@
     <div class="ix-wrap">
       <ul class="ix-stats" role="list">
         <li><strong>232</strong> Pages</li>
-        <li><strong>23</strong> Indexable</li>
-        <li><strong>5</strong> Need a look</li>
+        <li><strong>19</strong> Indexable</li>
+        <li><strong>2</strong> Need a look</li>
       </ul>
 
       <div class="ix-filter" role="group" aria-label="Show pages">
         <button type="button" data-filter="all" aria-pressed="true">All <span>232</span></button>
-        <button type="button" data-filter="index" aria-pressed="false">Indexable <span>23</span></button>
-        <button type="button" data-filter="noindex" aria-pressed="false">Noindex <span>209</span></button>
-        <button type="button" data-filter="look" aria-pressed="false">Need a look <span>5</span></button>
+        <button type="button" data-filter="index" aria-pressed="false">Indexable <span>19</span></button>
+        <button type="button" data-filter="noindex" aria-pressed="false">Noindex <span>213</span></button>
+        <button type="button" data-filter="look" aria-pressed="false">Need a look <span>2</span></button>
       </div>
       <p class="u-sr" aria-live="polite" id="ix-count"></p>
 
@@ -71,16 +71,6 @@
           </thead>
           <tbody>
           <tr data-state="index" data-look>
-            <th scope="row"><a class="ix-page" href="cookie-policy">/cookie-policy</a><span class="ix-tag ix-tag--yes">Indexable</span><ul class="ix-notes" role="list"><li>Title is short (24 characters). Aim for 30 to 60.</li></ul></th>
-            <td><span class="mx-text">Cookie policy | Miniflow</span><span class="mx-count ix-warn">24 characters</span></td>
-            <td><span class="mx-text">Which cookies and similar technologies the Miniflow website uses, why we use them and how you can control them.</span><span class="mx-count ix-yes">111 characters</span></td>
-          </tr>
-          <tr data-state="index" data-look>
-            <th scope="row"><a class="ix-page" href="privacy-policy">/privacy-policy</a><span class="ix-tag ix-tag--yes">Indexable</span><ul class="ix-notes" role="list"><li>Title is short (25 characters). Aim for 30 to 60.</li></ul></th>
-            <td><span class="mx-text">Privacy policy | Miniflow</span><span class="mx-count ix-warn">25 characters</span></td>
-            <td><span class="mx-text">How Miniflow collects, uses and protects personal information when you visit miniflow.agency, contact us or book a call.</span><span class="mx-count ix-yes">120 characters</span></td>
-          </tr>
-          <tr data-state="index" data-look>
             <th scope="row"><a class="ix-page" href="saas-page-types">/saas-page-types</a><span class="ix-tag ix-tag--yes">Indexable</span><ul class="ix-notes" role="list"><li>Title is 61 characters: Google may cut it off after about 60.</li></ul></th>
             <td><span class="mx-text">SaaS page types: examples for every marketing page | Miniflow</span><span class="mx-count ix-warn">61 characters</span></td>
             <td><span class="mx-text">Every page a SaaS marketing website can have, from homepage and pricing to changelog and trust centre, with two real examples for each.</span><span class="mx-count ix-yes">135 characters</span></td>
@@ -90,20 +80,10 @@
             <td><span class="mx-text">Sitemap | Miniflow</span><span class="mx-count ix-warn">18 characters</span></td>
             <td><span class="mx-text">Every page on the Miniflow website in one place: services, projects, reviews, resources and legal pages.</span><span class="mx-count ix-yes">104 characters</span></td>
           </tr>
-          <tr data-state="index" data-look>
-            <th scope="row"><a class="ix-page" href="terms-of-use">/terms-of-use</a><span class="ix-tag ix-tag--yes">Indexable</span><ul class="ix-notes" role="list"><li>Title is short (23 characters). Aim for 30 to 60.</li></ul></th>
-            <td><span class="mx-text">Terms of use | Miniflow</span><span class="mx-count ix-warn">23 characters</span></td>
-            <td><span class="mx-text">The terms that apply when you use the Miniflow website, miniflow.agency, including our content, checklists and resources.</span><span class="mx-count ix-yes">121 characters</span></td>
-          </tr>
           <tr data-state="index">
             <th scope="row"><a class="ix-page" href="./">/</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
             <td><span class="mx-text">Miniflow | Web design &amp; development for agencies &amp; marketers</span><span class="mx-count ix-yes">60 characters</span></td>
             <td><span class="mx-text">Miniflow designs and builds fast, accessible, SEO-ready websites on Webflow, Astro and Next.js that turn visitors into leads, for agency and marketing teams.</span><span class="mx-count ix-yes">157 characters</span></td>
-          </tr>
-          <tr data-state="index">
-            <th scope="row"><a class="ix-page" href="accessibility-statement">/accessibility-statement</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
-            <td><span class="mx-text">Accessibility statement | Miniflow</span><span class="mx-count ix-yes">34 characters</span></td>
-            <td><span class="mx-text">Miniflow’s commitment to an accessible website: the standard we aim for, what we do, known limitations and how to report a problem.</span><span class="mx-count ix-yes">131 characters</span></td>
           </tr>
           <tr data-state="index">
             <th scope="row"><a class="ix-page" href="accessible-components">/accessible-components</a><span class="ix-tag ix-tag--yes">Indexable</span></th>
@@ -194,6 +174,11 @@
             <th scope="row"><a class="ix-page" href="about">/about</a><span class="ix-tag ix-tag--no">Noindex</span></th>
             <td><span class="mx-text">About Miniflow: website development for marketing teams and agencies</span><span class="mx-count ix-warn">68 characters</span></td>
             <td><span class="mx-text">Miniflow is a website development team building fast, CMS-ready Webflow, Astro and Next.js websites for marketing teams and design agencies.</span><span class="mx-count ix-yes">140 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="accessibility-statement">/accessibility-statement</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Accessibility statement | Miniflow</span><span class="mx-count ix-yes">34 characters</span></td>
+            <td><span class="mx-text">Miniflow’s commitment to an accessible website: the standard we aim for, what we do, known limitations and how to report a problem.</span><span class="mx-count ix-yes">131 characters</span></td>
           </tr>
           <tr data-state="noindex">
             <th scope="row"><a class="ix-page" href="accessible-web-development">/accessible-web-development</a><span class="ix-tag ix-tag--no">Noindex</span></th>
@@ -301,6 +286,11 @@
             <td><span class="mx-text">Miniflow builds conversion-focused websites in Webflow, Astro and Next.js: a clear message, one next step on every page, fast loading and tracking from launch.</span><span class="mx-count ix-yes">159 characters</span></td>
           </tr>
           <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="cookie-policy">/cookie-policy</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Cookie policy | Miniflow</span><span class="mx-count ix-warn">24 characters</span></td>
+            <td><span class="mx-text">Which cookies and similar technologies the Miniflow website uses, why we use them and how you can control them.</span><span class="mx-count ix-yes">111 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
             <th scope="row"><a class="ix-page" href="csb-study-abroad-case-study">/csb-study-abroad-case-study</a><span class="ix-tag ix-tag--no">Noindex</span></th>
             <td><span class="mx-text">CSB Study Abroad: Webflow website case study | Miniflow</span><span class="mx-count ix-yes">55 characters</span></td>
             <td><span class="mx-text">How Miniflow built the CSB Study Abroad website in Webflow: six destination guides, a scholarship assessment form and CMS pages the team runs themselves.</span><span class="mx-count ix-yes">153 characters</span></td>
@@ -374,6 +364,11 @@
             <th scope="row"><a class="ix-page" href="pricing-v2">/pricing-v2</a><span class="ix-tag ix-tag--no">Noindex</span></th>
             <td><span class="mx-text">Pricing: one-time projects and monthly retainers | Miniflow</span><span class="mx-count ix-yes">59 characters</span></td>
             <td><span class="mx-text">Miniflow pricing: a fixed quote for a one-time website project, or a monthly retainer for new pages and updates. Book a call to get your price.</span><span class="mx-count ix-yes">143 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="privacy-policy">/privacy-policy</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Privacy policy | Miniflow</span><span class="mx-count ix-warn">25 characters</span></td>
+            <td><span class="mx-text">How Miniflow collects, uses and protects personal information when you visit miniflow.agency, contact us or book a call.</span><span class="mx-count ix-yes">120 characters</span></td>
           </tr>
           <tr data-state="noindex">
             <th scope="row"><a class="ix-page" href="projects-v2">/projects-v2</a><span class="ix-tag ix-tag--no">Noindex</span></th>
@@ -1209,6 +1204,11 @@
             <th scope="row"><a class="ix-page" href="style-guide">/style-guide</a><span class="ix-tag ix-tag--no">Noindex</span></th>
             <td><span class="mx-text">Style Guide | Miniflow</span><span class="mx-count ix-warn">22 characters</span></td>
             <td><span class="mx-text">Miniflow design system: colours, typography, spacing, components and assets.</span><span class="mx-count ix-yes">76 characters</span></td>
+          </tr>
+          <tr data-state="noindex">
+            <th scope="row"><a class="ix-page" href="terms-of-use">/terms-of-use</a><span class="ix-tag ix-tag--no">Noindex</span></th>
+            <td><span class="mx-text">Terms of use | Miniflow</span><span class="mx-count ix-warn">23 characters</span></td>
+            <td><span class="mx-text">The terms that apply when you use the Miniflow website, miniflow.agency, including our content, checklists and resources.</span><span class="mx-count ix-yes">121 characters</span></td>
           </tr>
           <tr data-state="noindex">
             <th scope="row"><a class="ix-page" href="web-design">/web-design</a><span class="ix-tag ix-tag--no">Noindex</span></th>

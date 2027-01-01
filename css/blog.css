@@ -472,6 +472,9 @@
 }
 
 .team-card__photo svg { width: 70%; height: 70%; }
+/* Pixel squares in the top-left corner, like the brand cover images */
+.team-card__photo { position: relative; }
+.team-card__photo .team-card__deco { position: absolute; top: 0; left: 0; z-index: 1; width: 30%; height: auto; pointer-events: none; shape-rendering: crispEdges; }
 .team-card__photo img { width: 100%; height: 100%; object-fit: cover; }
 
 .team-card__name {
@@ -652,3 +655,7 @@
    card and the description takes the spare height, so the link sits at the bottom */
 .post-card__body { flex: 1; grid-template-rows: auto auto 1fr auto; }
 .post-card__more { justify-self: start; }
+/* A different corner on each card, mirrored so the big square sits in the corner */
+.team-card:nth-child(4n+2) .team-card__deco { left: auto; right: 0; transform: scaleX(-1); width: 26%; }
+.team-card:nth-child(4n+3) .team-card__deco { top: auto; bottom: 0; transform: scaleY(-1); width: 34%; }
+.team-card:nth-child(4n+4) .team-card__deco { top: auto; left: auto; right: 0; bottom: 0; transform: scale(-1); width: 28%; }

@@ -2,9 +2,11 @@
      (tools/build-components.py reads this file). -->
 <link rel="stylesheet" href="css/style-guide.css">
 <link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/video-review.css">
 <script src="js/roll.js" defer></script>
 <script src="js/defer-images.js" defer></script>
 <script src="js/hero-vslide.js" defer></script>
+<script src="js/video-review.js" defer></script>
 <body>
   <main>
     <!-- Projects, placeholders only: the homepage project grid as it looks
@@ -251,6 +253,42 @@
             <li>A short call to agree scope and timeline</li>
             <li>You get a fixed quote, then we start building</li>
           </ol>
+
+    <!-- Featured review, video version (removed from the homepage, kept here) ============================ -->
+    <!-- Stand-in video to test the player (a Webflow tutorial, not Spencer's review):
+         swap in his video before this goes live -->
+    <div class="spotlight spotlight--video">
+      <div class="container">
+        <p class="demo-label">Version 2: with a video</p>
+        <figure class="spotlight__card spotlight__card--video">
+          <div class="spotlight__main">
+            <blockquote class="spotlight__quote">
+              <p>“Working with Miniflow was seamless. They delivered pixel-perfect Figma to Webflow builds with strong SEO and accessibility focus, ensuring high performance, better rankings, and an inclusive user&nbsp;experience.”</p>
+            </blockquote>
+            <figcaption class="spotlight__person">
+              <img class="spotlight__avatar" src="assets/reviews/spencer-lanoue.png" alt="" width="56" height="56">
+              <span class="spotlight__meta">
+                <span class="spotlight__name">Spencer Lanoue</span>
+                <span class="spotlight__role">Head of Growth at Bricks</span>
+              </span>
+            </figcaption>
+          </div>
+          <div class="spotlight__client spotlight__media">
+            <div class="vreview" data-youtube="https://www.youtube.com/watch?v=NU_C0S4jUYY" data-title="Video review from Spencer Lanoue, Head of Growth at Bricks">
+              <button class="vreview__play" type="button">
+                <span class="vreview__poster" aria-hidden="true">
+                  <span class="vreview__quote-mark">“</span>
+                  <span class="vreview__caption">Spencer Lanoue<br><small>Head of Growth at Bricks</small></span>
+                </span>
+                <span class="vreview__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                <span class="vreview__time" aria-hidden="true">5:12</span>
+                <span class="u-sr">Play the video review from Spencer Lanoue</span>
+              </button>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </div>
 
     <!-- Integrations ======================================================= -->
     <section class="integrations integrations--brand" aria-labelledby="integrations-title">

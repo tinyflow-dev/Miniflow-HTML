@@ -1,25 +1,51 @@
-/* Miniflow: filter buttons on index-status.html (All, Indexable, Noindex, Need a look) */
+/* Miniflow: filter buttons and search on index-status.html and meta-status.html */
 (function () {
   var buttons = [].slice.call(document.querySelectorAll('.ix-filter [data-filter]'));
   var rows = [].slice.call(document.querySelectorAll('.ix-table tbody tr'));
   var orphans = document.querySelector('.ix-orphans');
   var count = document.getElementById('ix-count');
+  var search = document.getElementById('ix-search');
+  var empty = document.getElementById('ix-empty');
+  var filter = 'all', timer;
+  var norm = function (t) { return t.toLowerCase().replace(/\s+/g, ' ').trim(); };
+  /* search the visible text of each row (the hidden “Search Google for …” text is left out) */
+  var texts = rows.map(function (r) {
+    var c = r.cloneNode(true);
+    [].slice.call(c.querySelectorAll('.u-sr, .ix-google')).forEach(function (n) { n.remove(); });
+    return norm(c.textContent);
+  });
 
-  function show(filter) {
+  function show() {
+    var words = search ? norm(search.value).split(' ').filter(Boolean) : [];
     var shown = 0;
-    rows.forEach(function (r) {
+    rows.forEach(function (r, i) {
       var ok = filter === 'all' || (filter === 'look' ? r.hasAttribute('data-look') : r.dataset.state === filter);
+      if (ok) ok = words.every(function (w) { return texts[i].indexOf(w) > -1; });
       r.hidden = !ok;
       if (ok) shown++;
     });
-    if (orphans) orphans.hidden = !(filter === 'all' || filter === 'look');
+    if (orphans) orphans.hidden = words.length > 0 || !(filter === 'all' || filter === 'look');
+    if (empty) empty.hidden = shown > 0;
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === filter)); });
-    count.textContent = 'Showing ' + shown + (shown === 1 ? ' page' : ' pages');
+    count.textContent = 'Showing ' + shown + (shown === 1 ? ' page' : ' pages') +
+      (words.length ? ' for “' + search.value.trim() + '”' : '');
   }
 
   buttons.forEach(function (b) {
-    b.addEventListener('click', function () { show(b.dataset.filter); });
+    b.addEventListener('click', function () { filter = b.dataset.filter; show(); });
   });
+  if (search) {
+    /* wait for a short pause in typing so the count isn't read out on every key */
+    search.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(show, 250); });
+    search.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && search.value) { e.preventDefault(); search.value = ''; show(); }
+    });
+    /* press / anywhere to jump to the search box */
+    document.addEventListener('keydown', function (e) {
+      var t = e.target.tagName;
+      if (e.key === '/' && t !== 'INPUT' && t !== 'TEXTAREA' && !e.target.isContentEditable) { e.preventDefault(); search.focus(); }
+    });
+  }
 })();
 
 /* Copy buttons under each meta title and description on meta-status.html */

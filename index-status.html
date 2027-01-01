@@ -30,8 +30,8 @@
   <link rel="preload" href="/fonts/P22MackinacPro-500.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="css/style-guide.css">
-  <link rel="stylesheet" href="css/index-status.css?v=3">
-  <script src="js/index-status.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/index-status.css?v=4">
+  <script src="js/index-status.js?v=3" defer></script>
 </head>
 <!-- Made by tools/build-index-status.py. Don't edit by hand: run the script again instead. -->
 <body>
@@ -51,17 +51,25 @@
         <li><strong>0</strong> Need a look</li>
       </ul>
 
+      <div class="ix-tools">
       <div class="ix-filter" role="group" aria-label="Show pages">
         <button type="button" data-filter="all" aria-pressed="true">All <span>232</span></button>
         <button type="button" data-filter="index" aria-pressed="false">Indexable <span>19</span></button>
         <button type="button" data-filter="noindex" aria-pressed="false">Noindex <span>213</span></button>
         <button type="button" data-filter="look" aria-pressed="false">Need a look <span>0</span></button>
       </div>
+      <div class="ix-search" role="search">
+        <label for="ix-search">Search pages</label>
+        <input type="search" id="ix-search" placeholder="Title, path or robots tag" autocomplete="off" spellcheck="false" aria-describedby="ix-search-hint">
+        <span class="u-sr" id="ix-search-hint">Results update as you type. Press Escape to clear.</span>
+      </div>
+      </div>
       <p class="u-sr" aria-live="polite" id="ix-count"></p>
+      <p class="ix-empty" id="ix-empty" hidden>No pages match your search.</p>
 
       <div class="ix-table" role="region" aria-labelledby="ix-caption" tabindex="0">
         <table>
-          <caption id="ix-caption">Every page in the project, checked on 1 January 2027</caption>
+          <caption id="ix-caption">Every page in the project, checked on 2 January 2027</caption>
           <thead>
             <tr>
               <th scope="col">Page</th>

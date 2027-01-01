@@ -227,4 +227,114 @@
     w.classList.add("is-ready");
     set(false);
   });
+  /* Customer stories slider: a row you can scroll, swipe or page with the arrows.
+     It moves one card every 5 seconds; hover, focus or touch stop it, the button
+     pauses it for good, and reduced motion starts it paused (WCAG 2.2.2). */
+  $$("[data-ac-stories]").forEach(function (w) {
+    var track = $(".ac-stories__track", w), cards = $$(".ac-story", w);
+    var prev = $("[data-ac-stories-prev]", w), next = $("[data-ac-stories-next]", w);
+    var status = $(".ac-stories__status", w), announce = false, t = null;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var toggle = $("[data-ac-stories-pause]", w), timer = null, userPaused = reduce.matches;
+    function step() {
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return cards[0].getBoundingClientRect().width + gap;
+    }
+    function visible() {
+      var r = track.getBoundingClientRect(), first = -1, last = -1;
+      cards.forEach(function (c, k) {
+        var b = c.getBoundingClientRect();
+        if (b.left >= r.left - 2 && b.right <= r.right + 2) { if (first < 0) first = k; last = k; }
+      });
+      if (first < 0) { first = last = Math.round(track.scrollLeft / step()); }
+      return [first, last];
+    }
+    function set(btn, off) {
+      /* aria-disabled, not disabled, so a focused button keeps focus at the end */
+      btn.setAttribute("aria-disabled", String(off));
+    }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      set(prev, track.scrollLeft <= 2);
+      set(next, track.scrollLeft >= max);
+      if (announce) {
+        var v = visible(), n = cards.length;
+        status.textContent = v[0] === v[1] ? "Story " + (v[0] + 1) + " of " + n
+          : "Stories " + (v[0] + 1) + " to " + (v[1] + 1) + " of " + n;
+        announce = false;
+      }
+    }
+    function go(dir, btn) {
+      if (btn.getAttribute("aria-disabled") === "true") return;
+      var v = visible(), per = Math.max(1, v[1] - v[0] + 1);
+      announce = true;
+      track.scrollBy({ left: dir * per * step(), behavior: reduce.matches ? "auto" : "smooth" });
+      if (reduce.matches) update();
+    }
+    prev.addEventListener("click", function () { go(-1, prev); });
+    next.addEventListener("click", function () { go(1, next); });
+    track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(update, 80); }, { passive: true });
+    /* a card reached with Tab slides fully into view */
+    track.addEventListener("focusin", function (e) {
+      var c = e.target.closest(".ac-story");
+      if (c) c.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce.matches ? "auto" : "smooth" });
+    });
+    function max() { return track.scrollWidth - track.clientWidth - 2; }
+    function advance() {
+      if (track.scrollLeft >= max()) track.scrollTo({ left: 0, behavior: "smooth" });
+      else track.scrollBy({ left: step(), behavior: "smooth" });
+    }
+    function play() {
+      if (timer || userPaused || document.hidden) return;
+      status.setAttribute("aria-live", "off");
+      timer = setInterval(advance, 5000);
+    }
+    function stop() { clearInterval(timer); timer = null; status.setAttribute("aria-live", "polite"); }
+    function label() {
+      toggle.setAttribute("aria-label", userPaused ? "Play slides" : "Pause slides");
+      $(".ac-stories__pause-text", toggle).textContent = userPaused ? "Play" : "Pause";
+      toggle.classList.toggle("is-paused", userPaused);
+    }
+    toggle.addEventListener("click", function () { userPaused = !userPaused; label(); userPaused ? stop() : play(); });
+    w.addEventListener("mouseenter", stop);
+    w.addEventListener("mouseleave", play);
+    w.addEventListener("focusin", stop);
+    w.addEventListener("focusout", function (e) { if (!w.contains(e.relatedTarget)) play(); });
+    track.addEventListener("touchstart", stop, { passive: true });
+    track.addEventListener("touchend", function () { setTimeout(play, 3000); }, { passive: true });
+    document.addEventListener("visibilitychange", function () { document.hidden ? stop() : play(); });
+    reduce.addEventListener("change", function () { if (reduce.matches) { userPaused = true; label(); stop(); } });
+    /* drag with the mouse (touch screens already swipe natively) */
+    var down = null, moved = false;
+    track.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = { x: e.clientX, left: track.scrollLeft }; moved = false;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - down.x;
+      if (!moved && Math.abs(dx) > 5) { moved = true; stop(); track.classList.add("is-dragging"); }
+      if (moved) { e.preventDefault(); track.scrollLeft = down.left - dx; }
+    });
+    window.addEventListener("pointerup", function () {
+      if (!down) return;
+      down = null;
+      if (!moved) return;
+      var start = track.scrollLeft;
+      track.classList.remove("is-dragging");
+      /* snap to the nearest card from where it was let go */
+      var k = Math.round(start / step());
+      track.scrollLeft = start;
+      track.scrollTo({ left: k * step(), behavior: reduce.matches ? "auto" : "smooth" });
+    });
+    /* a drag is not a click: don't open the card that was dragged */
+    track.addEventListener("click", function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
+    track.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    label();
+    play();
+    window.addEventListener("resize", update);
+    update();
+  });
 })();

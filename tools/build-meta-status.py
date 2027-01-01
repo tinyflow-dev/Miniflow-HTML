@@ -138,8 +138,8 @@ head = re.sub(r'(<meta name="description" content=")[^"]*', r'\1The meta title a
 if 'name="robots"' not in head:
     head = head.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n  <meta name="viewport"', 1)
 
-page = head + f'''  <link rel="stylesheet" href="css/index-status.css?v=3">
-  <script src="js/index-status.js?v=2" defer></script>
+page = head + f'''  <link rel="stylesheet" href="css/index-status.css?v=4">
+  <script src="js/index-status.js?v=3" defer></script>
 </head>
 <!-- Made by tools/build-meta-status.py. Don't edit by hand: run the script again instead. -->
 <body>
@@ -159,13 +159,21 @@ page = head + f'''  <link rel="stylesheet" href="css/index-status.css?v=3">
         <li><strong>{n_look}</strong> Need a look</li>
       </ul>
 
+      <div class="ix-tools">
       <div class="ix-filter" role="group" aria-label="Show pages">
         <button type="button" data-filter="all" aria-pressed="true">All <span>{len(pages)}</span></button>
         <button type="button" data-filter="index" aria-pressed="false">Indexable <span>{n_index}</span></button>
         <button type="button" data-filter="noindex" aria-pressed="false">Noindex <span>{n_no}</span></button>
         <button type="button" data-filter="look" aria-pressed="false">Need a look <span>{n_look}</span></button>
       </div>
+      <div class="ix-search" role="search">
+        <label for="ix-search">Search pages</label>
+        <input type="search" id="ix-search" placeholder="Title, path, meta title or description" autocomplete="off" spellcheck="false" aria-describedby="ix-search-hint">
+        <span class="u-sr" id="ix-search-hint">Results update as you type. Press Escape to clear.</span>
+      </div>
+      </div>
       <p class="u-sr" aria-live="polite" id="ix-count"></p>
+      <p class="ix-empty" id="ix-empty" hidden>No pages match your search.</p>
 
       <div class="ix-table" role="region" aria-labelledby="ix-caption" tabindex="0">
         <table class="mx-table">

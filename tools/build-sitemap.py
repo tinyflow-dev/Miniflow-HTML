@@ -52,7 +52,7 @@ PAGES = [
     ]),
 ]
 
-TITLE = 'Sitemap | Miniflow'
+TITLE = 'Sitemap: every page on the Miniflow website | Miniflow'
 DESC = 'Every page on the Miniflow website in one place: services, projects, reviews, resources and legal pages.'
 ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
 
@@ -128,6 +128,8 @@ s = read('accessibility-statement.html')
 old_title = re.search(r'<title>([^<]*)</title>', s).group(1)
 old_desc = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
 s = s.replace(old_title, TITLE).replace(old_desc, DESC)
+# the legal shell is noindex; the sitemap page is listed in sitemap.xml, so keep it indexable
+s = re.sub(r'\n\s*<meta name="robots"[^>]*>', '', s, count=1)
 s = s.replace(BASE + '/accessibility-statement', BASE + '/sitemap')
 # social share image, made for this page
 s = re.sub(r'https://miniflow\.agency/assets/og-[a-z0-9-]+\.jpg\?v=\d+', 'https://miniflow.agency/assets/og-sitemap.jpg?v=1', s)

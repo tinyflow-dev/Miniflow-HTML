@@ -21,7 +21,7 @@ OUT = os.path.join(ROOT, 'saas-page-types.html')
 ICONS = 'assets/saas-icons'
 e = html.escape
 
-TITLE = 'SaaS page types: examples for every marketing page | Miniflow'
+TITLE = 'SaaS page types: examples of every page | Miniflow'
 DESC = ('Every page a SaaS marketing website can have, from homepage and pricing '
         'to changelog and trust centre, with two real examples for each.')
 

@@ -56,7 +56,13 @@ def examples(t):
 
 def head(shell, t, d, url, group):
     top = shell[:shell.index('<main id="main"')]
-    title = f'{d["heading"]}: what to include, with examples | Miniflow'
+    h = d['heading']
+    for title in (f'{h}: what to include, with examples | Miniflow',
+                  f'{h}: what to include and examples | Miniflow',
+                  f'{h}: what to include | Miniflow',
+                  f'{h} | Miniflow'):
+        if len(title) < 60:
+            break
     ex = examples(t)
     desc = t['text']
     if ex:

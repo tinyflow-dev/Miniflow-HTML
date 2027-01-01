@@ -1,0 +1,60 @@
+/* Blog author: "Written by" box at the end of each post, and the author page
+   (author/<slug>.html). Built by tools/build-author.py. */
+
+/* Written by box */
+.post-author {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-5);
+  margin-top: var(--space-9);
+  padding: var(--space-6);
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+}
+.post-author__avatar,
+.author-hero__avatar {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-dark-green);
+  color: var(--color-secondary);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.legal .post-author p { margin: 0; }
+.legal .post-author__label { color: var(--color-gray-500); font-size: var(--text-body-1); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.legal .post-author__name { margin-top: var(--space-1); color: var(--color-ink); font-family: var(--font-serif); font-size: var(--text-body-4); }
+.legal .post-author__name a { color: inherit; text-decoration: none; }
+.legal .post-author__name a:is(:hover, :focus-visible) { color: var(--color-primary-strong); }
+.legal .post-author__bio { margin-top: var(--space-2); font-size: var(--text-body-2); line-height: 1.6; }
+.legal .post-author__links,
+.author-hero__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.legal .post-author__links li { font-size: var(--text-body-2); }
+.post-author__links a,
+.author-hero__links a { color: var(--color-primary-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Author page */
+.author-hero__row { display: flex; align-items: center; gap: var(--space-5); margin-bottom: var(--space-5); }
+.author-hero__row .req-hero__title { margin: 0; }
+.author-hero__avatar { width: 80px; height: 80px; font-size: 28px; flex: none; }
+.author-hero__role { margin: var(--space-1) 0 0; color: var(--color-gray-700); font-size: var(--text-body-3); font-weight: 500; }
+.author-hero__links { margin-top: var(--space-5); }
+
+.author-posts__count {
+  display: inline-grid; place-items: center;
+  min-width: 28px; height: 28px; padding: 0 8px; margin-left: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-mint); color: var(--color-dark-green);
+  font-family: var(--font-sans); font-size: 14px; font-weight: 600; vertical-align: middle;
+}
+
+@media (max-width: 767px) {
+    .post-author { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: var(--space-5); }
+  .author-hero__avatar { width: 64px; height: 64px; font-size: 22px; }
+}
+img.post-author__avatar, img.author-hero__avatar { object-fit: cover; background: var(--color-surface-gray); box-shadow: 0 0 0 1px var(--color-surface-gray); }

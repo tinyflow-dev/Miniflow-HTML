@@ -181,7 +181,11 @@
   [].forEach.call(document.querySelectorAll('.ac-preview'), function (p) {
     var stage = p.querySelector('.cmp__stage');
     var btns = [].slice.call(p.querySelectorAll('[data-width]'));
-    var text = makeNote(p.querySelector('.ac-toolbar__start'));
+    // Screen size in the centre of the toolbar, between "Preview" and the size buttons
+    var bar = p.querySelector('.ac-toolbar');
+    var text = makeNote(bar);
+    text.classList.add('ac-toolbar__size');
+    bar.insertBefore(text, bar.querySelector('.ac-sizes'));
     btns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         stage.dataset.width = btn.dataset.width;
@@ -290,8 +294,21 @@
   var openCard = null; // the card shown in the focus view
   var mCopy = modal.querySelector('.ac-modal__copy');
   var mCopyText = mCopy.querySelector('span');
-  var mNote = makeNote(mTitle.parentNode);
-  mTitle.parentNode.insertBefore(mNote, mTitle.nextSibling);
+  // Header in three parts: title and copy link on the left, the screen size
+  // in the centre (Tablet and Phone only), size buttons and close on the right
+  var mBar = modal.querySelector('.ac-modal__bar');
+  var mStart = document.createElement('div');
+  var mEnd = document.createElement('div');
+  mStart.className = 'ac-modal__start';
+  mEnd.className = 'ac-modal__end';
+  mStart.appendChild(mTitle);
+  mStart.appendChild(mCopy);
+  mEnd.appendChild(modal.querySelector('.ac-modal__bar .ac-sizes'));
+  mEnd.appendChild(modal.querySelector('.ac-modal__close'));
+  mBar.appendChild(mStart);
+  var mNote = makeNote(mBar);
+  mNote.classList.add('ac-modal__size');
+  mBar.appendChild(mEnd);
 
   // Share link: ?view=<card id> opens that component in the focus view, and
   // &size=768 or 375 picks the size. The address bar follows the focus view.

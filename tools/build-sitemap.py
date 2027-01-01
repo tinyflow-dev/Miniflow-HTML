@@ -129,10 +129,13 @@ old_title = re.search(r'<title>([^<]*)</title>', s).group(1)
 old_desc = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
 s = s.replace(old_title, TITLE).replace(old_desc, DESC)
 s = s.replace(BASE + '/accessibility-statement', BASE + '/sitemap')
+# social share image, made for this page
+s = re.sub(r'https://miniflow\.agency/assets/og-[a-z0-9-]+\.jpg\?v=\d+', 'https://miniflow.agency/assets/og-sitemap.jpg?v=1', s)
+s = re.sub(r'(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*', lambda m: m.group(1) + 'Miniflow: Every page in one place. 24 pages in 6 categories, with pages grouped by category', s)
 s = s.replace('<link rel="stylesheet" href="css/legal.css">', '<link rel="stylesheet" href="css/sitemap.css?v=11">')
 s = s.replace('  <script src="js/toc.js" defer></script>\n', '')
 s = re.sub(r'  <main id="main" tabindex="-1">.*?</main>', lambda _: main, s, count=1, flags=re.S)
-assert 'legal-section' not in s and 'css/sitemap.css' in s and '/sitemap"' in s
+assert 'legal-section' not in s and 'css/sitemap.css' in s and '/sitemap"' in s and s.count('og-sitemap.jpg') == 2
 
 with open(os.path.join(ROOT, 'sitemap.html'), 'w', encoding='utf-8') as f:
     f.write(s)

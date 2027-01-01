@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Miniflow: Services page (services.html). Builds on style-guide,
+   home-update, figma-requirements, service-page and improve.css.
+   ========================================================================== */
+
+.svx-hero { border-bottom: 0; }
+.svx-hero .req-hero__lead { max-width: 60ch; }
+
+/* Jump links to each group */
+.svx-jump { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-8); }
+.svx-jump a {
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-dark-green);
+  font-size: var(--text-body-2);
+  font-weight: 600;
+  transition: border-color var(--duration-base), background-color var(--duration-base);
+}
+.svx-jump a:hover { border-color: var(--color-light-green); background: var(--color-secondary); }
+.svx-jump a:focus-visible { outline: 2px solid var(--color-primary-strong); outline-offset: 2px; }
+:is(#design, #build, #add, #improve, #agencies) { scroll-margin-top: 80px; }
+
+/* Build: three platforms, not four */
+.svx-stack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Which platform: the service-page table, on a light background */
+.svx-map { background-color: var(--color-light); color: var(--color-black, #130e0d); }
+.svx-map .section-head__title { color: inherit; }
+.svx-map .section-head__lead { color: var(--color-gray-700); }
+.svx-map__scroll { overflow-x: auto; }
+.svx-map__scroll:focus-visible { outline: 2px solid var(--color-primary-strong); outline-offset: 4px; }
+.svx-map__table { min-width: 720px; background: var(--color-white); }
+.svx-map__table :is(th, td) { width: auto; border-color: var(--color-surface-gray); font-size: var(--text-body-3); }
+.svx-map__table thead :is(th, td) { background: var(--color-light); }
+.svx-map__table thead th { color: var(--color-dark-green); font-family: var(--font-serif); font-size: var(--text-body-4); }
+.svx-map__table tbody th { width: 18%; color: var(--color-gray-700); font-weight: 600; }
+.svx-map__table tbody td { color: var(--color-dark-green); }
+
+/* Add: three cards */
+.svx-sec { padding: var(--section-block) var(--section-inline); }
+.svx-sec--white { background: var(--color-white); }
+.svx-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.svx-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-7);
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-light);
+  transition: border-color var(--duration-base), background-color var(--duration-base);
+}
+.svx-card:hover { border-color: var(--color-light-green); background: var(--color-white); }
+.svx-card:has(.svx-card__link:focus-visible) { outline: 2px solid var(--color-primary-strong); outline-offset: 2px; }
+.svx-card__logo { width: 48px; height: 48px; margin-bottom: var(--space-3); border-radius: var(--radius-button); }
+.svx-card__icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--space-3); border-radius: var(--radius-button); background: var(--color-secondary); color: var(--color-dark-green); }
+.svx-card__svg { width: 24px; height: 24px; fill: currentColor; }
+.svx-card__tag { color: var(--color-gray-700); font-size: var(--text-body-5); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.svx-card__title { margin: 0; }
+.svx-card__text { margin: 0; color: var(--color-gray-700); font-size: var(--text-body-2); line-height: 1.55; }
+.svx-card__link { display: inline-flex; align-items: center; align-self: flex-start; gap: var(--space-2); margin-top: auto; padding-top: var(--space-4); color: var(--color-primary-strong); font-size: var(--text-body-2); font-weight: 600; }
+.svx-card__link:focus-visible { outline: none; }
+.svx-card__link svg { width: 16px; height: 16px; transition: transform var(--duration-base); }
+.svx-card:hover .svx-card__link svg { transform: translateX(3px); }
+.svx-card__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+
+/* Improve: light grey here, to sit between the white sections */
+.svx-improve { background: var(--color-light); }
+.svx-improve .improve-card { background: var(--color-white); }
+
+/* For agencies: dark band */
+.svx-agency { --grid-line: rgb(198 246 214 / 0.06); padding: var(--section-block) var(--section-inline); background-color: var(--color-dark-green); color: var(--color-white); }
+.svx-agency__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-10); align-items: center; }
+.svx-agency__title { margin: var(--space-5) 0 0; color: var(--color-white); }
+.svx-agency__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); color: var(--color-mint); font-size: var(--text-body-4); line-height: 1.6; }
+.svx-agency__text p { margin: 0; }
+
+.svc-steps .req-step__text a { color: var(--color-primary-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 991px) {
+  .svx-stack, .svx-cards { grid-template-columns: minmax(0, 1fr); }
+  .svx-agency__inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+}
+@media (prefers-reduced-motion: reduce) { .svx-card__link svg { transition: none; } }
+
+/* Four steps: one row on wide screens (svc-steps sets three) */
+@media (min-width: 1200px) { .svx-steps .req-steps__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.svx-map__hint { display: none; margin: 0 0 var(--space-3); color: var(--color-gray-700); font-size: var(--text-body-2); }
+@media (max-width: 767px) { .svx-map__hint { display: block; } }
+
+/* Add: four cards, two by two below wide screens */
+.svx-cards--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1199px) { .svx-cards--four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .svx-cards--four { grid-template-columns: minmax(0, 1fr); } }

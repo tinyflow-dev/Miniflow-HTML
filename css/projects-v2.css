@@ -1,0 +1,11 @@
+/* projects-v2: cards with a case study link beside the live website link */
+.project__footer--split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+}
+.project__footer--split .project__link { margin: calc(var(--space-2) * -1) calc(var(--space-3) * -1); }
+.project__link--case { color: var(--color-primary-strong); }
+.project__link--case:hover { color: var(--color-ink); }

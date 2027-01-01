@@ -39,7 +39,7 @@ def meta(head, pattern):
 
 
 pages = []
-files = sorted(glob.glob('*.html') + glob.glob('blog/*.html'))
+files = sorted(glob.glob('*.html') + glob.glob('blog/*.html') + glob.glob('saas-page-types/*.html') + glob.glob('author/*.html'))
 for path in files:
     key = path[:-5]
     if path == OUT:

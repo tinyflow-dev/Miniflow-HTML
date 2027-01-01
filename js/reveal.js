@@ -25,9 +25,11 @@
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(function (node) {
       var frag = document.createDocumentFragment();
-      node.nodeValue.split(/(\s+)/).forEach(function (part) {
+      // Split on ordinary spaces only: a non-breaking space keeps two words
+      // together (used so a line never ends with one word on its own).
+      node.nodeValue.split(/([ \t\n\r\f]+)/).forEach(function (part) {
         if (!part) return;
-        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+        if (/^[ \t\n\r\f]+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
         var w = document.createElement('span');
         w.className = 'reveal__word';
         w.style.setProperty('--i', i++);

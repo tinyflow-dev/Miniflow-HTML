@@ -1,0 +1,77 @@
+/* SaaS page type details pages (saas-page-types/<slug>.html)
+   Builds on blog.css (post layout), legal.css (sections) and
+   saas-page-types.css (example links). */
+
+.spd-hero .post-meta a { color: var(--color-primary-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* What to include: numbered in lime circles. Common mistakes: an orange cross */
+.legal .spd-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; counter-reset: spd; }
+.legal .spd-list li {
+  position: relative;
+  padding: var(--space-4) var(--space-5) var(--space-4) calc(var(--space-5) + 34px);
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+}
+.legal .spd-list li::before {
+  position: absolute;
+  top: calc(var(--space-4) + 2px);
+  left: var(--space-5);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.spd-list--do li { counter-increment: spd; }
+.spd-list--do li::before { content: counter(spd); background: var(--color-secondary); color: var(--color-dark-green); box-shadow: inset 0 0 0 1px var(--color-lime-dark); }
+.spd-list--dont li::before { content: "✕"; background: #FBE3DC; color: #B93A1E; font-size: 11px; }
+
+/* Examples: the same link tiles as on saas-page-types.html */
+.legal .spd-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-5) 0 0; padding: 0; }
+.legal .spd-examples li { font-size: inherit; line-height: inherit; }
+.spd-examples .spt-link { background: var(--color-white); }
+
+/* Related page types */
+.legal .spd-related { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.legal .spd-related li { margin: 0; }
+.spd-rel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  height: 100%;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: border-color var(--duration-fast) ease;
+}
+.spd-rel:is(:hover, :focus-visible) { border-color: var(--color-light-green); }
+.spd-rel__name { font-family: var(--font-serif); font-size: var(--text-body-4); font-weight: 500; }
+.spd-rel__text { color: var(--color-gray-700); font-size: var(--text-body-2); line-height: 1.5; }
+.spd-back { margin-top: var(--space-5) !important; }
+.spd-back a { color: var(--color-primary-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .legal .spd-examples, .legal .spd-related { grid-template-columns: minmax(0, 1fr); }
+  .legal .spd-list li { padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + 34px); }
+  .legal .spd-list li::before { left: var(--space-4); }
+}
+
+/* Main list (saas-page-types.html): each card title links to its details page */
+.spt-card__title a { display: inline-flex; align-items: baseline; gap: 6px; color: inherit; text-decoration: none; }
+.spt-card__title a::after { content: "→"; font-family: var(--font-sans); font-size: 0.8em; color: var(--color-primary-strong); transition: transform var(--duration-fast) ease; }
+.spt-card__title a:is(:hover, :focus-visible) { color: var(--color-primary-strong); }
+.spt-card__title a:is(:hover, :focus-visible)::after { transform: translateX(3px); }
+
+/* Tiles are whole links: no underline or link colour from the article styles */
+.legal .spd-rel, .legal .spd-rel *, .legal .spd-examples .spt-link, .legal .spd-examples .spt-link * { text-decoration: none; }
+.legal .spd-rel { color: var(--color-ink); }
+.legal .spd-rel .spd-rel__text { color: var(--color-gray-700); }
+.legal .spd-examples .spt-link { color: var(--color-ink); }
+.legal .spd-examples .spt-link__url { color: var(--color-gray-500); }

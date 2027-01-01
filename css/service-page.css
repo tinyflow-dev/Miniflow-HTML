@@ -924,6 +924,12 @@ section[data-changed] { outline-offset: -8px; }
   .svc-nda--lime-shots { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Phones: one preview card only (the right one), so the three don't get squashed */
+@media (max-width: 767px) {
+  .svc-nda--lime-shots .nda-shots { grid-template-columns: minmax(0, 1fr); width: min(100%, 280px); }
+  .svc-nda--lime-shots .nda-shot:not(:last-child) { display: none; }
+}
+
 /* Version 6: tooltip on the email button */
 .nda-tip-wrap { position: relative; display: inline-flex; }
 .nda-tip {

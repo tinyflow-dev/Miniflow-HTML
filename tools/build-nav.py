@@ -22,6 +22,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # (href without prefix, icon, title, subtext)
 SERVICES = {
     'groups': [
+        ('Design', [
+            ('web-design', 'pen', 'Web design', 'Websites designed to convert'),
+            ('brand-design', 'palette', 'Brand design', 'Logos, colours and type'),
+            ('design-systems', 'layers', 'Design systems', 'Components your team reuses'),
+        ]),
         ('Build', [
             ('figma-to-webflow', 'code', 'Figma to Webflow', 'Sites your team can edit visually'),
             ('figma-to-astro', 'bolt', 'Figma to Astro', 'Light, fast sites you own'),
@@ -29,8 +34,14 @@ SERVICES = {
         ]),
         ('Add', [
             ('sanity-cms', 'doc', 'Sanity CMS', 'Easy editing for custom sites'),
+            ('strapi-cms', 'db', 'Strapi CMS', 'Open-source CMS you host'),
             ('integrations', 'plug', 'Integrations', 'Analytics, CRM, email and more'),
-            ('#services', 'target', 'All services', 'Everything we build'),
+        ]),
+        ('Improve', [
+            ('conversion-focused-websites', 'funnel', 'Conversion-focused websites', 'Turn visitors into leads'),
+            ('accessible-websites', 'access', 'Accessible websites', 'Built to WCAG 2.2 AA'),
+            ('website-speed-optimization', 'gauge', 'Speed optimization', 'Fast pages on any phone'),
+            ('seo-optimization', 'search', 'SEO optimization', 'Found by Google and AI search'),
         ]),
     ],
     'foot': None,
@@ -45,9 +56,8 @@ RESOURCES = {
         ]),
         ('Insights', [
             ('blog', 'share', 'Blog', 'Articles for marketing teams'),
-            # No page yet: href None shows the item greyed out with "Coming soon"
-            (None, 'play', 'YouTube videos', 'Walkthroughs and build tips'),
             ('saas-page-types', 'pages', 'SaaS page types', 'Every page, with real examples'),
+            ('saas-glossary', 'book', 'SaaS glossary', 'Business terms in plain English'),
             ('resources', 'link', 'All resources', 'Every guide, checklist and article'),
         ]),
     ],
@@ -73,6 +83,15 @@ ICONS = {
     'bars':     ['.......', '......#', '....#.#', '....#.#', '..#.#.#', '+.#.#.#', '+.#.#.#'],
     'pages':    ['..+++++', '..+...+', '#####.+', '#...#.+', '#...#++', '#...#..', '#####..'],
     'redirect': ['....#..', '....##.', '#######', '#...##.', '#...#..', '#......', '#......'],
+    'funnel':   ['#######', '.#####.', '..###..', '..###..', '...#...', '...#...', '...+...'],
+    'access':   ['...#...', '.......', '#######', '...#...', '..+#+..', '..#.#..', '.#...#.'],
+    'gauge':    ['..###..', '.#...#.', '#....+#', '#...#.#', '#..#..#', '#.....#', '.......'],
+    'search':   ['.###...', '#...#..', '#...#..', '#...#..', '.###...', '....#..', '.....##'],
+    'pen':      ['...#...', '..#.#..', '.#...#.', '.#.+.#.', '.#...#.', '..#.#..', '..###..'],
+    'palette':  ['..###..', '.#...#.', '#.+.+.#', '#.....#', '#.+..#.', '.#..#..', '..##...'],
+    'layers':   ['..###..', '.......', '.#####.', '.......', '#######', '.......', '+++++++'],
+    'db':       ['.#####.', '#.....#', '.#####.', '#.....#', '.#####.', '#.....#', '.#####.'],
+    'book':     ['###.###', '#..#..#', '#+.#.+#', '#..#..#', '#+.#.+#', '#..#..#', '###.###'],
 }
 
 
@@ -129,6 +148,22 @@ def stats():
             f'<span><b>{research}</b> in research</span></span>')
 
 
+def deco():
+    """Pixel skyline for the empty corner under Build / Add (three-column Services menu).
+    Bars of 4px dots on a 6px grid, rising from the bottom; the top dot of each bar is faded."""
+    import math
+    cols, rows, rects = 200, 8, []
+    for x in range(cols):
+        h = 1 + int((math.sin(x * 0.37) * 0.5 + 0.5) * 3 + (math.sin(x * 1.7 + 1) * 0.5 + 0.5) * 2.5 + (x % 7 == 3) * 2)
+        h = max(1, min(rows, h - (x % 11 == 5) * 3))
+        for k in range(h):
+            y = rows - 1 - k
+            op = ' opacity=".35"' if k == h - 1 else ''
+            rects.append(f'<rect x="{x * 6}" y="{y * 6}" width="4" height="4"{op}/>')
+    return ('<div class="nav__menu-deco" aria-hidden="true"><svg viewBox="0 0 1198 46" preserveAspectRatio="xMinYMax slice" focusable="false">'
+            + ''.join(rects) + '</svg></div>')
+
+
 def menu(spec, menu_id, prefix, copy, indent):
     pad = ' ' * indent
     rows = []
@@ -143,10 +178,45 @@ def menu(spec, menu_id, prefix, copy, indent):
         foot = link(prefix, spec['foot'], copy, 'nav__menu-link nav__menu-link--plain nav__menu-link--wide')
         foot = foot[:-len('</a>')] + stats() + '</a>'
         rows.append(f'{pad}    <div class="nav__menu-foot">{foot}</div>')
-    wide = ' nav__menu--wide' if spec is RESOURCES else ''
+    n = len(spec['groups'])
+    wide = ' nav__menu--wide' if spec is RESOURCES else {3: ' nav__menu--three', 4: ' nav__menu--four'}.get(n, '')
+    if n in (3, 4):
+        rows.append(f'{pad}    {deco()}')
     idattr = '' if copy else f' id="{menu_id}"'
     return (f'<div class="nav__menu nav__menu--mega{wide}"{idattr}>\n{pad}  <div class="nav__menu-panel">\n'
             + '\n'.join(rows) + f'\n{pad}  </div>\n{pad}</div>')
+
+
+# "Services" and "Resources" are each a link to their own page, with an arrow
+# button beside it that opens the menu (hover opens it too). js/nav-menu.js
+# adds the arrow keys.
+def trigger_re(name, slug):
+    return re.compile(
+        rf'<button class="nav__link nav__trigger" type="button" data-roll( tabindex="-1"| aria-expanded="false" aria-controls="{slug}-menu")>'
+        rf'<span data-roll-label>{name}</span><span class="nav__chevron" aria-hidden="true">(<svg.*?</svg>)</span></button>'
+        rf'|<a class="nav__link nav__trigger-link" data-roll href="[^"]*{slug}"( tabindex="-1")?>{name}</a>'
+        r'(?:<span class="nav__menu-btn" aria-hidden="true">|<button class="nav__menu-btn"[^>]*>)(<svg.*?</svg>)(?:</span>|</button>)', re.S)
+
+
+TRIGGERS = [('Services', 'services', trigger_re('Services', 'services')),
+            ('Resources', 'resources', trigger_re('Resources', 'resources'))]
+
+
+def link_triggers(head):
+    prefix = re.search(r'class="nav__menu-link" href="((?:\.\./)*)', head).group(1)
+    for name, slug, rx in TRIGGERS:
+        def repl(m, name=name, slug=slug):
+            copy = 'tabindex="-1"' in (m.group(1) or '') or bool(m.group(3))
+            svg = m.group(2) or m.group(4)
+            if copy:
+                return (f'<a class="nav__link nav__trigger-link" data-roll href="{prefix}{slug}" tabindex="-1">{name}</a>'
+                        f'<span class="nav__menu-btn" aria-hidden="true">{svg}</span>')
+            return (f'<a class="nav__link nav__trigger-link" data-roll href="{prefix}{slug}">{name}</a>'
+                    f'<button class="nav__menu-btn" type="button" aria-expanded="false" aria-controls="{slug}-menu" aria-label="Show {slug} menu">{svg}</button>')
+        head, n = rx.subn(repl, head)
+        # some drafts (home-new) have no Resources dropdown
+        assert n == 2 or (n == 0 and name == 'Resources'), f'expected 2 {name} triggers, found {n}'
+    return head
 
 
 MENU_RE = re.compile(r'<div class="nav__menu[ "][^>]*>.*?</div>(?=\s*</li>)', re.S)
@@ -164,6 +234,7 @@ def rebuild_header(head):
         return menu(RESOURCES if is_res else SERVICES, mid, prefix, copy, indent)
     head, n = MENU_RE.subn(repl, head)
     assert n == 4, f'expected 4 menus, found {n}'
+    head = link_triggers(head)
     head = re.sub(r'\s*<svg class="u-sr-sprite nav__sprite".*?</svg>', '', head, flags=re.S)
     return head
 

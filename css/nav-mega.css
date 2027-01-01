@@ -5,7 +5,40 @@
    ========================================================================== */
 
 .nav__menu--mega { width: min(640px, calc(100vw - 2rem)); }
-.nav__menu--wide { width: min(780px, calc(100vw - 2rem)); } /* Resources: longer titles */
+.nav__menu--wide { width: min(680px, calc(100vw - 2rem)); } /* Resources: sized to its longest titles and the components row */
+/* Services: Design / Build / Add / Improve (or three groups). All columns side
+   by side on wide screens; below that the menu keeps its 640px width and the
+   groups wrap two by two, so it stays on the screen. */
+.nav__menu-deco { display: none; }
+.nav__menu--four .nav__menu-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1320px) {
+  .nav__menu--three { width: 960px; }
+  .nav__menu--four { width: min(var(--container), calc(100vw - 2 * var(--section-inline))); } /* same width as the page content */
+  :is(.nav__menu--three, .nav__menu--four) .nav__menu-panel { position: relative; }
+  .nav__menu--three .nav__menu-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Improve has the longest titles, so its column is a little wider */
+  .nav__menu--four .nav__menu-panel { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.1fr); column-gap: var(--space-3); padding-inline: var(--space-5); }
+  /* Decorative pixel skyline in the empty corner under the shorter groups */
+  :is(.nav__menu--three, .nav__menu--four) .nav__menu-deco {
+    display: block;
+    position: absolute;
+    /* lined up with the link icons, which sit 8px inside each link */
+    left: calc(var(--space-6) + 8px);
+    bottom: var(--space-6);
+    height: 46px;
+    color: var(--color-primary-strong);
+    opacity: 0.32;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent);
+            mask-image: linear-gradient(90deg, #000 55%, transparent);
+  }
+  /* spans every column but the last */
+  .nav__menu--three .nav__menu-deco { width: calc((100% - 2 * var(--space-6) - 2 * var(--space-6)) * 2 / 3 + var(--space-6) - 16px); }
+  /* four groups: under Design, Build and Add (three links each); Improve has four */
+  .nav__menu--four .nav__menu-deco { left: calc(var(--space-5) + 8px); width: calc((100% - 2 * var(--space-5) - 3 * var(--space-3)) * 3 / 4.1 + 2 * var(--space-3) - 16px); }
+  .nav__menu--four .nav__menu-deco { -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent); mask-image: linear-gradient(90deg, #000 60%, transparent); }
+  :is(.nav__menu--three, .nav__menu--four) .nav__menu-deco svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+}
 
 /* The white box moves from each list to the panel around both groups */
 .nav__menu-panel {
@@ -127,10 +160,10 @@
   align-self: center;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: 6px;
 }
 .nav__menu-stats > span {
-  padding: 0.25rem 0.75rem;
+  padding: 0.25rem 0.625rem;
   border-radius: var(--radius-button); /* same as the badges */
   background: var(--color-dark-green);
   color: var(--color-mint);
@@ -234,4 +267,28 @@
     animation: nm-build 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: calc(var(--k, 0) * 14ms);
   }
+}
+
+/* Services: the arrow beside the link is its own button. On touch screens it
+   gets a larger invisible tap area (about 36px) without moving the layout. */
+@media (pointer: coarse) {
+  .nav__item--menu > .nav__menu-btn { position: relative; }
+  .nav__item--menu > .nav__menu-btn::before { content: ""; position: absolute; inset: -8px -6px; }
+}
+
+/* Services arrow: a 15px focus box (the 12px icon sits 1.5px inside it), so
+   "Services" -> icon is 7.5px. The right margin keeps arrow -> "Projects"
+   the same as "Projects" -> "Reviews". */
+.nav__item--menu > .nav__trigger-link + .nav__menu-btn { width: 15px; height: 15px; margin-right: 2px; }
+@media (max-width: 479px) {
+  .nav__item--menu > .nav__trigger-link + .nav__menu-btn { margin-right: 4.5px; }
+}
+
+/* "Services" focus ring sits close to the word (like the arrow's own ring),
+   so it stops short of the arrow. Text -> icon stays 7.5px. */
+.nav__item--menu > .nav__trigger-link { padding-right: 3.5px; }
+.nav__item--menu > .nav__trigger-link:focus-visible { outline-offset: 0; }
+.nav__item--menu > .nav__trigger-link + .nav__menu-btn { margin-left: 2.5px; }
+@media (max-width: 479px) {
+  .nav__links .nav__item--menu > .nav__trigger-link.nav__link { padding-right: 3.5px; }
 }

@@ -49,7 +49,7 @@ def listed(url):
 
 
 pages = []
-files = sorted(glob.glob('*.html') + glob.glob('blog/*.html'))
+files = sorted(glob.glob('*.html') + glob.glob('blog/*.html') + glob.glob('saas-page-types/*.html') + glob.glob('author/*.html'))
 if OUT not in files:
     files.append(OUT)  # this page, before it exists the first time
 for path in files:

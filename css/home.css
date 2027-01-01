@@ -483,10 +483,10 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 }
 
 .hero__title {
-  max-width: 10.66em;   /* about 17 characters per line at headline size; em keeps it stable while fonts load */
+  max-width: 12.8em;    /* three lines: "Website Design and / Development partner for / Agency and Marketing Teams"; em keeps it stable while fonts load */
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 1.6rem + 3.9vw, 4.75rem);
+  font-size: clamp(2rem, 1.28rem + 3.12vw, 3.8rem); /* 20% smaller than before (2.5rem to 4.75rem) */
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.05em;
@@ -2550,41 +2550,41 @@ html:not(.nav-cta-hidden) .nav__right:not(:has(.nav__links :focus-visible)) .nav
 .integrations__link svg { width: 16px; height: 16px; }
 .integrations__link .roll { --roll-copy: var(--color-dark-green); }
 
-/* Integrations, option B: a logo wall with a "+ more" tile ------------------ */
+/* Integrations logo wall: moved to css/intwall.css */
 
-.intwall {
-  --grid-line: rgb(198 246 214 / 0.06);
-  padding: var(--section-block) var(--section-inline);
-  background-color: var(--color-dark-green);
-  color: var(--color-white);
-}
+/* Featured review, video version (demo) ------------------------------------ */
+.demo-label { margin: 0 0 var(--space-9); color: var(--color-gray-500); font-size: var(--text-body-1); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 
-.intwall__inner { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-10) var(--space-12); align-items: center; }
-.intwall__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
-.intwall__title { margin: 0; max-width: 14ch; color: var(--color-white); text-wrap: balance; }
-.intwall__lead { margin: 0 0 var(--space-3); max-width: 40ch; color: var(--color-mint); }
-
-.intwall__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
-.intwall__tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); aspect-ratio: 1; padding: var(--space-4); border-radius: var(--radius-button); background: var(--color-white); color: var(--color-dark-green); font-size: var(--text-body-1); font-weight: 600; text-align: center; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.intwall__tile svg { width: 32px; height: 32px; fill: currentColor; }
-.intwall__tile:hover { transform: translateY(-4px); }
-
-.intwall__tile--more { padding: 0; background: var(--color-secondary); }
-.intwall__tile--more a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); width: 100%; height: 100%; color: var(--color-dark-green); }
-.intwall__tile--more strong { font-family: var(--font-serif); font-size: var(--text-h3); font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
-.intwall__tile--more a:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 3px; }
-
-@media (prefers-reduced-motion: reduce) {
-  .intwall__tile { transition: none; }
-  .intwall__tile:hover { transform: none; }
-}
+.spotlight__card--video { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+.spotlight__main { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-8); padding: var(--space-9) var(--space-10); }
+.spotlight__main .spotlight__quote { padding: 0; }
+.spotlight__main .spotlight__person { margin: 0; padding-top: var(--space-7); border-top: 1px dashed var(--color-light-green); }
+.spotlight__media { min-width: 0; padding: var(--space-7); }
+.spotlight__media .vreview { width: 100%; box-shadow: 0 18px 40px -24px rgb(1 39 13 / 0.6); }
 
 @media (max-width: 991px) {
-  .intwall__inner { grid-template-columns: minmax(0, 1fr); }
+  .spotlight__card--video { grid-template-columns: minmax(0, 1fr); }
+  .spotlight__card--video .spotlight__media { order: -1; border-left: 0; border-bottom: 1px solid var(--color-light-green); }
 }
 
-@media (max-width: 479px) {
-  .intwall__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
-  .intwall__tile { font-size: var(--text-body-5); }
-  .intwall__tile svg { width: 26px; height: 26px; }
+@media (max-width: 767px) {
+  .spotlight__main { padding: var(--space-9) var(--space-7) var(--space-7); }
+  .spotlight__card--video .spotlight__media { padding: var(--space-6); border-top: 0; }
 }
+
+/* Hero points that link to the Improve service pages */
+.hero__meta a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-light-green); text-underline-offset: 3px; transition: color var(--duration-fast) ease; }
+.hero__meta a:is(:hover, :focus-visible) { color: var(--color-primary-strong); text-decoration-color: currentColor; }
+/* "Agency and" and "Marketing Teams" each stay on one line (the reveal script splits words, so a
+   non-breaking space can't join a highlighted word to the next one) */
+.hero__keep { white-space: nowrap; }
+
+/* Wide screens: slightly narrower project cards (316px before), so the
+   heading's long last line ends clear of them */
+@media (min-width: 1240px) {
+  .stairs { --_card: 296px; }
+}
+
+/* The cards' bottom edge lines up with the bottom of the square bullets in
+   the points row under the buttons (the bullets sit centred in a 1.4 line) */
+.hero .stairs { bottom: calc((var(--text-body-1) * 1.4 - 8px) / 2); }

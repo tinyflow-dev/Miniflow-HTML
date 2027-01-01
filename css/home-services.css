@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Miniflow: homepage version with services in menu order
+   (Design, Build, Add, Improve). Builds on home.css and improve.css.
+   ========================================================================== */
+
+.hsx-badge { display: inline-flex; align-items: center; gap: var(--space-2); }
+.hsx-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: var(--color-dark-green);
+  color: var(--color-secondary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.badge--lime .hsx-num { background: var(--color-dark-green); }
+
+/* Three cards per row for Design, Build and Add */
+.improve__grid.hsx-grid--three,
+.stack__grid.hsx-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Section backgrounds: Design white, Build dark, Add light, Improve white */
+.hsx-add { background: var(--color-background); }
+.hsx-add .improve-card { background: var(--color-white); }
+.hsx-add .improve-card:hover { background: var(--color-white); }
+
+/* Logos in the icon box (Sanity, Strapi) */
+.improve-card__icon.hsx-logo { background: var(--color-white); box-shadow: inset 0 0 0 1px var(--color-surface-gray); }
+.improve-card__icon.hsx-logo img { display: block; width: 32px; height: 32px; object-fit: contain; }
+
+.hsx-all { margin-top: var(--space-7); }
+
+@media (max-width: 1199px) {
+  .improve__grid.hsx-grid--three,
+  .stack__grid.hsx-grid--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .stack__grid.hsx-grid--three { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .improve__grid.hsx-grid--three { grid-template-columns: minmax(0, 1fr); }
+}

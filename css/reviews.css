@@ -120,3 +120,28 @@ li:nth-child(3n) > .story .story__client { --_panel: var(--color-cream); }
   .story__brand { order: 0; align-self: flex-start; }
   .story__brand .story__logo { align-self: center; }
 }
+
+/* Video reviews ---------------------------------------------------------- */
+.stories--video { padding-top: 0; }
+.stories__head { display: grid; justify-items: start; gap: var(--space-4); margin-bottom: var(--space-8); }
+.stories__title { margin: 0; }
+.stories__lead { margin: 0; max-width: 56ch; color: var(--color-gray-700); }
+
+.story__avatar--blank { display: block; background: var(--color-white); box-shadow: inset 0 0 0 1px var(--color-light-green); }
+.story--video .story__brand { color: var(--color-gray-700); }
+
+.story__quote--short { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); }
+
+/* The player itself (.vreview) is in css/video-review.css */
+
+.vreview__link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  color: var(--color-primary-strong);
+  font-weight: 600;
+}
+.vreview__link svg { width: 14px; height: 14px; }
+
+

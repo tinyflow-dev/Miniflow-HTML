@@ -584,3 +584,71 @@
 @media (prefers-reduced-motion: reduce) {
   .saas-feature__groups a { transition: none; }
 }
+
+/* Post count next to "All posts" on the Blog page (same pill as the author page) */
+.blog-list__count {
+  display: inline-grid; place-items: center;
+  min-width: 28px; height: 28px; padding: 0 10px; margin-left: 6px;
+  border: 1px solid var(--color-dark-green);
+  border-radius: var(--radius-button);
+  background: var(--color-dark-green); color: var(--color-white);
+  font-family: var(--font-sans); font-size: 14px; font-weight: 600; vertical-align: middle;
+}
+
+/* Featured post on the Blog page: one wide card above "All posts". The title
+   is the only link in the Tab order; it stretches over the whole card. */
+.blog-featured { padding: 0 var(--section-inline) var(--space-10); }
+.feat-post {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  overflow: hidden;
+  border: 1px solid var(--color-surface-gray);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  transition: border-color var(--duration-fast) ease;
+}
+.feat-post:hover, .feat-post:focus-within { border-color: var(--color-light-green); }
+.feat-post__media { display: block; overflow: hidden; border-right: 1px solid var(--color-surface-gray); }
+.feat-post__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out); }
+.feat-post:hover .feat-post__media img { transform: scale(1.02); }
+.feat-post__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); padding: var(--space-9) var(--space-8); }
+.feat-post__badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-secondary);
+  color: var(--color-dark-green);
+  font-size: var(--text-body-1);
+  font-weight: 600;
+}
+.feat-post__badge svg { width: 13px; height: 13px; }
+.feat-post__title { margin: 0; font-family: var(--font-serif); font-size: var(--text-h4); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; }
+.feat-post__title a { color: var(--color-ink); }
+.feat-post__title a::after { content: ""; position: absolute; inset: 0; } /* whole card is the link */
+.feat-post__title a:focus-visible { outline: none; }
+.feat-post:has(.feat-post__title a:focus-visible) { outline: 2px solid var(--color-primary-strong); outline-offset: 3px; }
+.feat-post:hover .feat-post__title a { color: var(--color-primary-strong); }
+.feat-post__text { margin: 0; color: var(--color-gray-700); font-size: var(--text-body-3); line-height: 1.6; }
+.feat-post__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; margin-top: auto; padding-top: var(--space-5); border-top: 1px dashed var(--color-border); }
+.feat-post__author { display: flex; align-items: center; gap: var(--space-3); margin: 0; font-size: var(--text-body-1); color: var(--color-gray-500); line-height: 1.35; }
+.feat-post__author img { width: 40px; height: 40px; border-radius: var(--radius-round); object-fit: cover; }
+.feat-post__author span { display: grid; }
+.feat-post__author strong { color: var(--color-ink); font-size: var(--text-body-2); font-weight: 600; }
+@media (max-width: 991px) {
+  .feat-post { grid-template-columns: minmax(0, 1fr); }
+  .feat-post__media { border-right: 0; border-bottom: 1px solid var(--color-surface-gray); }
+  .feat-post__body { padding: var(--space-7); }
+}
+@media (max-width: 767px) {
+  .feat-post__body { padding: var(--space-6); }
+  .feat-post__title { font-size: var(--text-h5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feat-post, .feat-post__media img { transition: none; }
+}
+
+/* Keep "Read the post" on the same line across a row: the card body fills the
+   card and the description takes the spare height, so the link sits at the bottom */
+.post-card__body { flex: 1; grid-template-rows: auto auto 1fr auto; }
+.post-card__more { justify-self: start; }

@@ -380,3 +380,93 @@ kbd {
 @media (max-width: 599px) {
   .ac-desktop-only__px--3, .ac-desktop-only__px--4, .ac-desktop-only__px--5, .ac-desktop-only__px--6 { display: none; }
 }
+
+/* Integrations logo wall: rows of app links that scroll in opposite
+   directions. Hover or keyboard focus stops the rows and opens the tile to
+   show the name and an arrow; a focused tile slides to the centre. The pause
+   button shows a still grid with every name. */
+.ac-int { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-6); padding-block: var(--space-9); text-align: center; }
+.ac-int__head { display: grid; justify-items: center; gap: var(--space-3); max-width: 560px; }
+.ac-int__eyebrow { margin: 0; color: var(--color-primary-strong); font-size: var(--text-body-2); font-weight: 600; }
+.ac-int__title { margin: 0; font-family: var(--font-serif); font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); font-weight: 500; line-height: 1.15; }
+.ac-int__head .ac-row { justify-content: center; margin-top: var(--space-2); }
+.ac-int__wall {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  overflow-x: clip; /* no scrolling: the script moves the rows */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ac-int__row {
+  --start: 0px;
+  --set: 0px;
+  position: relative;
+  display: flex;
+  gap: var(--space-4);
+  width: max-content;
+  margin: 0;
+  padding: var(--space-2) 0; /* room for the focus outline */
+  list-style: none;
+  transform: translateX(var(--start));
+}
+.ac-int.is-ready .ac-int__row { animation: ac-int-scroll 45s linear infinite; }
+.ac-int.is-ready .ac-int__row:nth-child(even) { animation-direction: reverse; animation-duration: 55s; }
+.ac-int__wall:hover .ac-int__row { animation-play-state: paused; }
+/* Keyboard focus: the script holds the row still and centres the tile */
+.ac-int.is-ready .ac-int__wall.is-focus .ac-int__row { animation: none; transition: transform 0.35s ease; }
+@keyframes ac-int-scroll {
+  from { transform: translateX(var(--start)); }
+  to { transform: translateX(calc(var(--start) - var(--set))); }
+}
+
+.ac-int__app {
+  display: flex;
+  align-items: center;
+  height: 72px;
+  padding: 0 15px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.ac-int__app img { flex: none; width: 40px; height: 40px; }
+.ac-int__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 0;
+  overflow: hidden;
+  font-size: var(--text-body-2);
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 0.3s ease, margin 0.3s ease, opacity 0.2s; /* opens and closes smoothly */
+}
+/* While Tab moves through the logos, the tile left behind closes at once,
+   so the next one can be centred exactly */
+.ac-int__wall.is-focus .ac-int__name { transition: none; }
+.ac-int__name svg { flex: none; width: 14px; height: 14px; }
+.ac-int__app:hover,
+.ac-int__app:focus-visible { border-color: var(--color-primary-strong); }
+.ac-int__app:hover .ac-int__name,
+.ac-int__app:focus-visible .ac-int__name {
+  max-width: 12em;
+  margin-left: 10px;
+  opacity: 1;
+  transition: max-width 0.3s ease, margin 0.3s ease, opacity 0.2s;
+}
+
+/* Paused (and reduced motion): a still grid with every name showing */
+.ac-int.is-paused .ac-int__wall { -webkit-mask-image: none; mask-image: none; }
+.ac-int.is-paused .ac-int__row { flex-wrap: wrap; justify-content: center; width: auto; transform: none; animation: none !important; }
+.ac-int.is-paused .ac-int__row > .is-clone { display: none; }
+.ac-int.is-paused .ac-int__name { max-width: 12em; margin-left: 10px; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-int__row, .ac-int__name, .ac-int__app { animation: none !important; transition: none !important; }
+}
+.ac-int [hidden] { display: none; }
+.ac-int [data-ac-logos-pause] svg { width: 14px; height: 14px; flex: none; }

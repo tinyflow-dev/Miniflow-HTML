@@ -1,0 +1,188 @@
+/* Miniflow: video review player, used on the reviews page and the homepage.
+   Works with js/video-review.js. */
+
+/* The player: a poster with a play button. The YouTube video loads only when
+   it is pressed, so the page stays fast and nothing is sent to YouTube before. */
+.vreview { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--radius-button); background: var(--color-dark-green); }
+.vreview iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.vreview__play {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.vreview__poster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-8);
+  background-color: var(--color-dark-green);
+  background-image:
+    linear-gradient(to right, rgb(198 246 214 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(198 246 214 / 0.06) 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-position: center;
+  color: var(--color-white);
+  text-align: left;
+  transition: scale 0.6s var(--ease-out);
+}
+
+/* with a YouTube link, the video's own thumbnail is shown instead */
+.vreview__poster[style*="--thumb"] { background: var(--thumb) center / cover no-repeat; }
+.vreview__poster[style*="--thumb"] > * { display: none; }
+.vreview__poster[style*="--thumb"]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(1 39 13 / 0.55), transparent 55%); }
+
+.vreview__quote-mark { color: var(--color-secondary); font-family: var(--font-serif); font-size: 96px; line-height: 0.8; }
+.vreview__caption { font-family: var(--font-serif); font-size: var(--text-h5); line-height: 1.2; }
+.vreview__caption small { color: var(--color-mint); font-family: var(--font-sans); font-size: var(--text-body-2); }
+
+.vreview__btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  color: var(--color-dark-green);
+  box-shadow: 0 0 0 10px rgb(236 254 168 / 0.25);
+  transition: scale 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+.vreview__btn svg { width: 30px; height: 30px; margin-left: 4px; }
+
+.vreview__time {
+  position: absolute;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.65);
+  color: var(--color-white);
+  font-size: var(--text-body-1);
+  font-weight: 600;
+}
+
+.vreview__play:is(:hover, :focus-visible) .vreview__poster { scale: 1.03; }
+.vreview__play:is(:hover, :focus-visible) .vreview__btn { scale: 1.08; box-shadow: 0 0 0 16px rgb(236 254 168 / 0.25); }
+
+/* Keyboard focus: a white and dark green ring around the whole video (it shows
+   on any thumbnail and any background), and the play button turns dark. The
+   ring sits on .vreview because the video's rounded corners clip its children. */
+.vreview { transition: box-shadow 0.2s ease; }
+.vreview__play:focus-visible { outline: none; }
+.vreview:has(.vreview__play:focus-visible) {
+  box-shadow: 0 0 0 3px var(--color-white), 0 0 0 7px var(--color-primary-strong), 0 18px 40px -24px rgb(1 39 13 / 0.6);
+}
+.vreview__play:focus-visible .vreview__btn {
+  background: var(--color-dark-green);
+  color: var(--color-secondary);
+  box-shadow: 0 0 0 4px var(--color-secondary), 0 0 0 16px rgb(236 254 168 / 0.3);
+}
+/* older browsers without :has(): a ring inside the video instead */
+@supports not selector(:has(*)) {
+  .vreview__play:focus-visible { outline: 3px solid var(--color-white); outline-offset: -6px; }
+}
+
+/* shown when there is no YouTube link yet (the demo) */
+.vreview__note {
+  position: absolute;
+  top: var(--space-6);
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--space-6));
+  padding: 8px 14px;
+  translate: -50% 0;
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-size: var(--text-body-2);
+  text-align: center;
+}
+
+@media (max-width: 479px) {
+  .vreview__poster { padding: var(--space-6); }
+  .vreview__quote-mark { font-size: 64px; }
+  .vreview__btn { width: 60px; height: 60px; }
+  .vreview__btn svg { width: 24px; height: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vreview__poster, .vreview__btn { transition: none; }
+  .vreview__play:is(:hover, :focus-visible) .vreview__poster { scale: 1; }
+  .vreview { transition: none; }
+}
+
+/* The video modal ----------------------------------------------------------- */
+.vmodal-open { overflow: hidden; } /* the page behind doesn't scroll */
+
+.vmodal {
+  width: min(1100px, calc(100vw - 2 * var(--space-6)));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+  overflow: visible;
+}
+
+.vmodal::backdrop { background: rgb(1 39 13 / 0.86); backdrop-filter: blur(4px); }
+
+.vmodal[open] { animation: vmodal-in 0.3s var(--ease-out); }
+.vmodal[open]::backdrop { animation: vmodal-fade 0.3s ease; }
+@keyframes vmodal-in { from { opacity: 0; translate: 0 16px; scale: 0.98; } }
+@keyframes vmodal-fade { from { opacity: 0; } }
+
+.vmodal__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); margin-bottom: var(--space-5); }
+.vmodal__title { margin: 0; font-family: var(--font-sans); font-size: var(--text-body-3); font-weight: 600; }
+
+.vmodal__close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  color: var(--color-dark-green);
+  cursor: pointer;
+  transition: scale 0.2s var(--ease-out);
+}
+.vmodal__close svg { width: 20px; height: 20px; }
+.vmodal__close:hover { scale: 1.08; }
+.vmodal__close:focus-visible { outline: 2px solid var(--color-white); outline-offset: 3px; }
+
+.vmodal__stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 140px);
+  margin-inline: auto;
+  border-radius: var(--radius-button);
+  background: #000;
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.7);
+}
+.vmodal__stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.vmodal__offline { display: grid; place-content: center; gap: var(--space-4); height: 100%; margin: 0; padding: var(--space-8); text-align: center; }
+.vmodal__offline a { color: var(--color-secondary); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vmodal[open], .vmodal[open]::backdrop { animation: none; }
+  .vmodal__close { transition: none; }
+}

@@ -31,15 +31,39 @@ GROUPS = [
     ('Draft pages', 'Pages being written or designed. They are set to noindex.', [
         ('about', 'About'),
         ('pricing', 'Pricing'),
+        ('pricing-v2', 'Pricing, version 2'),
+        ('book-a-call-v2', 'Book a call, version 2'),
+        ('accessible-web-development', 'Accessible web development'),
+        ('conversion-focused-websites', 'Conversion-focused websites'),
+        ('accessible-websites', 'Accessible websites'),
+        ('speed-and-seo-optimization', 'Speed and SEO optimization'),
+        ('website-speed-optimization', 'Website speed optimization'),
+        ('seo-optimization', 'SEO optimization'),
+        ('services', 'Services (all)'),
+        ('web-design', 'Web design'),
+        ('brand-design', 'Brand design'),
+        ('design-systems', 'Design systems'),
+        ('strapi-cms', 'Strapi CMS'),
         ('webflow-pricing', 'Webflow pricing'),
         ('figma-to-webflow-v2', 'Figma to Webflow, version 2'),
     ]),
     ('Draft blog posts', 'Articles not yet listed on the blog.', [
         ('blog/how-to-brief-a-webflow-agency', 'How to brief a Webflow agency'),
         ('blog/webflow-seo-settings-before-launch', 'Webflow SEO settings before launch'),
+        ('blog/white-label-webflow-development-for-agencies', 'White-label Webflow development'),
+        ('blog/figma-to-webflow-handoff-checklist', 'Figma to Webflow handoff'),
+        ('blog/webflow-vs-astro-vs-nextjs-for-marketing-sites', 'Webflow vs Astro vs Next.js'),
+        ('blog/wcag-2-2-checklist-for-marketing-websites', 'WCAG 2.2 checklist'),
+        ('blog/how-to-make-your-marketing-website-load-fast', 'Make your website load fast'),
+        ('blog/how-to-get-your-website-cited-in-ai-answers', 'Get cited in AI answers'),
+        ('blog/website-conversion-audit-checklist', 'Website conversion audit'),
+        ('blog/webflow-cms-vs-headless-cms', 'Webflow CMS vs headless CMS'),
+        ('blog/saas-website-pages-checklist', 'SaaS website pages checklist'),
+        ('blog/website-redesign-or-rebuild', 'Redesign, rebuild or refresh'),
     ]),
     ('Old versions', 'Earlier versions of pages and sections, kept for reference.', [
         ('home-new', 'Homepage draft'),
+        ('home-services', 'Homepage draft: services by menu'),
         ('oldhome', 'Old homepage'),
         ('integrations-options', 'Integrations section options'),
     ]),
@@ -157,6 +181,9 @@ old_title = re.search(r'<title>([^<]*)</title>', s).group(1)
 old_desc = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
 s = s.replace(old_title, TITLE).replace(old_desc, DESC)
 s = s.replace(BASE + '/accessibility-statement', BASE + '/' + OUT)
+# default share image, not the accessibility statement's own
+s = re.sub(r'https://miniflow\.agency/assets/og-[a-z0-9-]+\.jpg\?v=\d+', 'https://miniflow.agency/assets/og-image.jpg?v=3', s)
+s = re.sub(r'(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*', lambda m: m.group(1) + 'Miniflow: Website Development partner for Agency and Marketing Teams', s)
 s = s.replace('<link rel="stylesheet" href="css/legal.css">', '<link rel="stylesheet" href="css/sitemap.css?v=11">')
 s = s.replace('  <script src="js/toc.js" defer></script>\n', '')
 s = re.sub(r'  <main id="main" tabindex="-1">.*?</main>', lambda _: main, s, count=1, flags=re.S)

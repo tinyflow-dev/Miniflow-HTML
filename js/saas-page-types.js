@@ -18,6 +18,8 @@
     return [t, a, x].map(function (n) { return n ? n.textContent : ""; }).join(" ").toLowerCase().replace(/[’']/g, "") + " " + co.toLowerCase();
   });
   var timer;
+  // what the search counts: set data-one and data-many on the bar to change it
+  var one = bar.dataset.one || "page type", many = bar.dataset.many || "page types";
 
   function filter() {
     var q = words(input.value), shown = 0;
@@ -35,7 +37,7 @@
     empty.hidden = shown > 0;
     clearTimeout(timer);
     timer = setTimeout(function () {
-      status.textContent = q.length ? shown + (shown === 1 ? " page type" : " page types") + " found" : "";
+      status.textContent = q.length ? shown + " " + (shown === 1 ? one : many) + " found" : "";
     }, 400);
     update();
   }

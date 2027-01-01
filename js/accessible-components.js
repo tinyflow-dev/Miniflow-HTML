@@ -161,4 +161,70 @@
       t = setTimeout(function () { count.textContent = n + (n === 1 ? " result" : " results"); }, 400);
     });
   });
+  /* Integrations logo wall. Each row gets copies before and after the real
+     links, so a real link can always sit in the centre with logos on both
+     sides. The copies are hidden from screen readers and skipped by Tab.
+     Hover pauses (CSS). Keyboard focus stops the rows and slides the focused
+     link to the centre. Reduced motion starts paused (a still grid). */
+  $$("[data-ac-logos]").forEach(function (w) {
+    var btn = $("[data-ac-logos-pause]", w);
+    var wall = $(".ac-int__wall", w);
+    var rows = $$(".ac-int__row", w);
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>';
+    var ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5z" fill="currentColor"/></svg>';
+    function set(paused) {
+      w.classList.toggle("is-paused", paused);
+      /* the icon shows what the button does next; the text says it too */
+      btn.innerHTML = (paused ? ICON_PLAY : ICON_PAUSE) + (paused ? "Play animation" : "Pause animation");
+    }
+    btn.addEventListener("click", function () { set(!w.classList.contains("is-paused")); });
+    if (reduce) { set(true); btn.hidden = true; return; }
+
+    function copy(li) {
+      var c = li.cloneNode(true);
+      c.setAttribute("aria-hidden", "true");
+      c.classList.add("is-clone");
+      $$("a", c).forEach(function (a) { a.tabIndex = -1; });
+      return c;
+    }
+    rows.forEach(function (row) {
+      var items = $$("li", row), first = items[0];
+      var setWidth = row.scrollWidth;
+      var sets = Math.max(1, Math.ceil(wall.clientWidth / setWidth));
+      for (var k = 0; k < sets; k++) items.forEach(function (li) { row.insertBefore(copy(li), first); });
+      for (k = 0; k <= sets; k++) items.forEach(function (li) { row.appendChild(copy(li)); });
+      var gap = first.offsetLeft - first.previousElementSibling.offsetLeft - first.previousElementSibling.offsetWidth;
+      row.style.setProperty("--set", (setWidth + gap) + "px");
+      row.style.setProperty("--start", -first.offsetLeft + "px");
+    });
+
+    /* Keyboard: hold the rows still and put the focused link in the centre */
+    function centre(a) {
+      var row = a.closest(".ac-int__row");
+      /* use the tile's open width: the name may still be sliding open */
+      var name = $(".ac-int__name", a);
+      var margin = parseFloat(getComputedStyle(name).marginLeft) || 0;
+      var open = a.offsetWidth - name.offsetWidth - margin + name.scrollWidth + 10;
+      var x = wall.clientWidth / 2 - (a.parentNode.offsetLeft + open / 2);
+      row.style.transform = "translateX(" + x + "px)";
+    }
+    wall.addEventListener("focusin", function (e) {
+      var a = e.target.closest("a");
+      if (!a || w.classList.contains("is-paused")) return;
+      rows.forEach(function (r) {
+        /* keep each row where the animation had it, so nothing jumps */
+        r.style.transform = getComputedStyle(r).transform;
+      });
+      wall.classList.add("is-focus");
+      requestAnimationFrame(function () { centre(a); });
+    });
+    wall.addEventListener("focusout", function (e) {
+      if (wall.contains(e.relatedTarget)) return;
+      wall.classList.remove("is-focus");
+      rows.forEach(function (r) { r.style.transform = ""; });
+    });
+    w.classList.add("is-ready");
+    set(false);
+  });
 })();

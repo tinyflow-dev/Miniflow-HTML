@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Miniflow: SaaS glossary (saas-glossary.html)
+   Builds on css/saas-page-types.css; only the extra parts of a term card.
+   ========================================================================== */
+
+.sgl-card { scroll-margin-top: 180px; }
+.sgl-card .spt-card__text { flex: none; } /* formula sits right under the meaning, not at the bottom */
+.sgl-card:target { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.sgl-anchor { color: inherit; text-decoration: none; }
+.sgl-anchor:is(:hover, :focus-visible) { color: var(--color-primary-strong); text-decoration: underline; }
+
+.sgl-formula {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-button);
+  background: var(--color-light);
+  color: var(--color-ink);
+  font-size: var(--text-body-1);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.sgl-example { margin: 0; color: var(--color-gray-700); font-size: var(--text-body-1); line-height: 1.5; }
+.sgl-example span { color: var(--color-ink); font-weight: 600; }

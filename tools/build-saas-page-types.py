@@ -69,7 +69,7 @@ def same(a, b):
 def card(t):
     also = [sentence(a) for a in t['also'] if not same(a, t['name'])]
     out = [f'          <li class="spt-card">',
-           f'            <h3 class="spt-card__title">{e(t["name"])}</h3>',
+           f'            <h3 class="spt-card__title"><a href="saas-page-types/{slug(t["name"])}" data-roll>{e(t["name"])}</a></h3>',
            f'            <p class="spt-card__text">{e(t["text"])}</p>']
     if also:
         out.append(f'            <p class="spt-card__also"><span>Also called</span> {e(", ".join(also))}</p>')
@@ -127,7 +127,9 @@ def main():
     src = open(os.path.join(ROOT, 'resources.html')).read()
     top = src[:src.index('<main id="main"')]
     bottom = src[src.index('  <!-- Footer'):]
-    top = top.replace('Resources: Webflow guides, checklists and articles | Miniflow', TITLE)
+    # take whatever title resources.html has now, so a change there can't leak in here
+    res_title = re.search(r'<title>([^<]*)</title>', top).group(1)
+    top = top.replace(res_title, TITLE)
     top = top.replace('Free Webflow resources from Miniflow: blog posts, a launch checklist, project requirements, '
                       'migration and Figma guides for marketing teams and agencies.', DESC)
     top = top.replace('https://miniflow.agency/resources', 'https://miniflow.agency/saas-page-types')
@@ -135,10 +137,11 @@ def main():
     top = top.replace('<link rel="stylesheet" href="css/blog.css">',
                       '<link rel="stylesheet" href="css/blog.css">\n'
                       '  <link rel="stylesheet" href="css/saas-page-types.css">\n'
+                      '  <link rel="stylesheet" href="css/saas-page-detail.css">\n'
                       '  <script src="js/saas-page-types.js" defer></script>')
     # social share image, made for this page
-    top = top.replace('https://miniflow.agency/assets/og-image.jpg?v=3',
-                      'https://miniflow.agency/assets/og-saas-page-types.jpg?v=1')
+    top = re.sub(r'https://miniflow\.agency/assets/og-[a-z0-9-]+\.jpg\?v=\d+',
+                 'https://miniflow.agency/assets/og-saas-page-types.jpg?v=1', top)
     top = re.sub(r'(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*',
                  r'\1Every page a SaaS website can have: 159 page types with 300+ real examples, from Miniflow', top)
     assert top.count('og-saas-page-types.jpg') == 2, 'resources.html head changed: update the share image'

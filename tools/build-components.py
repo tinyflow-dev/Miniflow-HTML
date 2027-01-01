@@ -31,7 +31,7 @@ DRAFT = {'webflow-accessibility': 'Webflow accessibility', 'reviewxpo-case-study
 # Sections taken off every page, kept only so the components page can show them
 ARCHIVE = {'archive/closing-banner': 'Removed from the site', 'archive/homepage': 'Removed from the site',
            'archive/contact-form': 'Removed from the site', 'archive/service-headers': 'Removed from the site',
-           'archive/nda-notes': 'Removed from the site'}
+           'archive/nda-notes': 'Removed from the site', 'archive/service-reviews': 'Removed from the site'}
 NAMES = {**LIVE, **DRAFT, **ARCHIVE}
 POST = 'blog/wordpress-to-webflow-migration-checklist'
 VOID = {'img', 'br', 'meta', 'link', 'input', 'hr', 'source', 'base', 'col', 'embed', 'wbr'}
@@ -178,7 +178,10 @@ C = [
     S('Platform choice', 'Two cards that help visitors pick between platforms.', 'svc-pick', 'figma-to-astro'),
     S('Code and hosting', 'The path from GitHub to the live site, and the hosts to choose from.', 'svc-ship', 'figma-to-nextjs'),
     S('CMS comparison', 'Webflow CMS and Sanity side by side, with a short answer.', 'svc-vs', 'sanity-cms'),
-    S('Client story', 'A project screenshot beside the client\'s review.', 'svc-case', 'figma-to-webflow'),
+    S('Client story', 'A project screenshot beside the client\'s review. Removed from the service pages, kept here only.', 'svc-case', 'archive/service-reviews'),
+    S('Service page client quote', 'The highlighted client quote the build and CMS pages showed. Removed from the service pages, kept here only.', 'spotlight', 'archive/service-reviews', pad=True),
+    S('Proof facts', 'Four key facts in a row, from the design and improve service pages. Removed from those pages, kept here only.', 'a11y-sec', 'archive/service-reviews', has='a11y-proof--no-quote'),
+    S('Why section with client quote', 'Client quote beside the key facts, from the design and improve service pages. Removed from those pages, kept here only.', 'a11y-sec', 'archive/service-reviews', has='a11y-quote'),
     S('Inside the build', 'Pick a layer to see the matching part of a sample page.', 'svc-inside', 'archive/service-headers'),
     S('What the quote depends on', 'What changes the price, and what every quote includes.', 'svc-cost', 'figma-to-webflow'),
     S('Handover list', 'Heading on the left, what the team gets on the right.', 'svc-care', 'figma-to-webflow'),

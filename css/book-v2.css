@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Miniflow: Book a call, version 2 (book-a-call-v2.html)
+   What happens on the call on the left, the calendar on the right.
+   Builds on style-guide.css and home.css.
+   ========================================================================== */
+
+.bk2 { padding: var(--space-11) var(--section-inline) var(--section-block); }
+
+.bk2__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-areas: "intro cal" "more cal";
+  grid-template-rows: auto 1fr;
+  gap: var(--space-8) var(--space-11);
+  align-items: start;
+}
+.bk2__intro { grid-area: intro; }
+.bk2__more { grid-area: more; }
+.bk2__right { grid-area: cal; }
+
+/* Left: the call ---------------------------------------------------------- */
+.bk2__left { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+.bk2__title { margin: 0; max-width: 14ch; }
+.bk2__lead { margin: 0; max-width: 42ch; color: var(--color-gray-700); }
+
+.bk2__facts { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.bk2__facts li { display: inline-flex; align-items: center; gap: var(--space-2); padding: 6px 12px; border: 1px solid var(--color-surface-gray); border-radius: var(--radius-pill); background: var(--color-white); font-size: var(--text-body-2); font-weight: 500; }
+.bk2__facts svg { width: 16px; height: 16px; color: var(--color-primary); }
+
+.bk2__label { margin: 0 0 var(--space-2); color: var(--color-gray-700); font-family: var(--font-sans); font-size: var(--text-body-1); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.bk2__steps { display: grid; gap: 0; width: 100%; margin: 0; padding: 0; list-style: none; }
+.bk2__steps li { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--space-5); padding-bottom: var(--space-7); }
+/* a line joining the numbers */
+.bk2__steps li:not(:last-child)::before { content: ""; position: absolute; top: 40px; bottom: 4px; left: 17.5px; width: 1px; background: var(--color-light-green); }
+.bk2__num { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--color-secondary); color: var(--color-dark-green); font-weight: 600; }
+.bk2__steps strong { display: block; margin: 6px 0 var(--space-1); font-family: var(--font-serif); font-size: var(--text-body-4); font-weight: 500; line-height: 1.3; }
+.bk2__steps li > span:last-child { color: var(--color-gray-700); font-size: var(--text-body-2); line-height: 1.55; }
+
+.bk2__ready { width: 100%; padding: var(--space-7); border: 1px dashed var(--color-light-green); border-radius: var(--radius-button); background: var(--color-cream); }
+.bk2__ready .bk2__label { margin-top: 0; margin-bottom: var(--space-5); }
+.bk2__list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; font-size: var(--text-body-2); line-height: 1.5; }
+.bk2__list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: var(--space-3); }
+.bk2__list .mark { width: 18px; height: 18px; margin-top: 1px; padding: 2px; border-radius: 50%; background: var(--color-mint); color: var(--color-primary-strong); }
+.bk2__note { margin: var(--space-5) 0 0; color: var(--color-gray-700); font-size: var(--text-body-2); }
+
+/* Right: the calendar ----------------------------------------------------- */
+.bk2__right { display: grid; gap: var(--space-5); }
+
+.bk2__card { overflow: hidden; border: 1px solid var(--color-light-green); border-radius: var(--radius-button); background: var(--color-white); box-shadow: var(--shadow-soft); }
+.bk2__card-head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-5) var(--space-6); border-bottom: 1px solid var(--color-surface-gray); background: var(--color-dark-green); color: var(--color-white); }
+.bk2__card-title { margin: 0; font-family: var(--font-sans); font-size: var(--text-body-3); font-weight: 600; }
+.bk2__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-secondary); box-shadow: 0 0 0 4px rgb(236 254 168 / 0.25); }
+
+.bk2-credit { margin: 0; padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-surface-gray); color: var(--color-primary-strong); font-size: var(--text-body-2); line-height: 1.5; }
+.bk2-credit strong { font-weight: 600; }
+.bk2-credit a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* at this width the calendar shows the day list under the meeting details,
+   so it needs the full height to show without scrolling */
+.bk2__embed { position: relative; height: 1000px; }
+.bk2__embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.bk2__alt { margin: 0; color: var(--color-gray-700); font-size: var(--text-body-2); text-align: center; }
+.bk2__alt a, .bk2-credit a { color: var(--color-primary-strong); font-weight: 600; }
+.bk2__alt a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 991px) {
+  /* phones and tablets: intro, then the calendar, then the details */
+  .bk2__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "cal" "more"; grid-template-rows: auto; gap: var(--space-9); }
+}
+
+@media (max-width: 767px) {
+  .bk2 { padding-top: var(--space-9); }
+  .bk2__ready { padding: var(--space-6); }
+  .bk2-credit, .bk2__card-head { padding-inline: var(--space-5); }
+}
